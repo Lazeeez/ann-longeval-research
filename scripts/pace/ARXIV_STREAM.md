@@ -94,3 +94,5 @@ Package -02 built and checked: `arxiv-stream-02.tar.gz`, 1,224,785,362 bytes, 11
 `89d7a0d025a7bc87918aab5927b16319affda40f12d9455e1705026f3fd9c9a3`, the same prepared inputs as -01. Its checksums
 verify after unpacking; the encoder's and preparation's tests pass in the encoder environment; the new guard accepts
 205 abstracts a second and refuses 8; the stream's tests pass in a clean copy of the build job's environment.
+
+Package -02 verified on PACE ("package OK") and submitted on 1 December 2026: encoding job 7439240.
