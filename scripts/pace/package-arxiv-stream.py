@@ -4,7 +4,7 @@ Usage, from the repository root:
     python scripts/pace/package-arxiv-stream.py PREPARED BUILD_DIR
 
 PREPARED is `research/arxiv_stream/prepare.py`'s output folder (CC0 arXiv metadata, never committed). Writes
-`arxiv-stream-01.tar.gz` and its receipt to BUILD_DIR.
+`arxiv-stream-02.tar.gz` and its receipt to BUILD_DIR.
 """
 import gzip
 import hashlib
@@ -15,7 +15,7 @@ import sys
 import tarfile
 
 ROOT = Path(__file__).resolve().parents[2]
-NAME = 'arxiv-stream-01'
+NAME = 'arxiv-stream-02'
 # Every LongEval module, as the BGE packager includes them: the encoder imports storage, which imports dense.
 CODE = ('research/__init__.py', 'research/longeval/encoder-requirements.txt',
         'research/longeval/tests/test_bge_encoder.py', 'research/arxiv_stream/__init__.py',
