@@ -1,7 +1,7 @@
 # Late Arrivals Are Found Last: Arrival Bias in Incrementally Built Graph Indexes
 
 *Working draft for PVLDB (plan: `docs/plan-paper-a.md`; evidence: `docs/paper-a-evidence-map.md`). Started on
-28 November 2026. Results marked* pending *wait for screen A1 (on PACE) and NGFix by arrival.*
+28 November 2026. Results marked* pending *wait for screen A1 (on PACE).*
 
 ## Abstract
 
@@ -42,8 +42,8 @@ whether a graph index finds its newest vectors less often than its oldest, why, 
 3. **The mechanism**, derived and tested: exposure, exact without a fitted parameter, minus pruning, whose rate is
    set by the mean size of a full neighbour list; and the design choice that removes most of the bias in DiskANN
    (list slack).
-4. **A repair** and its cost, with deletions, and against a published repair, CleanANN (*pending: NGFix at equal
-   cost*).
+4. **A repair** and its cost, with deletions, and against two published repairs: CleanANN's insertion-time bridges
+   and NGFix's query-driven fixes, neither of which removes the bias.
 
 ## 2. Setting
 
@@ -202,7 +202,13 @@ act: the as-arrived ratio is 1.47 without and 1.50 with them on SIFT 300K, and 1
 behaviour is DiskANN's (1.43 and 0.99), set by the list slack it inherits (§5). In a depth probe on 50,000 SIFT
 vectors, shallower windows that do fire lowered recall@10 by about a point at 1.1–3.6× the build time; at 300K a
 window that fires ([14, 17)) left the ratio unchanged (1.53 against 1.47 on SIFT, 1.00 against 1.01 on LongEval) and
-recall within 0.06 points. *Pending: NGFix, which needs new builds scored by arrival.*
+recall within 0.06 points.
+
+NGFix repairs a built HNSW graph with training queries and their exact neighbours, adding edges where their
+searches fail. With the authors' code (one thread, M 16), fitted on half of each sample's queries and scored on the
+other half, it removes 3% of the newest third's excess on GloVe (+3.12 → +3.01 points, interval of the change
+[−0.34, +0.12]) and 10% on LongEval (+1.37 → +1.23, [−0.40, +0.08]), and raises recall by 0.15–0.18 points: it
+repairs the graph where its training queries fail, not where the newest vectors are.
 
 ## 7. Related work
 
