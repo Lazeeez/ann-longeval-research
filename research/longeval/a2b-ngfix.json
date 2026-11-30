@@ -1,0 +1,591 @@
+{
+  "kind": "EXPLORATORY screen A2b (docs/screen-a2b-ngfix.md), aggregates only",
+  "job": 7404731,
+  "evidence_sha256": "5915970fec715436765325d029218735734840dff5254a3aa78c861add08460d",
+  "runs": {
+    "glove-appended": {
+      "kind": "EXPLORATORY screen A2b (docs/screen-a2b-ngfix.md), aggregates only",
+      "prepared": {
+        "design": "docs/screen-a2b-ngfix.md",
+        "order": "appended",
+        "order_seed": 11,
+        "split_seed": 2029,
+        "count": 300000,
+        "dimension": 100,
+        "train_queries": 500,
+        "test_queries": 500
+      },
+      "ef": 200,
+      "variants": {
+        "base": {
+          "within_query_ratio": 1.1619685550013104,
+          "ratio_interval_95": [
+            1.1120478316730347,
+            1.212684390613268
+          ],
+          "newest_excess_pp": 3.115521318379404,
+          "excess_interval_95_pp": [
+            2.171462031174598,
+            4.04310492717783
+          ],
+          "recall_at_100": {
+            "100": 0.7067,
+            "200": 0.7949400000000001,
+            "400": 0.86812,
+            "800": 0.9262
+          }
+        },
+        "ngfix": {
+          "within_query_ratio": 1.1574284748943864,
+          "ratio_interval_95": [
+            1.1090008092171086,
+            1.207737513421219
+          ],
+          "newest_excess_pp": 3.006823927909052,
+          "excess_interval_95_pp": [
+            2.105626092703621,
+            3.9094130534493488
+          ],
+          "recall_at_100": {
+            "100": 0.7088800000000001,
+            "200": 0.79674,
+            "400": 0.86968,
+            "800": 0.92722
+          }
+        },
+        "rfix": {
+          "within_query_ratio": 1.1612796875424618,
+          "ratio_interval_95": [
+            1.1117159770537313,
+            1.2121565252468172
+          ],
+          "newest_excess_pp": 3.102891977267673,
+          "excess_interval_95_pp": [
+            2.1599475441138956,
+            4.030012231339392
+          ],
+          "recall_at_100": {
+            "100": 0.7066800000000001,
+            "200": 0.79496,
+            "400": 0.86812,
+            "800": 0.9262400000000001
+          }
+        },
+        "ngfix_rfix": {
+          "within_query_ratio": 1.1576801028419557,
+          "ratio_interval_95": [
+            1.109240799922297,
+            1.2078613833165115
+          ],
+          "newest_excess_pp": 3.0109753320635737,
+          "excess_interval_95_pp": [
+            2.1099968285683492,
+            3.9148826613842216
+          ],
+          "recall_at_100": {
+            "100": 0.709,
+            "200": 0.79676,
+            "400": 0.86968,
+            "800": 0.9272
+          }
+        }
+      },
+      "paired_against_base": {
+        "ngfix": {
+          "excess_change_pp": -0.10869739047035187,
+          "interval_95_pp": [
+            -0.3430251292494526,
+            0.11490272818372887
+          ],
+          "recall_change_pp_at_ef": 0.17999999999999128
+        },
+        "rfix": {
+          "excess_change_pp": -0.012629341111730863,
+          "interval_95_pp": [
+            -0.034110127194400715,
+            0.0
+          ],
+          "recall_change_pp_at_ef": 0.001999999999990898
+        },
+        "ngfix_rfix": {
+          "excess_change_pp": -0.10454598631583023,
+          "interval_95_pp": [
+            -0.33864435582068714,
+            0.11997841105654006
+          ],
+          "recall_change_pp_at_ef": 0.18199999999999328
+        }
+      },
+      "stages": [
+        {
+          "variant": "base",
+          "stage": "build",
+          "seconds": "72.516865441999997",
+          "serialized_bytes": "149165464"
+        },
+        {
+          "variant": "base",
+          "stage": "repair",
+          "seconds": "8.7000000000000003e-07",
+          "serialized_bytes": "149165464"
+        },
+        {
+          "variant": "ngfix",
+          "stage": "repair",
+          "seconds": "0.73833620200000005",
+          "serialized_bytes": "149698552"
+        },
+        {
+          "variant": "rfix",
+          "stage": "repair",
+          "seconds": "0.289281552",
+          "serialized_bytes": "149168344"
+        },
+        {
+          "variant": "ngfix_rfix",
+          "stage": "repair",
+          "seconds": "0.89442147999999999",
+          "serialized_bytes": "149699608"
+        }
+      ]
+    },
+    "glove-shuffled": {
+      "kind": "EXPLORATORY screen A2b (docs/screen-a2b-ngfix.md), aggregates only",
+      "prepared": {
+        "design": "docs/screen-a2b-ngfix.md",
+        "order": "shuffled",
+        "order_seed": 11,
+        "split_seed": 2029,
+        "count": 300000,
+        "dimension": 100,
+        "train_queries": 500,
+        "test_queries": 500
+      },
+      "ef": 200,
+      "variants": {
+        "base": {
+          "within_query_ratio": 1.0066050869060004,
+          "ratio_interval_95": [
+            0.9644731643143155,
+            1.0511601401256123
+          ],
+          "newest_excess_pp": 0.1329454391184403,
+          "excess_interval_95_pp": [
+            -0.7136169276784091,
+            1.0198246349836595
+          ],
+          "recall_at_100": {
+            "100": 0.70626,
+            "200": 0.79714,
+            "400": 0.8700399999999999,
+            "800": 0.92722
+          }
+        },
+        "ngfix": {
+          "within_query_ratio": 1.0019861045306018,
+          "ratio_interval_95": [
+            0.9595056023178148,
+            1.0466839280826807
+          ],
+          "newest_excess_pp": 0.039608861249733895,
+          "excess_interval_95_pp": [
+            -0.8151307528903355,
+            0.9089862727747321
+          ],
+          "recall_at_100": {
+            "100": 0.70916,
+            "200": 0.7988799999999999,
+            "400": 0.8718799999999999,
+            "800": 0.92828
+          }
+        },
+        "rfix": {
+          "within_query_ratio": 1.0056515764956107,
+          "ratio_interval_95": [
+            0.9633775912782331,
+            1.0497855305872164
+          ],
+          "newest_excess_pp": 0.11376083274776953,
+          "excess_interval_95_pp": [
+            -0.7359218373441222,
+            0.9937273733824409
+          ],
+          "recall_at_100": {
+            "100": 0.7064600000000001,
+            "200": 0.79722,
+            "400": 0.87012,
+            "800": 0.9272400000000001
+          }
+        },
+        "ngfix_rfix": {
+          "within_query_ratio": 1.0017144970529097,
+          "ratio_interval_95": [
+            0.9592040466069243,
+            1.0463472818836554
+          ],
+          "newest_excess_pp": 0.03418507867902156,
+          "excess_interval_95_pp": [
+            -0.8241265642474602,
+            0.9104399583486055
+          ],
+          "recall_at_100": {
+            "100": 0.7091799999999999,
+            "200": 0.7989200000000001,
+            "400": 0.8719,
+            "800": 0.9283199999999999
+          }
+        }
+      },
+      "paired_against_base": {
+        "ngfix": {
+          "excess_change_pp": -0.09333657786870642,
+          "interval_95_pp": [
+            -0.32824559617019966,
+            0.13856855912077795
+          ],
+          "recall_change_pp_at_ef": 0.17399999999999638
+        },
+        "rfix": {
+          "excess_change_pp": -0.01918460637067078,
+          "interval_95_pp": [
+            -0.054036429936666436,
+            0.009804909578632512
+          ],
+          "recall_change_pp_at_ef": 0.008000000000008
+        },
+        "ngfix_rfix": {
+          "excess_change_pp": -0.09876036043941874,
+          "interval_95_pp": [
+            -0.33581572381438285,
+            0.13057514277576093
+          ],
+          "recall_change_pp_at_ef": 0.17800000000001148
+        }
+      },
+      "stages": [
+        {
+          "variant": "base",
+          "stage": "build",
+          "seconds": "71.831904703999996",
+          "serialized_bytes": "149171112"
+        },
+        {
+          "variant": "base",
+          "stage": "repair",
+          "seconds": "8.2900000000000002e-07",
+          "serialized_bytes": "149171112"
+        },
+        {
+          "variant": "ngfix",
+          "stage": "repair",
+          "seconds": "0.73899380199999998",
+          "serialized_bytes": "149704632"
+        },
+        {
+          "variant": "rfix",
+          "stage": "repair",
+          "seconds": "0.327706995",
+          "serialized_bytes": "149174448"
+        },
+        {
+          "variant": "ngfix_rfix",
+          "stage": "repair",
+          "seconds": "0.91036767500000004",
+          "serialized_bytes": "149705952"
+        }
+      ]
+    },
+    "longeval-appended": {
+      "kind": "EXPLORATORY screen A2b (docs/screen-a2b-ngfix.md), aggregates only",
+      "prepared": {
+        "design": "docs/screen-a2b-ngfix.md",
+        "order": "appended",
+        "order_seed": 11,
+        "split_seed": 2029,
+        "count": 300000,
+        "dimension": 2560,
+        "train_queries": 190,
+        "test_queries": 191
+      },
+      "ef": 200,
+      "variants": {
+        "base": {
+          "within_query_ratio": 1.2491928484785622,
+          "ratio_interval_95": [
+            1.0686374148830584,
+            1.4675177329556703
+          ],
+          "newest_excess_pp": 1.3667671455996404,
+          "excess_interval_95_pp": [
+            0.39163854960941213,
+            2.3373450736451957
+          ],
+          "recall_at_100": {
+            "100": 0.8952356020942409,
+            "200": 0.9432984293193718,
+            "400": 0.9696858638743456,
+            "800": 0.9843979057591623
+          }
+        },
+        "ngfix": {
+          "within_query_ratio": 1.2286140509734105,
+          "ratio_interval_95": [
+            1.0514937216729277,
+            1.4502406591772097
+          ],
+          "newest_excess_pp": 1.2309799170212723,
+          "excess_interval_95_pp": [
+            0.28702592489247947,
+            2.141257524817692
+          ],
+          "recall_at_100": {
+            "100": 0.8972251308900524,
+            "200": 0.9447643979057591,
+            "400": 0.9709424083769634,
+            "800": 0.9850261780104713
+          }
+        },
+        "rfix": {
+          "within_query_ratio": 1.2491928484785622,
+          "ratio_interval_95": [
+            1.0686374148830584,
+            1.4675177329556703
+          ],
+          "newest_excess_pp": 1.3667671455996404,
+          "excess_interval_95_pp": [
+            0.39163854960941213,
+            2.3373450736451957
+          ],
+          "recall_at_100": {
+            "100": 0.8951308900523561,
+            "200": 0.9432984293193718,
+            "400": 0.9696858638743456,
+            "800": 0.9843455497382199
+          }
+        },
+        "ngfix_rfix": {
+          "within_query_ratio": 1.2286140509734105,
+          "ratio_interval_95": [
+            1.0514937216729277,
+            1.4502406591772097
+          ],
+          "newest_excess_pp": 1.2309799170212723,
+          "excess_interval_95_pp": [
+            0.28702592489247947,
+            2.141257524817692
+          ],
+          "recall_at_100": {
+            "100": 0.8971727748691101,
+            "200": 0.9447643979057591,
+            "400": 0.9709424083769634,
+            "800": 0.9849738219895289
+          }
+        }
+      },
+      "paired_against_base": {
+        "ngfix": {
+          "excess_change_pp": -0.1357872285783681,
+          "interval_95_pp": [
+            -0.39878123616801603,
+            0.07770537604257684
+          ],
+          "recall_change_pp_at_ef": 0.14659685863872562
+        },
+        "rfix": {
+          "excess_change_pp": 0.0,
+          "interval_95_pp": [
+            0.0,
+            0.0
+          ],
+          "recall_change_pp_at_ef": 0.0
+        },
+        "ngfix_rfix": {
+          "excess_change_pp": -0.1357872285783681,
+          "interval_95_pp": [
+            -0.39878123616801603,
+            0.07770537604257684
+          ],
+          "recall_change_pp_at_ef": 0.14659685863872562
+        }
+      },
+      "stages": [
+        {
+          "variant": "base",
+          "stage": "build",
+          "seconds": "477.71079248000001",
+          "serialized_bytes": "3098156344"
+        },
+        {
+          "variant": "base",
+          "stage": "repair",
+          "seconds": "3.7599999999999998e-07",
+          "serialized_bytes": "3098156344"
+        },
+        {
+          "variant": "ngfix",
+          "stage": "repair",
+          "seconds": "0.38147252999999998",
+          "serialized_bytes": "3098243224"
+        },
+        {
+          "variant": "rfix",
+          "stage": "repair",
+          "seconds": "0.188447383",
+          "serialized_bytes": "3098156608"
+        },
+        {
+          "variant": "ngfix_rfix",
+          "stage": "repair",
+          "seconds": "0.53047628599999996",
+          "serialized_bytes": "3098243440"
+        }
+      ]
+    },
+    "longeval-shuffled": {
+      "kind": "EXPLORATORY screen A2b (docs/screen-a2b-ngfix.md), aggregates only",
+      "prepared": {
+        "design": "docs/screen-a2b-ngfix.md",
+        "order": "shuffled",
+        "order_seed": 11,
+        "split_seed": 2029,
+        "count": 300000,
+        "dimension": 2560,
+        "train_queries": 190,
+        "test_queries": 191
+      },
+      "ef": 200,
+      "variants": {
+        "base": {
+          "within_query_ratio": 0.9764695737930416,
+          "ratio_interval_95": [
+            0.8263621789999034,
+            1.1481071255987683
+          ],
+          "newest_excess_pp": -0.14065747971657472,
+          "excess_interval_95_pp": [
+            -1.1180951264147054,
+            0.8054348262919301
+          ],
+          "recall_at_100": {
+            "100": 0.896910994764398,
+            "200": 0.94434554973822,
+            "400": 0.9703141361256545,
+            "800": 0.9841361256544501
+          }
+        },
+        "ngfix": {
+          "within_query_ratio": 0.9641488560664482,
+          "ratio_interval_95": [
+            0.8136701334684692,
+            1.1340178244684367
+          ],
+          "newest_excess_pp": -0.20654107189987153,
+          "excess_interval_95_pp": [
+            -1.1621636097420638,
+            0.7032146311408022
+          ],
+          "recall_at_100": {
+            "100": 0.8989005235602094,
+            "200": 0.9462827225130891,
+            "400": 0.9709947643979057,
+            "800": 0.984764397905759
+          }
+        },
+        "rfix": {
+          "within_query_ratio": 0.9764695737930416,
+          "ratio_interval_95": [
+            0.8263621789999034,
+            1.1481071255987683
+          ],
+          "newest_excess_pp": -0.14065747971657472,
+          "excess_interval_95_pp": [
+            -1.1180951264147054,
+            0.8054348262919301
+          ],
+          "recall_at_100": {
+            "100": 0.896910994764398,
+            "200": 0.94434554973822,
+            "400": 0.9703141361256545,
+            "800": 0.9841361256544501
+          }
+        },
+        "ngfix_rfix": {
+          "within_query_ratio": 0.9641488560664482,
+          "ratio_interval_95": [
+            0.8136701334684692,
+            1.1340178244684367
+          ],
+          "newest_excess_pp": -0.20654107189987153,
+          "excess_interval_95_pp": [
+            -1.1621636097420638,
+            0.7032146311408022
+          ],
+          "recall_at_100": {
+            "100": 0.8989005235602094,
+            "200": 0.9462827225130891,
+            "400": 0.9709947643979057,
+            "800": 0.984764397905759
+          }
+        }
+      },
+      "paired_against_base": {
+        "ngfix": {
+          "excess_change_pp": -0.06588359218329681,
+          "interval_95_pp": [
+            -0.2878085320573491,
+            0.14247908993340078
+          ],
+          "recall_change_pp_at_ef": 0.19371727748690448
+        },
+        "rfix": {
+          "excess_change_pp": 0.0,
+          "interval_95_pp": [
+            0.0,
+            0.0
+          ],
+          "recall_change_pp_at_ef": 0.0
+        },
+        "ngfix_rfix": {
+          "excess_change_pp": -0.06588359218329681,
+          "interval_95_pp": [
+            -0.2878085320573491,
+            0.14247908993340078
+          ],
+          "recall_change_pp_at_ef": 0.19371727748690448
+        }
+      },
+      "stages": [
+        {
+          "variant": "base",
+          "stage": "build",
+          "seconds": "493.59915804100001",
+          "serialized_bytes": "3097977528"
+        },
+        {
+          "variant": "base",
+          "stage": "repair",
+          "seconds": "3.6300000000000001e-07",
+          "serialized_bytes": "3097977528"
+        },
+        {
+          "variant": "ngfix",
+          "stage": "repair",
+          "seconds": "0.38162785399999999",
+          "serialized_bytes": "3098065152"
+        },
+        {
+          "variant": "rfix",
+          "stage": "repair",
+          "seconds": "0.24980682600000001",
+          "serialized_bytes": "3097977816"
+        },
+        {
+          "variant": "ngfix_rfix",
+          "stage": "repair",
+          "seconds": "0.57532109399999998",
+          "serialized_bytes": "3098065344"
+        }
+      ]
+    }
+  }
+}
