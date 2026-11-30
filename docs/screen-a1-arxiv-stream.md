@@ -66,3 +66,7 @@ A result against a prediction is reported as such. Aggregates only, in `research
 2026; more than the plan's estimate of 2.8 million. Seed 2027 drew 5,000 new-content queries from after 25 November
 2025 and 5,000 uniform queries; the corpus holds 3,259,971 abstracts. `research/arxiv_stream/prepare.py`, outside
 the repository in `~/arxiv-stream/prepared-01`.
+
+**Encoding job 7403002 (1 December 2026, no vector used).** Stopped by a throughput guard after 888,144 of the
+abstracts at about 205 a second on the H200; the guard and the time limit were changed (`scripts/pace/ARXIV_STREAM.md`),
+the encoder, its settings and its verification were not. No result had been produced.
