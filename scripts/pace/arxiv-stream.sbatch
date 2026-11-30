@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Screen A1: the arXiv stream's sample and its builds (docs/screen-a1-arxiv-stream.md, ARXIV_STREAM.md).
-#   sbatch arxiv-stream-01/scripts/pace/arxiv-stream.sbatch sample VECTORS_JOB_ID
-#   sbatch arxiv-stream-01/scripts/pace/arxiv-stream.sbatch build appended|reversed|shuffled epzero|faiss_hnsw 11|29|47
-#   sbatch arxiv-stream-01/scripts/pace/arxiv-stream.sbatch repaired 11|29|47
+#   sbatch arxiv-stream-02/scripts/pace/arxiv-stream.sbatch sample VECTORS_JOB_ID
+#   sbatch arxiv-stream-02/scripts/pace/arxiv-stream.sbatch build appended|reversed|shuffled epzero|faiss_hnsw 11|29|47
+#   sbatch arxiv-stream-02/scripts/pace/arxiv-stream.sbatch repaired 11|29|47
 # From the PACE LongEval checkout. Builds run on one exclusive Gold 6226 node, single-threaded (the repair's
 # refine uses 8 threads); keep every job of the screen on that CPU type and never overlap other CPU types.
 #SBATCH --job-name=arxiv-stream
@@ -21,7 +21,7 @@
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?submit from the isolated research checkout}"
 ROOT="$PWD"
-PACKAGE="$ROOT/arxiv-stream-01"
+PACKAGE="$ROOT/arxiv-stream-02"
 CPU_PYTHON="$ROOT/build/pace-longeval/venv/bin/python"
 UV="$ROOT/build/pace-longeval/tools/bin/uv"
 SAMPLE="$ROOT/build/pace-arxiv-stream/sample"
