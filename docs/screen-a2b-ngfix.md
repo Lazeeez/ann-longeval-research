@@ -44,3 +44,27 @@ band), in `base` and in each repaired variant, as paired differences; recall@100
 
 LongEval's 191 test queries give wide intervals; the result there is read as a direction. A result against a
 prediction is reported as such. Aggregates only, in `research/longeval/`.
+
+## Result (1 December 2026)
+
+PACE job 7404731 (one Gold 6226, package `ngfix-arrival-01`; evidence archive SHA-256 5915970f…0460d, checked
+locally, every file verified; the job's tests passed and its manifest matches the package built). Aggregates
+`research/longeval/a2b-ngfix.json`. Graph builds took 72 s (GloVe) and 478–494 s (LongEval) on one thread; NGFix
+with RFix took under a second to fit. Test queries, ef 200, 5,000-draw query bootstrap.
+
+| Run | `base` ratio | `base` newest excess | `ngfix_rfix` minus `base`, excess | Recall@100, `base` → `ngfix_rfix` |
+| --- | --- | --- | --- | --- |
+| GloVe, as arrived | 1.16 [1.11, 1.21] | +3.12 [+2.17, +4.04] points | −0.10 [−0.34, +0.12] | 0.7949 → 0.7968 |
+| GloVe, shuffled | 1.01 [0.96, 1.05] | +0.13 [−0.71, +1.02] | −0.10 [−0.34, +0.13] | 0.7971 → 0.7989 |
+| LongEval, as arrived | 1.25 [1.07, 1.47] | +1.37 [+0.39, +2.34] | −0.14 [−0.40, +0.08] | 0.9433 → 0.9448 |
+| LongEval, shuffled | 0.98 [0.83, 1.15] | −0.14 [−1.12, +0.81] | −0.07 [−0.29, +0.14] | 0.9443 → 0.9463 |
+
+NGFix alone moves the excess as `ngfix_rfix` does (−0.11, −0.14); RFix alone moves it by 0.01 or less.
+
+**Predictions.** (1) The as-arrived `base` ratio above 1.10 on both samples: **held** (1.16, 1.25). (2) `ngfix_rfix`
+removes less than half of the as-arrived excess: **held** (3% on GloVe, 10% on LongEval, neither interval excluding
+0). (3) Test recall rises by at most 1 point: **held** (+0.18, +0.15).
+
+**Reading.** NGFix repairs the graph where its training queries fail; that leaves where the newest vectors sit
+almost untouched. A query-driven repair and an insertion-time one address different defects, and only the second
+addresses arrival.
