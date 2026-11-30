@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Screen A1: encode the prepared arXiv corpus and queries with BGE-base-en-v1.5 (docs/screen-a1-arxiv-stream.md).
-#   sbatch arxiv-stream-01/scripts/pace/arxiv-bge.sbatch       (from the PACE LongEval checkout)
+#   sbatch arxiv-stream-02/scripts/pace/arxiv-bge.sbatch       (from the PACE LongEval checkout)
 # Reuses that checkout's CPU environment and uv, and the LongEval BGE encoder unchanged. The model and the
 # GPU environment stay on compute-node disk; the vectors are copied to the scratch build folder.
 #SBATCH --job-name=arxiv-bge
@@ -13,12 +13,12 @@
 #SBATCH --gres=gpu:h200:1
 #SBATCH --mem=96G
 #SBATCH --tmp=60G
-#SBATCH --time=06:00:00
+#SBATCH --time=12:00:00
 #SBATCH --output=arxiv-bge-%j.log
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?submit from the isolated research checkout}"
 ROOT="$PWD"
-PACKAGE="$ROOT/arxiv-stream-01"
+PACKAGE="$ROOT/arxiv-stream-02"
 CPU_PYTHON="$ROOT/build/pace-longeval/venv/bin/python"
 UV="$ROOT/build/pace-longeval/tools/bin/uv"
 OUTPUT="$ROOT/build/pace-arxiv-bge/jobs/${SLURM_JOB_ID:?requires a Slurm job}"
