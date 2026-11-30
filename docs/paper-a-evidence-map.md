@@ -41,7 +41,7 @@ the numbers. Epzero is named as one HNSW implementation among others. Rows marke
 | Sparse deletions (LongEval, 10% per step) | −1.93 [−2.36, −1.52] points, all of it | `docs/screen-m2-deletions.md` Part B |
 | CleanANN (authors' code) at the paper's bridge window | bridges barely fire; as arrived 1.47 / 1.50 (SIFT, off / on), 1.01 / 1.01 (LongEval): DiskANN's behaviour | `docs/screen-a2-cleanann.md` |
 | CleanANN at a shallow window that fires | as arrived 1.53 / 1.00 (SIFT / LongEval) against 1.47 / 1.01 off; recall within 0.06 points | same, amendment 2 |
-| NGFix by arrival | needs new builds on PACE (AVX-512, query-fitted) | `plan-paper-a.md` A2 |
+| NGFix by arrival (authors' code, query-fitted) | removes 3% (GloVe) and 10% (LongEval) of the as-arrived excess; recall +0.15 to +0.18 points | `docs/screen-a2b-ngfix.md` |
 
 ## C5. Deletion and other graph designs
 
