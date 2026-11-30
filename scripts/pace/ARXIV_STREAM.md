@@ -89,3 +89,8 @@ Package -02 (1 December 2026) changes two things and nothing in the encoding: A1
 abstracts a second (a CPU fallback runs at 6-8), and the job's limit is 12 hours (the corpus needs about 4.5 at this
 rate). Submit as above with `arxiv-stream-02` in place of `arxiv-stream-01`; the builds then read the sample job's
 vectors as before.
+
+Package -02 built and checked: `arxiv-stream-02.tar.gz`, 1,224,785,362 bytes, 111 files, SHA-256
+`89d7a0d025a7bc87918aab5927b16319affda40f12d9455e1705026f3fd9c9a3`, the same prepared inputs as -01. Its checksums
+verify after unpacking; the encoder's and preparation's tests pass in the encoder environment; the new guard accepts
+205 abstracts a second and refuses 8; the stream's tests pass in a clean copy of the build job's environment.
