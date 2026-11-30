@@ -21,13 +21,26 @@ from pathlib import Path
 
 import numpy as np
 
-from research.longeval.bge_encoder import (DIM, MAX_LENGTH, MODEL, PROGRESS_SECONDS, REVISION, VERIFY_MIN_COSINE,
-                                           VERIFY_SAMPLE, Encoder, min_cosine, throughput_check, verify_model)
+from research.longeval.bge_encoder import (DIM, MAX_LENGTH, MODEL, PROBE_DOCUMENTS, PROGRESS_SECONDS, REVISION,
+                                           VERIFY_MIN_COSINE, VERIFY_SAMPLE, Encoder, min_cosine, verify_model)
 from research.longeval.release import checksum
 from research.longeval.storage import atomic_json
 
 SETS = ("corpus", "queries-new", "queries-uniform")
 CHUNK = 50_000
+# Job 7403002 ran on the H200 at 100% for 1 h 45 min and was stopped by the LongEval encoder's guard (200 documents
+# a second) at 200 a second: arXiv's short abstracts carry more per-document overhead than LongEval's documents
+# (35,000 against 98,000 tokens a second, float32 with TF32 off as in that arm). This guard still separates a GPU
+# run from a CPU fallback (6-8 a second on the laptop's CPU) without stopping a legitimate one.
+MIN_GPU_DOCUMENTS_PER_SECOND = 60
+
+
+def throughput_check(device, done, seconds):
+    rate = done / max(seconds, 1e-9)
+    if device == "cuda" and done >= PROBE_DOCUMENTS and rate < MIN_GPU_DOCUMENTS_PER_SECOND:
+        raise ValueError(f"{rate:.0f} abstracts per second after {done} on the GPU, below {MIN_GPU_DOCUMENTS_PER_SECOND}: "
+                         "the model is not running on the GPU as expected")
+    return rate
 
 
 def read_set(prepared, name, expected):
