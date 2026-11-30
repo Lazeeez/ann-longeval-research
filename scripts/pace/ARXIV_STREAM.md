@@ -76,3 +76,16 @@ holding exactly the build job's packages (Epzero 0.6.0, FAISS 1.16.0, numpy 2.4.
 
 Encoding job 7403002 (`arxiv-bge`, one H200), pending on resources at first check. When it passes, the sample job
 takes its ID: `sbatch --parsable arxiv-stream-01/scripts/pace/arxiv-stream.sbatch sample 7403002`.
+
+## Job 7403002 (package -01): stopped by the speed guard
+
+The job read all 3,259,971 abstracts, counted tokens (0.56% truncated at 512) and encoded 888,144 of them on the
+H200 (100% busy, 43 GB) at about 205 a second, then stopped: the guard it imported from the LongEval encoder refuses
+a GPU run slower than 200 documents a second. The run was legitimate: arXiv's abstracts (mean 172 tokens) carry more
+per-document overhead than LongEval's documents (324), so the encoder, float32 with TF32 off as in the LongEval arm,
+ran at about 35,000 tokens a second against LongEval's 98,000.
+
+Package -02 (1 December 2026) changes two things and nothing in the encoding: A1's encoder has its own guard at 60
+abstracts a second (a CPU fallback runs at 6-8), and the job's limit is 12 hours (the corpus needs about 4.5 at this
+rate). Submit as above with `arxiv-stream-02` in place of `arxiv-stream-01`; the builds then read the sample job's
+vectors as before.
