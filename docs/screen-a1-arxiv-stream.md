@@ -70,3 +70,11 @@ the repository in `~/arxiv-stream/prepared-01`.
 **Encoding job 7403002 (1 December 2026, no vector used).** Stopped by a throughput guard after 888,144 of the
 abstracts at about 205 a second on the H200; the guard and the time limit were changed (`scripts/pace/ARXIV_STREAM.md`),
 the encoder, its settings and its verification were not. No result had been produced.
+
+**Amendment (1 December 2026, before any vector was used).** Encoding job 7439240 completed (all 3,259,971
+abstracts, about 400 a second on the H200; CPU re-check cosine 0.99999988) but lost its vectors copying them to
+scratch, which was full. From now on big files stay on the compute node's temporary disk, so A1 runs as one job on
+one GPU node: encoding, the sample with its exact targets, the 21 builds (8 at a time, each still single-threaded
+and inserting one vector at a time) and the analysis, all on node disk; only the analysis and each build's small
+report reach scratch. Arms, measures and predictions are unchanged. Build times are now measured with builds
+running side by side, so they are reported but not compared across arms; the recall measures do not depend on them.
