@@ -96,3 +96,37 @@ verify after unpacking; the encoder's and preparation's tests pass in the encode
 205 abstracts a second and refuses 8; the stream's tests pass in a clean copy of the build job's environment.
 
 Package -02 verified on PACE ("package OK") and submitted on 1 December 2026: encoding job 7439240.
+
+## Job 7439240 (package -02): vectors lost to a full scratch
+
+The encoding completed (3,259,971 abstracts in 8,089 s, about 400 a second; CPU re-check cosine 0.99999988), then
+copying the 10 GB of vectors to scratch failed at 167 MB with "Disk quota exceeded" (scratch at 300 of 300 GB). The
+node-local copy went with the job.
+
+## Package -03 (1 December 2026): the whole screen on one node
+
+Big files stay on the compute node's disk. `arxiv-all.sbatch` runs on one H200 node (16 cores, 200 GB, 80 GB node
+disk, 15 h 50 min, under the 960 GPU-minute cap): the encoding, the sample with its exact targets, the 21 builds
+(8 at a time, the three repaired builds first, each single-threaded) and `research/arxiv_stream/analyze.py`, all on
+node disk. Scratch receives only the analysis (`a1-analysis.json`), the encoding report and each build's report and
+log. Its build and analysis section was run unchanged on a 6,000-vector stream locally (21 builds, 4 at a time).
+
+`arxiv-stream-03.tar.gz`: 1,224,786,911 bytes, 112 files, SHA-256
+`797b7bd912d227435cb004da99e01afb47f1e7cfde585178ab7125529fc865cb`; checksums verify after unpacking; the encoder's
+tests pass in the encoder environment and the stream's in a clean copy of the build environment.
+
+Before submitting, check that PACE grants the node shape, then submit:
+
+```bash
+sbatch --test-only arxiv-stream-03/scripts/pace/arxiv-all.sbatch
+sbatch arxiv-stream-03/scripts/pace/arxiv-all.sbatch
+```
+
+After completion:
+
+```bash
+sacct -X --name=arxiv-all -S 2026-12-01 --format=JobID,State,ExitCode,Elapsed
+grep -H '^PASS\|^exit_code' arxiv-all-*.log
+tar -czf arxiv-all-evidence.tar.gz build/pace-arxiv-all/jobs arxiv-all-*.log
+sha256sum arxiv-all-evidence.tar.gz
+```
