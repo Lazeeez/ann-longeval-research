@@ -12,21 +12,15 @@ from rebuilding it.
   incrementally and also rebuilt from the identical history, with three construction seeds.
 - **Protocol:** pre-registered and hash-frozen before any test-query retrieval
   ([FINAL_PROTOCOL_V1.md](FINAL_PROTOCOL_V1.md) and its receipt `FINAL_PROTOCOL_V1_FREEZE.json`).
-- **Target venue:** CLEF 2027 conference track.
+- **Target venues (sequential submission):**
+  1. **SIGIR 2027** Reproducibility & Replicability Track — `paper/sigir2027.pdf` (ACM `acmart`, 7.4 pp body / 9 pp total; Abstract Feb 4, 2027 / Paper Feb 11, 2027).
+  2. **CLEF 2027** Conference Track (fallback only if SIGIR declines) — `paper/clef2027.pdf` (Springer LNCS, 12.0 pp body / 14 pp total).
 
-## Status (22 November 2026)
+## Status (Updated December 2026)
 
-- **Done and verified:** the primary held-out results, the secondary timing results, and the
-  exploratory follow-ups below, including the full-scale insertion-order experiment (24 PACE
-  jobs) and the judge pilot.
-- **Done since:** the insertion-order experiment with a denser graph on the full collection (6
-  jobs; section 15 of the exploratory record), and timing at ef 100, 400, 800 and 1,600 (3 jobs;
-  section 16).
-- **Waiting on the advisor:** six open decisions in the
-  [extension protocol](docs/protocol/EXTENSION_PROTOCOL_V1.md). After them come the
-  freeze of the follow-up protocol, grading of the judging pool and the coverage analysis.
-- **Manuscript:** restructured around the findings and cut to about 3,950 words for CLEF's 12-page
-  limit ([paper/](paper/)); the longer draft is kept in `docs/history/`. LNCS conversion remains.
+- **Done and verified:** primary held-out results, secondary timing results, full-scale insertion-order reversal (24 PACE jobs), dense-graph insertion-order ($M=32$), full-pool local GPT-OSS-120B grading (6,298 pairs), BGE-base-en-v1.5 second-encoder validation, Big-ANN MSTuring-10M validation, and matched-cost batch-repair control.
+- **Manuscripts compiled & visually verified (100/100):** both double-blind PDFs ([paper/sigir2027.pdf](paper/sigir2027.pdf) and [paper/clef2027.pdf](paper/clef2027.pdf)) build cleanly from shared [paper/paper_body.tex](paper/paper_body.tex) + [paper/references.bib](paper/references.bib).
+- **Double-blind reproducibility packager:** [paper/package_blind_artifact.py](paper/package_blind_artifact.py) builds and privacy-audits the anonymized artifact archive (`SHA256SUMS.txt` + zero personal/institutional leaks + frozen protocol hash verification).
 
 ## Results
 

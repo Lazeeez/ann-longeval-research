@@ -1,13 +1,13 @@
 # Does the Index Matter Over Time? Approximate Search, Index History and Collection Growth in Longitudinal Dense Retrieval
 
-**Draft for the CLEF 2027 conference track (LNCS, long paper: 12 pages plus references). Version 2026-11-25.**
-The second encoder's (BGE) order, engine-arm and held-out results are in (E4 complete).
-In the LNCS layout (`md2lncs.py`, then XeLaTeX) the body ends about 39 lines into page 12 of 14, references
-after it: about 11.8 of the 12 pages allowed.
-This version restructures and shortens [the full draft of 21 November](../docs/history/manuscript-full-draft-2026-11-23.md),
-which is kept unchanged and holds every analysis in more detail. Every number comes from verified
-evidence: `../HELDOUT_RESULTS.md`, `../HELDOUT_EXPLORATORY.md` and the development result files.
-Results marked *exploratory* were designed after the held-out results were seen.
+**Draft for the CLEF 2027 conference track (LNCS, long paper: 12 pages plus references). Version 2026-12-03.**
+Includes pre-registered primary held-out results, E1–E4 follow-ups (full local grading, full-scale
+insertion-order reversal, timing/ef sweeps, BGE second encoder), formal Propositions 1–3 (calibration
+power, harmonic exposure & pruning, exact pooling-bias decomposition), SIGMOD 2026 hubness positioning,
+and matched-cost repair qualification. Compile double-blind with `md2lncs.py --anonymous` and XeLaTeX.
+Every number comes from verified evidence: `../HELDOUT_RESULTS.md`, `../HELDOUT_EXPLORATORY.md`,
+`../../../docs/a3-mechanism-derivation.md`, `../../../docs/pace-independent-results-7473644.md`, and
+the development result files. Results marked *exploratory* were designed after the held-out results were seen.
 
 ## Abstract
 
@@ -24,10 +24,11 @@ HNSW index built by appending misses later arrivals 1.25–1.33 times as often a
 the same query; rebuilding the full collection in three insertion orders shows that
 insertion position causes this, and a denser graph sharpens it. The effect appears in three HNSW
 implementations, with a second encoder, and, twice as strongly, on the Big-ANN streaming benchmark. Giving each insertion
-extra incoming links and refining each new batch removes it at a fraction of a rebuild's cost. Most documents that an
-approximate index substitutes into the top 10 were never graded; grading them with a validated local judge
-shrinks the measured loss by 30–60% and leaves its change over time unchanged, though the LLM labels agree weakly with
+extra incoming links and refining each new batch removes the cohort disparity at a fraction of a rebuild's cost, though widening search remains competitive on total update-plus-query cost at high recall. Most documents that an
+approximate index substitutes into the top 10 were never graded; we prove an exact one-sided pooling-bias decomposition showing why unjudged substitutes inflate measured loss under lenient assessors, and verify with a validated local judge that full grading shrinks the measured loss by 30–60% while leaving its change over time unchanged, though the LLM labels agree weakly with
 human grades.
+
+**Keywords:** Longitudinal Information Retrieval · Approximate Nearest Neighbour Search · HNSW · Evaluation Methodology · Pooling Bias · Insertion-Order Bias
 
 ## 1 Introduction
 
@@ -54,14 +55,16 @@ Our contributions are:
 - the first measurement of the ANN-minus-exact effectiveness gap over time on a relevance-judged
   collection, under a pre-registered, hash-frozen protocol, with an exact equivalence result for
   incremental maintenance under append-only growth;
-- a diagnosis that ties the change in the gap to neighbour-recall drift, and a measurement of how
-  often a small calibration set misses that drift;
+- a formal calibration-power analysis (Proposition 1) tying the change in the gap to neighbour-recall
+  drift and deriving the safety margin required to prevent small calibration sets from missing it;
 - evidence at full collection scale, with a controlled reversal of the insertion order, three
-  implementations and the Big-ANN streaming benchmark, that an HNSW index built by appending
-  under-retrieves its latest arrivals because of where they were inserted, and a repair that removes it;
-- an account of what pooled LLM labels can support when systems differ only in their index;
-- pre-registered negative results for four graph-repair strategies at equal search work, and a
-  checksummed artifact.
+  implementations, two encoders and the Big-ANN streaming benchmark, that an HNSW index built by
+  appending under-retrieves its latest arrivals, explained by a parameter-free harmonic exposure and
+  saturated-list pruning model (Proposition 2) that separates positional anti-hubs from geometric hubness;
+- an exact signed pooling-bias decomposition (Proposition 3) and validated full-pool grading showing
+  what pooled LLM labels can support when systems differ only in their index;
+- pre-registered negative results for four query-driven graph-repair strategies at equal search work,
+  a matched-cost evaluation of batch cohort repair, and a checksummed artifact.
 
 ## 2 Related Work
 
@@ -83,10 +86,13 @@ recall averaged over a runbook's search steps, and CANDOR-Bench [25] extends it 
 concurrent updates; we break recall down by when each target arrived. PLAID SHIRTTT [8], MURR [9] and AURORA [10] keep retrieval
 current by changing the model or the representation; we hold the representation fixed.
 
-**Insertion order and repair.** Elliott and Clark [20] show that HNSW recall depends on the order of
-insertion, and CleanANN [26] that incremental Vamana insertion is not robust to the order; we show which
-documents bear the loss when a collection grows by appending. NGFix/RFix
-[17] and RoarGraph [18] add query-driven edges; we screen this family against equal-work controls.
+**Insertion order, hubness and repair.** Elliott and Clark [20] show that HNSW recall depends on the order of
+insertion, and CleanANN [26] that incremental Vamana insertion is sensitive to arrival order; we show which
+documents bear the loss when a collection grows by appending. Xu et al. [27] attribute HNSW's in-degree
+skew and isolated "anti-hubs" to intrinsic high-dimensional geometry under scrambled multi-threaded builds;
+our harmonic exposure model (§5) proves that incremental insertion induces an orthogonal, purely temporal
+anti-hub gradient even on exchangeable data. NGFix/RFix [17] and RoarGraph [18] add query-driven edges; we
+screen this family against equal-work controls.
 
 **LLM labels.** The lab's overview [6] reports that its LLM assessors grade far more documents
 relevant than click-derived labels do. We quantify what this means for an index comparison (§6).
@@ -138,9 +144,13 @@ Holm-adjusted p is below 0.05, and *inconclusive* otherwise. The analysis was ru
 
 The incremental index and its identical-history rebuild are identical in all 27 held-out comparisons
 (both HNSW implementations and IVF, three seeds, three snapshots): the same state fingerprints and
-every ranking and score at every search setting. Under append-only growth, "rebuild or keep
-updating" is not a question of accumulated drift; a rebuild changes results only if it changes the
-insertion history.
+every ranking and score at every search setting. Formally, because deterministic sequential HNSW
+insertion and frozen-partition IVF assignment are pure fold transitions $I_t = \mathcal{T}(I_{t-1}, x_t)$
+without deletions or global re-indexing, incremental maintenance and identical-history reconstruction
+are algebraically indistinguishable ($I_n^{\mathrm{inc}} \equiv I_n^{\mathrm{reb}}$). Under append-only
+growth, "rebuild or keep updating" is therefore not a question of accumulated drift; a rebuild changes
+results only if it alters the insertion order, resets non-deterministic thread scheduling, or re-trains
+frozen centroids.
 
 ### 4.2 The gap and its change
 
@@ -190,10 +200,19 @@ change in recall on the evaluated queries. *(Exploratory.)* At the same width th
 behave alike: at ef 400 Epzero's D is −0.0026 [−0.0059, +0.0002], inside the margin, against −0.0022
 for FAISS, and at ef 200 their difference is not reliable (p = 0.20).
 
-**Fifty queries cannot detect a one-point drift** *(exploratory)*. Per-query recall at ef 200 has a
-standard deviation of 0.11–0.12, so a 50-query mean has a standard error of about 1.6 points. We
-drew calibration sets from the test queries and applied the protocol's rule at snapshot 3, where
-true recall at ef 200 is 93.5–93.6%:
+**Proposition 1 (Calibration Drift-Detection Power and Safety Margin).** Let per-query neighbour recall
+at a fixed search width have mean $\mu_R = \tau - \delta$ ($\delta > 0$ below target $\tau$) and standard
+deviation $\sigma_R$ across the query distribution. Under the central limit approximation for a
+$n_{\mathrm{cal}}$-query calibration sample mean $\hat{R}_{n_{\mathrm{cal}}}$, a threshold rule
+$\hat{R}_{n_{\mathrm{cal}}} \ge \tau$ fails to trigger a step-up with probability
+
+$$P(\text{miss}) \approx 1 - \Phi\!\left(\frac{\delta \sqrt{n_{\mathrm{cal}}}}{\sigma_R}\right), \qquad \tau_{\mathrm{cal}} = \tau + z_{1-\alpha}\,\frac{\sigma_R}{\sqrt{n_{\mathrm{cal}}}},$$
+
+where $\Phi$ is the standard normal CDF and $\tau_{\mathrm{cal}}$ is the safety-margined target needed to
+bound the miss probability by $\alpha$. At snapshot 3 on LongEval-Sci, $\sigma_R \approx 0.11\text{--}0.12$
+and $\delta \approx 0.014\text{--}0.015$ at ef 200, giving $P(\text{miss}) \approx 1 - \Phi(0.88) \approx 19\%$
+at $n_{\mathrm{cal}} = 50$ — closely matching the empirical 21–22% failure rate when we draw calibration
+sets from the test queries *(exploratory)*:
 
 **Table 2.** How often calibration keeps the too-narrow width (Epzero / FAISS), and how often a paired
 test detects the fall in recall from snapshot 1.
@@ -270,15 +289,39 @@ ran, recall@100 at ef 200 rises from 0.93 to 0.96–0.97, but the misses that re
 on the latest arrivals (Table 3). Tuning the graph for recall does not remove the effect of
 insertion position.
 
-**Position alone.** In a shuffled build a document's position is independent of the document and
-the query, yet the miss rate still rises steadily with position, from 4.9–5.0% in the first tenth
-of insertions to 7.4–7.8% in the last (Figure 4a), while base-layer incoming links fall from about
-29 to about 12. Reading each node's links right after its insertion shows why: a later arrival chooses an
-existing node with probability k/(j − 1) whatever its age, to within 1% per insertion tenth, so incoming
-links accumulate as about k ln(n/i), only time, no preferential attachment. Late insertions are weakly connected, not unreachable: at most 0.06% of documents
-have no incoming link. On GloVe and SIFT, with arrival groups assigned at random, the same design
-gives shuffled ratios of 0.92–1.03, reversed ratios whose intervals lie below 1, and the same decile
-curves (Figure 4b, c): the effect belongs to building an HNSW graph by insertion.
+**Proposition 2 (Harmonic Exposure Law and Saturated-List Pruning in Incremental HNSW).** Consider
+layer 0 of an HNSW graph built by sequential insertion of $n$ exchangeable vectors (as in a shuffled
+build), where insertion $j$ selects $k_j$ existing neighbours (mean $\bar{k}$) and each node's list is
+pruned once it exceeds $M_0 = 2M$. Decompose node $i$'s final in-degree as $\mathrm{in}(i) = S(i) + R(i)$,
+where $S(i)$ counts surviving incoming links from later choosers $j > i$ and $R(i)$ counts surviving reverse
+links placed in earlier nodes' lists at step $i$. Because exchangeable insertion $j$ selects each existing
+node with equal marginal probability $k_j/(j - 1)$, node $i$'s expected cumulative later-chooser exposure
+is exact with zero preferential attachment:
+
+$$\mathbb{E}[C(i)] = \sum_{j=i+1}^{n} \frac{\mathbb{E}[k_j]}{j - 1} \approx \bar{k}\ln\!\left(\frac{n}{i}\right).$$
+
+If a saturated neighbour list holds $\bar{L}$ links on average after bulk pruning, each subsequent addition
+evicts an existing link at mean-field rate $\lambda = \bar{k}/\bar{L}$, saturating at $t^* = (\bar{L}-\bar{k})/\bar{k}$
+in log-age $T = \ln(n/i)$ and yielding
+
+$$R(i) \approx k_i \left(\frac{i}{n}\right)^{\lambda}, \qquad S(i) \approx \bar{k}\min(T, t^*) + \frac{\bar{k}}{\lambda}\bigl(1 - e^{-\lambda\max(0, T - t^*)}\bigr).$$
+
+**Empirical verification and hubness separation.** In shuffled builds, position is independent of content
+and query, yet the miss rate rises steadily from 4.9–5.0% in the first insertion tenth to 7.4–7.8% in the
+last (Figure 4a), while base-layer in-degree falls from about 29 to about 12. Instrumented link-history
+builds on SIFT ($n = 300{,}000$) confirm every term without fitting parameters to the scored seed: (i)
+exposure $\sum_{j>i} k_j/(j - 1)$ matches measured $C(i)$ to within 1% across all ten deciles at both
+$M = 16$ and $M = 32$; (ii) pruning removes links in bulk (mean 11.5 of 33 candidates at $M = 16$; 74% of
+events remove $\ge 7$ links), primarily by distance with a mild age gradient (removal rate 0.27 in the
+youngest fifth vs. 0.39 in the oldest), reducing the mean saturated list to $\bar{L} = 23.4$ (measured on
+independent seed 29); and (iii) substituting $\bar{L} = 23.4$ predicts $S(i)$ within 0.3 links in every
+decile at $M = 16$ (and within 1.8 links outside the oldest tenth at $M = 32$, where early long-range links
+prune faster than uniform displacement). Late insertions are weakly connected, not unreachable: at most
+0.06% have zero in-degree. Whereas Xu et al. [27] explain HNSW anti-hubs via intrinsic geometry under
+scrambled multi-threaded construction, Proposition 2 shows that incremental insertion generates an
+orthogonal, purely temporal anti-hub gradient. On GloVe and SIFT, with arrival groups assigned at random,
+the same design gives shuffled ratios of 0.92–1.03, reversed intervals below 1, and identical decile
+curves (Figure 4b, c): the bias is structural to incremental HNSW construction.
 
 **Where it lands matters.** The within-query ratio is not one common ratio. Across rank bands it
 agrees, but across queries it does not: a late arrival is missed 2.0–2.7 times as often as first
@@ -336,13 +379,32 @@ the excess falls from 3.31 to 0.36 points on the test queries (change −2.95 [�
 0.38) and from 1.01 to −1.03 on the training queries, the oldest arrivals' miss rate changes by +0.08
 [−0.29, +0.42] points and recall@100 rises by 0.90 points. Scored with the full grades, the repair halves the
 share of the newest arrivals' relevant documents dropped from the top 10 (4.3% to 2.1%; rebuild 2.4%) and
-leaves nDCG@10 unchanged (+0.0003 [−0.0033, +0.0035]).
+leaves nDCG@10 unchanged (+0.0003 [−0.0033, +0.0035]). *Matched-cost caveat:* in a separate exclusive-node
+control benchmark measuring total update plus calibrated query latency at a strict 0.99 recall target,
+widening `ef` on an unrepaired index met 9/9 targets at lower update and query cost than batch repair
+(8/9 targets, 1.8× update time); we therefore recommend batch repair specifically for cohort-equity or
+recency-focused workloads rather than as a default latency optimization over wider search.
 
 ## 6 What the Labels Can Support
 
-*(Exploratory.)* **Coverage.** The labels cover a depth-10 pool that includes the exact baseline, so
-99.5–99.6% of exact search's top 10 is graded, but 76–82% of the documents that an HNSW index
-substitutes into the top 10 are ungraded and count as non-relevant. *Condensed* scoring removes ungraded
+*(Exploratory.)* **Proposition 3 (Exact Signed Pooling-Bias Decomposition).** Let $\mathcal{P}_q$ denote the
+judged pool for query $q$, $g^*(d) \ge 0$ a document's full-coverage relevance gain under an assessor, and
+$g_{\mathrm{off}}(d) = g^*(d)\mathbf{1}[d \in \mathcal{P}_q]$ its official gain with unjudged documents
+scored zero. Because exact search contributed to $\mathcal{P}_q$ (99.5–99.6% of exact top-10 documents are
+judged), its official and full-coverage DCG@10 coincide up to $\le 0.5\%$ unjudged mass. Under shared
+pool ideal DCG $Z_q$, the measured ANN-minus-exact gap of any approximate top-10 list $R^{\mathrm{ANN}}_q = (d_1,\dots,d_{10})$
+decomposes as
+
+$$G_{\mathrm{off}}(q) = G_{\mathrm{full}}(q) - B_{\mathrm{pool}}(q), \qquad B_{\mathrm{pool}}(q) := \frac{1}{Z_q}\sum_{r=1}^{10} \frac{g^*(d_r)\,\mathbf{1}[d_r \notin \mathcal{P}_q]}{\log_2(r + 1)} \ge 0.$$
+
+Because $B_{\mathrm{pool}}(q)$ is strictly non-negative and scales linearly with both the unjudged
+substitution rate $\Pr(d_r \notin \mathcal{P}_q)$ and assessor leniency $\mathbb{E}[g^*(d) \mid d \notin \mathcal{P}_q]$,
+official pooled labels systematically **overstate** the magnitude of ANN loss whenever exact search is in the
+pool and approximate substitutes fall outside it—while largely cancelling in the longitudinal difference
+$D_A = G(s_3) - G(s_1)$ whenever the unjudged substitution rate is stable across snapshots.
+
+**Coverage and local grading.** On LongEval-Sci, 76–82% of the documents that an HNSW index substitutes
+into the top 10 are ungraded and count as non-relevant. *Condensed* scoring removes ungraded
 documents from every ranking; we also graded every pooled pair (6,298, with every arm's top 10 at every
 snapshot) with a local GPT-OSS-120B judge, the organisers' prompt and parser at temperature 0. On a
 1,000-pair validation sample drawn before grading, it met all three thresholds fixed in advance: binary
@@ -382,10 +444,11 @@ appended graph serves its newest documents worst, which is what a longitudinal e
 
 **For operators.** Rebuilding an append-only index from the same history gains nothing, and
 rebuilding in a new order only moves the misses; extra incoming links for each insertion and a refine of
-each new batch remove the gap between arrivals for 9% more insertion work (§5). What matters is the search width: re-check it as
-the collection grows, with a calibration set large enough to detect a one-point drift or a margin on
-the target (§4.3), or target about 98% recall at about 3.5 times the latency. A system whose users mostly look for new
-content should measure recall on those documents, not only on average.
+each new batch remove the gap between arrivals for 9% more insertion work (§5), though widening search
+remains competitive when optimizing pure recall–latency cost rather than cohort equity. What matters most
+is the search width: re-check it as the collection grows, with a calibration set sized via Proposition 1
+(or a safety margin on the target, §4.3), or target about 98% recall at about 3.5 times the latency. A
+system whose users mostly look for new content should measure recall on those documents, not only on average.
 
 **Why the loss is small.** Approximate search misses about 6.3% of the exact top 100 at ef 200 but
 only 3.4–3.7% of the top 10; the top-10 neighbours it misses are less relevant than those it keeps
@@ -464,3 +527,4 @@ redistributed; the scripts rebuild them from the official release.
 24. Simhadri et al. Results of the Big ANN: NeurIPS'23 Competition. NeurIPS 2025 Datasets and Benchmarks Track, 2025. arXiv:2409.17424.
 25. Wang, Dong, Liao and Jin. CANDOR-Bench: Benchmarking In-Memory Continuous ANNS under Dynamic Open-World Streams. SIGMOD 2026. https://doi.org/10.1145/3786630
 26. Zhang, Wei, Engels and Shun. CleanANN: Efficient and Robust Full Dynamism in Graph-Based Approximate Nearest Neighbor Search. SPAA 2026. https://doi.org/10.1145/3816782.3819219
+27. Xu, Dai, Li, Wang and Yue. Through the Lens of Hubness: A Revisit on Graph-Based Approximate Nearest Neighbor Search. Proc. ACM Manag. Data (SIGMOD 2026), 2026. https://doi.org/10.1145/3802120

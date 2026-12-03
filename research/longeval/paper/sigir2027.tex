@@ -1,0 +1,92 @@
+% SIGIR 2027 Reproducibility and Replicability Track — ACM acmart (double-blind, max 9 pages excluding references)
+% Compile: tectonic sigir2027.tex   (or: pdflatex sigir2027 && bibtex sigir2027 && pdflatex sigir2027 && pdflatex sigir2027)
+\documentclass[sigconf,anonymous,review]{acmart}
+
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{microtype}
+
+% ACM SIGIR conference metadata placeholders (fill in camera-ready copyright block upon acceptance)
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\acmConference[SIGIR '27]{Proceedings of the 50th International ACM SIGIR Conference on Research and Development in Information Retrieval}{July 18--24, 2027}{San Jose, CA, USA}
+\acmBooktitle{Proceedings of the 50th International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR '27), July 18--24, 2027, San Jose, CA, USA}
+\acmYear{2027}
+
+% Two-column ACM (178 mm full-width floats) macros matching paper_body.tex
+\newif\ifnarrowcol
+\narrowcoltrue
+\newenvironment{widetable}{\begin{table*}[t]}{\end{table*}}
+\newenvironment{widefigure}{\begin{figure*}[t]}{\end{figure*}}
+\newcommand{\figwidth}{0.86\textwidth}
+\newcommand{\tblsize}{\footnotesize}
+\newcommand{\tblsep}{6pt}
+\emergencystretch=1.5em
+
+% acmart loads amsthm and predefines \begin{proposition}...\end{proposition}.
+
+\begin{document}
+
+\title[Does the Index Matter Over Time?]{Does the Index Matter Over Time? Approximate Search, Index History and Collection Growth in Longitudinal Dense Retrieval}
+
+\author{Anonymous Author(s)}
+\affiliation{%
+  \institution{Anonymous Institution}
+  \city{Anonymous City}
+  \country{Anonymous Country}
+}
+\email{anonymous@example.org}
+
+\begin{abstract}
+Longitudinal evaluation campaigns such as LongEval measure how retrieval effectiveness changes as a collection grows, yet their dense baselines use exhaustive search whereas deployed systems use an approximate nearest-neighbour (ANN) index built once and updated in place.
+On three cumulative snapshots of LongEval-Sci 2026 ($0.87\mathrm{M}$ to $1.66\mathrm{M}$ documents), we reproduce the official dense baseline to within $0.0014$ nDCG@10 and compare exact search against two HNSW implementations and IVF-Flat under a pre-registered, hash-frozen protocol on $381$ held-out queries.
+Incremental maintenance is bit-identical to rebuilding from the same history in all $27$ comparisons.
+At ${\sim}95\%$ neighbour recall, ANN loses $0.005$--$0.012$ nDCG@10 per snapshot; its change as the collection nearly doubled stayed within a $\pm 0.01$ margin for two arms (and all three under a second encoder) and was inconclusive for the third, whose $50$-query calibration missed a $1$~pp recall drift---a failure rate we explain via a closed-form calibration-power bound.
+In exploratory follow-ups, append-only HNSW misses later arrivals $1.25$--$1.33\times$ as often as first arrivals of the same query; full-collection order-reversal rebuilds, three implementations, a second encoder, and the Big-ANN streaming benchmark confirm that insertion position causes this via a parameter-free harmonic exposure gradient orthogonal to geometric hubness.
+Batch backlink-plus-refine maintenance removes the cohort disparity at a fraction of rebuild cost, though wider search remains competitive on total update-plus-query cost at high recall.
+Finally, we prove an exact one-sided pooling-bias decomposition showing why unjudged ANN substitutes inflate measured loss under lenient assessors, and verify via validated local GPT-OSS-120B grading ($6{,}298$ pairs) that full grading shrinks measured loss by $30$--$60\%$ while leaving longitudinal trends unchanged.
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+ <concept>
+  <concept_id>10002951.10003317.10003359.10003362</concept_id>
+  <concept_desc>Information systems~Retrieval effectiveness</concept_desc>
+  <significance_of_concept>500</significance_of_concept>
+ </concept>
+ <concept>
+  <concept_id>10002951.10003317.10003359.10003360</concept_id>
+  <concept_desc>Information systems~Test collections</concept_desc>
+  <significance_of_concept>500</significance_of_concept>
+ </concept>
+ <concept>
+  <concept_id>10002951.10003317.10003365.10003366</concept_id>
+  <concept_desc>Information systems~Search index compression</concept_desc>
+  <significance_of_concept>300</significance_of_concept>
+ </concept>
+ <concept>
+  <concept_id>10002951.10003317.10003338.10003342</concept_id>
+  <concept_desc>Information systems~Similarity measures</concept_desc>
+  <significance_of_concept>300</significance_of_concept>
+ </concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Information systems~Retrieval effectiveness}
+\ccsdesc[500]{Information systems~Test collections}
+\ccsdesc[300]{Information systems~Search index compression}
+\ccsdesc[300]{Information systems~Similarity measures}
+
+\keywords{Longitudinal Information Retrieval, Approximate Nearest Neighbour Search, HNSW, Evaluation Methodology, Pooling Bias, Insertion-Order Bias}
+
+\maketitle
+
+\input{paper_body}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\end{document}
