@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-03",
+  "status": "passed_candidate_artifact_audit",
+  "commit": "fdc7ea7fd8432ec4bf0972b1098b1f51984d36a8",
+  "wheel_run": "https://github.com/Lazeeez/Epzero/actions/runs/46995733116",
+  "pr_checks_passed": 11,
+  "wheels": 20,
+  "platforms": {
+    "wheels-macos-15": [
+      "epzero-1.0.0-cp310-cp310-macosx_13_0_arm64.whl",
+      "epzero-1.0.0-cp311-cp311-macosx_13_0_arm64.whl",
+      "epzero-1.0.0-cp312-cp312-macosx_13_0_arm64.whl",
+      "epzero-1.0.0-cp313-cp313-macosx_13_0_arm64.whl"
+    ],
+    "wheels-macos-15-intel": [
+      "epzero-1.0.0-cp310-cp310-macosx_13_0_x86_64.whl",
+      "epzero-1.0.0-cp311-cp311-macosx_13_0_x86_64.whl",
+      "epzero-1.0.0-cp312-cp312-macosx_13_0_x86_64.whl",
+      "epzero-1.0.0-cp313-cp313-macosx_13_0_x86_64.whl"
+    ],
+    "wheels-ubuntu-24.04": [
+      "epzero-1.0.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "epzero-1.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "epzero-1.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+      "epzero-1.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl"
+    ],
+    "wheels-ubuntu-24.04-arm": [
+      "epzero-1.0.0-cp310-cp310-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl",
+      "epzero-1.0.0-cp311-cp311-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl",
+      "epzero-1.0.0-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl",
+      "epzero-1.0.0-cp313-cp313-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl"
+    ],
+    "wheels-windows-2022": [
+      "epzero-1.0.0-cp310-cp310-win_amd64.whl",
+      "epzero-1.0.0-cp311-cp311-win_amd64.whl",
+      "epzero-1.0.0-cp312-cp312-win_amd64.whl",
+      "epzero-1.0.0-cp313-cp313-win_amd64.whl"
+    ]
+  },
+  "sdist_tests_passed": 260,
+  "sdist": {
+    "status": "passed",
+    "name": "epzero",
+    "version": "1.0.0",
+    "members": 108,
+    "artifact_sha256": "cca16c483eb477eb1fdd27e9afe7cf63e9076027698c9d18dcd6d80d3118f364",
+    "source": "C:\\Users\\Lajat\\w1\\Oryx\\build\\stable-sdist-audited-20261203\\epzero-1.0.0",
+    "scope": "archive completeness and identity only; build and runtime tests are separate"
+  },
+  "artifact_sha256": {
+    "wheels-macos-15/epzero-1.0.0-cp310-cp310-macosx_13_0_arm64.whl": "8324b228ef5242acbb8e58f68741efc4f39e1163a1f61c0fc58e3dafe9a2a3df",
+    "wheels-macos-15/epzero-1.0.0-cp311-cp311-macosx_13_0_arm64.whl": "0bcef56db65efb947cf75ddc15b2ac697e50476eeded901524eaa631cf130c9d",
+    "wheels-macos-15/epzero-1.0.0-cp312-cp312-macosx_13_0_arm64.whl": "5285c293488093b2d1494ec77b6a7b4dadba6cbd9413e7373cfa07d39abc397a",
+    "wheels-macos-15/epzero-1.0.0-cp313-cp313-macosx_13_0_arm64.whl": "f82bbfd7989c0c81620e95bc22e74b8054a73d8e14b1b49f6a8ed6bbd7c3d7c3",
+    "wheels-macos-15-intel/epzero-1.0.0-cp310-cp310-macosx_13_0_x86_64.whl": "b0147380ff60c3d9700e3c8b6d63cb75b3c21e7394a423c6855a5dc62d3cb5ae",
+    "wheels-macos-15-intel/epzero-1.0.0-cp311-cp311-macosx_13_0_x86_64.whl": "205f0b98236ed727fe4aa1123a54a4f350305df32fff0723d91a2a1dd1f312df",
+    "wheels-macos-15-intel/epzero-1.0.0-cp312-cp312-macosx_13_0_x86_64.whl": "d17238d6ec234255c18ed14237875949dfaa3d66cd6596b6e044e91656f1c867",
+    "wheels-macos-15-intel/epzero-1.0.0-cp313-cp313-macosx_13_0_x86_64.whl": "28897f7c7a0447537c02878546a972130281bdc6a74edc84674b9ae98e5ca29a",
+    "wheels-ubuntu-24.04/epzero-1.0.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "ed41e35fa5efea1889687a3f64bc7a90fe5501bfb401cdb91438dce5ab335c17",
+    "wheels-ubuntu-24.04/epzero-1.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "a1a0dcc9906b0d90054ed3150de07641183ed242075f93e770e9089f0ddce230",
+    "wheels-ubuntu-24.04/epzero-1.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "b7638cb444b32ba29560c743cd2f9d3465f4b8953cf01eabebff5ff9153c1643",
+    "wheels-ubuntu-24.04/epzero-1.0.0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "5d6242b3b68ad327943f07a2d838f5fc41ec582282ab03f9e9c2d9e47138c308",
+    "wheels-ubuntu-24.04-arm/epzero-1.0.0-cp310-cp310-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl": "af253957badb653ba012dd6b6e17cabdf660ec47a2a2eb9ad76d63c046e5d011",
+    "wheels-ubuntu-24.04-arm/epzero-1.0.0-cp311-cp311-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl": "b9a2ff540387fb1c0e679dc95f2d62bcc45601ba90f9afc5f6f56598ce2f07fd",
+    "wheels-ubuntu-24.04-arm/epzero-1.0.0-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl": "b05d5dc9f7249615e43057a41024974a2cc39a3449f0fbddb7d06a9db1681fd0",
+    "wheels-ubuntu-24.04-arm/epzero-1.0.0-cp313-cp313-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl": "1aa7a10c7913371147d933d393eb6e1d11392c0dad04f2f4cef5951e933da580",
+    "wheels-windows-2022/epzero-1.0.0-cp310-cp310-win_amd64.whl": "9bde4193d0f654178af7f49f62671f50e658dcf353653f68c0e26f222f131ce7",
+    "wheels-windows-2022/epzero-1.0.0-cp311-cp311-win_amd64.whl": "4ef0f5ed07fa15cb91adcf8be0d426c05fce1066d104ddb2605a83bf3b43d493",
+    "wheels-windows-2022/epzero-1.0.0-cp312-cp312-win_amd64.whl": "b24cdd06d1f87a2927848ba29444480d57809700c55092329acb86079250a36b",
+    "wheels-windows-2022/epzero-1.0.0-cp313-cp313-win_amd64.whl": "02741ca3cbbfa462d9cf2e82c1bdc8c224304b0c36791a83d21e03784b317d2a",
+    "sdist/epzero-1.0.0.tar.gz": "cca16c483eb477eb1fdd27e9afe7cf63e9076027698c9d18dcd6d80d3118f364"
+  },
+  "published": false,
+  "limits": [
+    "Metadata and archive audit supplements CI; no new cross-platform local runtime claim.",
+    "This receipt is not release publication or independent public benchmark acceptance."
+  ]
+}

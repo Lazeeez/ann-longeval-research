@@ -1,0 +1,48 @@
+{
+  "status": "independent_deliverables_complete",
+  "date": "2026-12-02",
+  "tests": {
+    "windows": {
+      "passed": 37,
+      "failed": 0,
+      "skipped": 0,
+      "xml": "build/followup-tests-02.xml",
+      "sha256": "9f1df3166922e7fe3b00dd3aef0ba7f8fc1bf91e96ae75cebcdd22c35f97bb82"
+    },
+    "linux": {
+      "passed": 70,
+      "failed": 0,
+      "skipped": 0,
+      "xml": "build/followup-linux-tests-01.xml",
+      "sha256": "29554ac21eaa9d6b52b19d20665b4e450bc7a922e1be6d164f7bb378da5167d6"
+    }
+  },
+  "files_sha256": {
+    "scripts/pace/intake_followup.py": "5cd251af71efccc8700a2c92a18380364885038e26e741786b37d0857905d548",
+    "scripts/pace/analyze_followup.py": "7f2bc42b5570198fd440e812e8332f134482cb30a0ea011cb8e3195c9cc4e6a9",
+    "scripts/pace/contracts/followup-20261202.json": "1abf00dd90e84952b12302f423ddef32cf9e483ec044597617b18e423b61397f",
+    "scripts/pace/tests/test_intake_followup.py": "9877fa4592341c741c0c5e1f9f449946221cc223b4b7083f67bc86fa53858a63",
+    "scripts/pace/tests/test_analyze_followup.py": "463ea40ff9e63c2a14b06678ec3e5af3de7a1ea63adbaec108029eb1af2aec5a",
+    "../Epzero-research/paper-a/manuscript.md": "48b86dea2786684b1df99d24b742280d86dae879152aecd3d09a5f88a35bec06",
+    "../Epzero-research/paper-a/references.md": "825d707ff28a5e78307d8fcfff6d80ec6487e4655d489f745fd98d70f031fd6f",
+    "../Epzero-research/docs/followup-methods-audit-20261202.md": "babec03c90c6dd27ed0a1a11d008c723f70ec12e46bb4814c626e3174fbcc2b2"
+  },
+  "submitted_archives_sha256": {
+    "build/independent-20261202.tar.gz": "c8e36bcc87feabba5d9dbe1ee6a2f08c073a07db7c6b9bfb8cd456911c4abeaa",
+    "build/progress-independent-20261202.tar.gz": "28de878a47ecd332810b88a854f70c8decbcc89327980cd8e40ecf1a221fa84a",
+    "build/cleanann-execution-20261202.tar.gz": "27bb2b62f82042e52b28167f813508fb432c159c6e39a1e7a5d9204ff13e0f20",
+    "build/realstream-cost-20261202.tar.gz": "c388f9eae94c2592170e385b1c16049a670077110aa7862029e8ff8dbe53faa4"
+  },
+  "product_pr": {
+    "url": "https://github.com/Lazeeez/Epzero/pull/1",
+    "draft": true,
+    "head": "3ead98883826b4a03a5940e9fb9dc5c0b6a9d1cf",
+    "passing_checks": 10
+  },
+  "preview": "build/followup-synthetic-preview-20261202/analysis/complete.json",
+  "limits": [
+    "Synthetic plots validate the pipeline, not research hypotheses.",
+    "PACE results have not been received for the submitted follow-up jobs.",
+    "No merge or release publication performed."
+  ]
+}

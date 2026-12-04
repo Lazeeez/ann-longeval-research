@@ -1,0 +1,203 @@
+{
+  "date": "2026-12-02",
+  "status": "local execution preparation and platform validation complete; PACE execution pending",
+  "ci": {
+    "status": "passed",
+    "run_url": "https://github.com/Lazeeez/Epzero/actions/runs/46859406416",
+    "commit": "3ead98883826b4a03a5940e9fb9dc5c0b6a9d1cf",
+    "version": "0.7.0.dev0",
+    "wheel_count": 20,
+    "source_tests": {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "0",
+      "skipped": "0",
+      "tests": "260",
+      "time": "9.759",
+      "timestamp": "2026-12-02T10:17:46.749170+00:00",
+      "hostname": "ip-10-0-141-8"
+    },
+    "jobs": [
+      {
+        "name": "sdist",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "wheels (ubuntu-24.04)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "wheels (windows-2022)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "wheels (macos-15)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "wheels (macos-15-intel)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "wheels (ubuntu-24.04-arm)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "build and test the source distribution",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "name": "publish",
+        "status": "completed",
+        "conclusion": "skipped"
+      }
+    ],
+    "files": {
+      "sdist/epzero-0.7.0.dev0.tar.gz": {
+        "sha256": "e04e210477dc55a3fdd510314cb107ce4a1c06c508dac8c11f851790ca54ecb1",
+        "bytes": 289293
+      },
+      "sdist-validation/sdist-check.json": {
+        "sha256": "fa71e03289cf37951222326230abf51df8d3e4ef3a9c67084dd10d99f9ec8b4e",
+        "bytes": 347
+      },
+      "sdist-validation/sdist-requirements.txt": {
+        "sha256": "d361b6841d4855882b704405f4c5ece9f2aad113ee5703cf09e38b10590c43f5",
+        "bytes": 2143
+      },
+      "sdist-validation/sdist-tests.xml": {
+        "sha256": "03f36d50e6b5056a9c50e951282c49839fcfbd5b77980a16e30deb29b17d8218",
+        "bytes": 31659
+      },
+      "wheels-macos-15/epzero-0.7.0.dev0-cp310-cp310-macosx_13_0_arm64.whl": {
+        "sha256": "229f6559f23fc9184152d5dec41c5f15460c0720df6715f1bb7f255d0d0e7ed5",
+        "bytes": 424015
+      },
+      "wheels-macos-15/epzero-0.7.0.dev0-cp311-cp311-macosx_13_0_arm64.whl": {
+        "sha256": "0c63e4b4e4fe019097d17134ee9f772849ea6279014680c46c35ff828c144a32",
+        "bytes": 425141
+      },
+      "wheels-macos-15/epzero-0.7.0.dev0-cp312-cp312-macosx_13_0_arm64.whl": {
+        "sha256": "e407ff8fe15b5a59374d0b461b25f056befceca7589105669e6cc5fc471946bb",
+        "bytes": 426572
+      },
+      "wheels-macos-15/epzero-0.7.0.dev0-cp313-cp313-macosx_13_0_arm64.whl": {
+        "sha256": "2897971f5566d79e9473950f58766536492f140f6160ba5b268e59b8b75996a0",
+        "bytes": 426620
+      },
+      "wheels-macos-15-intel/epzero-0.7.0.dev0-cp310-cp310-macosx_13_0_x86_64.whl": {
+        "sha256": "9ab2b914f75a5d7e142a030896feb4a1f8cae1d70f8f22b24c97cc5b508da2f6",
+        "bytes": 466714
+      },
+      "wheels-macos-15-intel/epzero-0.7.0.dev0-cp311-cp311-macosx_13_0_x86_64.whl": {
+        "sha256": "e9e75edf28d15acd408a86c0fc245af6cf8271f13bf2365f3c484580391f3522",
+        "bytes": 468002
+      },
+      "wheels-macos-15-intel/epzero-0.7.0.dev0-cp312-cp312-macosx_13_0_x86_64.whl": {
+        "sha256": "6698350c28fd0b8cf388155c24c17fec76205829b29b590c2afec3ff26d3284b",
+        "bytes": 471733
+      },
+      "wheels-macos-15-intel/epzero-0.7.0.dev0-cp313-cp313-macosx_13_0_x86_64.whl": {
+        "sha256": "12d3f57f02412800570077092e256c499a067cce1c16a59b4cea0333995632e0",
+        "bytes": 471818
+      },
+      "wheels-ubuntu-24.04/epzero-0.7.0.dev0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": {
+        "sha256": "4f278dc1ef5a786350a7ea5aaaed3ac9457e1815486c84cb9fbf3b311838e005",
+        "bytes": 745213
+      },
+      "wheels-ubuntu-24.04/epzero-0.7.0.dev0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": {
+        "sha256": "111a81e6f7075136e44206c87b500fd50031b85287fcd885768ec3b93df31f87",
+        "bytes": 746266
+      },
+      "wheels-ubuntu-24.04/epzero-0.7.0.dev0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": {
+        "sha256": "3ca782ab2a579ece049cd2812e57c525bb161c5d80f25af2944ac387128c79d2",
+        "bytes": 749266
+      },
+      "wheels-ubuntu-24.04/epzero-0.7.0.dev0-cp313-cp313-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": {
+        "sha256": "f70586b1a28880154f802113026977302f07b2d764d0a9356bc3b5e369a9f956",
+        "bytes": 749263
+      },
+      "wheels-ubuntu-24.04-arm/epzero-0.7.0.dev0-cp310-cp310-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl": {
+        "sha256": "cee7f4fc0d11a5530694912f4b438183290124bd3c73ac1553ec8cd401b77502",
+        "bytes": 664093
+      },
+      "wheels-ubuntu-24.04-arm/epzero-0.7.0.dev0-cp311-cp311-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl": {
+        "sha256": "895175402219a9418d74da83f3d33ed8ba86b498d6576643374fd9b2efbb00fc",
+        "bytes": 665154
+      },
+      "wheels-ubuntu-24.04-arm/epzero-0.7.0.dev0-cp312-cp312-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl": {
+        "sha256": "2215caaad529d777e826cdd22f94a113cfc70216300461c645832b3d92744be5",
+        "bytes": 666590
+      },
+      "wheels-ubuntu-24.04-arm/epzero-0.7.0.dev0-cp313-cp313-manylinux_2_26_aarch64.manylinux_2_28_aarch64.whl": {
+        "sha256": "57cef70f5b38a7237c0cebb6015fa803d1e7bbe486e5b85cc8946c8bfa6aa667",
+        "bytes": 666617
+      },
+      "wheels-windows-2022/epzero-0.7.0.dev0-cp310-cp310-win_amd64.whl": {
+        "sha256": "6f856bb8726b036f993e2001d53a797bb584c7fcb4be1d5f411b931f55d6cef1",
+        "bytes": 484380
+      },
+      "wheels-windows-2022/epzero-0.7.0.dev0-cp311-cp311-win_amd64.whl": {
+        "sha256": "4a8748ba029d9bc1db2caaa32faa690f1711818b21294f627926750072f59a33",
+        "bytes": 485054
+      },
+      "wheels-windows-2022/epzero-0.7.0.dev0-cp312-cp312-win_amd64.whl": {
+        "sha256": "328a616d09344bcb17a12ed6c05174d40992e2773ddc4c8da3010d4acdab73f3",
+        "bytes": 487687
+      },
+      "wheels-windows-2022/epzero-0.7.0.dev0-cp313-cp313-win_amd64.whl": {
+        "sha256": "451813a2fd44e40616696fed4095cffcbd9fbf588937fb31647ca4c873906d39",
+        "bytes": 487706
+      }
+    },
+    "publication": "skipped; workflow_dispatch on validation branch",
+    "correction": "Git fixture line-ending conversion fixed by .gitattributes -text; original fixture bytes/hashes preserved"
+  },
+  "package_tests": {
+    "cleanann": {
+      "tests": 112,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "realstream_cost": {
+      "tests": 35,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "release_binary": "unmodified pinned source; cargo --locked --release; Rust 1.92.0; eight old sliding cases pass 808 checkpoints",
+  "release_fixture_limit": "inherited fixture text says debug; this binary is release, identified by SHA and build log; saturated fixture not efficacy",
+  "files_sha256": {
+    "build/cleanann-execution-20261202.tar.gz": "27bb2b62f82042e52b28167f813508fb432c159c6e39a1e7a5d9204ff13e0f20",
+    "build/realstream-cost-20261202.tar.gz": "c388f9eae94c2592170e385b1c16049a670077110aa7862029e8ff8dbe53faa4",
+    "build/submit-remaining-20261202.sh": "a0b461cc8ae425b84f414cc0f476ce371bed0a49aa4c67eef7aca41d312a1ca5",
+    "build/cleanann-execution-packaged-tests-linux-final.xml": "4001d87b4b367d321b3fc4aeb8649eb0c44919dd765a71d001299a0427b9dacc",
+    "build/realstream-cost-packaged-tests-linux.xml": "5e2186ddcde2d299a27966760fa6bc38eab6e2320549014d0d39792f92cd2747",
+    "build/cleanann-execution-preparation-tests.xml": "2dd9ea7de376bddc8b33d967a6d2838f959d63de354d34716b2bfcf2c83bc5ca",
+    "build/cleanann-execution-preparation-tests-linux.xml": "cc364de8b1af8fc429241d4480f789672ba84255ca1c41ee295828603a7ea8d9",
+    "build/cleanann-release-target/release/diskann-benchmark": "2d4d433b0aa7e2ff6468c9333df7d3af7ab69a85a52f034f0c028fb7cb6c5481",
+    "build/cleanann-release-execution-01/complete.json": "e4dd9c535cf9bce66725845ab992a5470d39fa299dcf203551bb8f5fae3e69f8",
+    "build/cleanann-release-build.log": "f53be3865b8cf62a5c9f4c62336cedebac9da2383f4a2f80f7b716c3f26db9f0",
+    "build/release-ci-receipt-20261202.json": "7214c5a60416a7b2539549713799a04b9dec1fec1dd00f452b401c4b174f72e5",
+    "build/submission-helper-tests-20261202.json": "6e956145065d3e71ec0bc27458bae17ce4d19b42f39b11c9d97f8535414419d6"
+  },
+  "slurm_documentation": "https://slurm.schedmd.com/sbatch.html",
+  "remaining": [
+    "arXiv 7458177 completion/aggregate intake",
+    "CleanANN public-prefix replay results and correspondence limits",
+    "real-stream cost grid execution/intake",
+    "final scientific claims and manuscript completion based on actual evidence"
+  ],
+  "remote_access": "noninteractive SSH denied; user login needed; no remote submission performed",
+  "no_publication": true,
+  "original_submitted_archives_unchanged": true
+}

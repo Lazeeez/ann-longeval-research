@@ -1,0 +1,612 @@
+{
+  "date": "2026-12-02",
+  "scope": "collection metadata compatibility and local recovery; not ANN efficacy or total memory bounds",
+  "churn": {
+    "metadata-churn-linux-dense-01": {
+      "plan": {
+        "cycles": 8192,
+        "documents": 8,
+        "compact_every": 32,
+        "checkpoints": [
+          0,
+          64,
+          256,
+          1024,
+          4096,
+          8192
+        ],
+        "runner_sha256": "c5753ec53873b12cc5a50aa2a623a96ad562f0da1453b1a058f914863900b696",
+        "ir_sha256": "31aea1f6a63e9827840618ea298c86c11001a49c5b50b3cac1b4043c6d4ab96d",
+        "native_sha256": "1778c5115a02c1ed93e69b5fd537ea9fc2f1e8ccc66b5c6957ce14bbc8b5648a",
+        "source_package": "/mnt/c/Users/Lajat/w1/Oryx/build/collection-compaction-linux/package/epzero",
+        "epzero_version": "0.6.0",
+        "scope": "fixed live population and vocabulary; replaces all documents each cycle; load/save at checkpoints",
+        "limits": [
+          "shallow container estimates exclude keys/values and process overhead",
+          "constant vocabulary does not test text-index vocabulary growth",
+          "not a performance benchmark"
+        ]
+      },
+      "observations": [
+        {
+          "cycle": 0,
+          "live": 8,
+          "next_label": 8,
+          "metadata_version": 1,
+          "stored_label_entries": 8,
+          "ids_container_bytes": 120,
+          "reverse_map_bytes": 272,
+          "metadata_file_bytes": 72,
+          "native_bytes": 1836,
+          "native_capacity": 8,
+          "native_tombstones": 0
+        },
+        {
+          "cycle": 64,
+          "live": 8,
+          "next_label": 520,
+          "metadata_version": 1,
+          "stored_label_entries": 520,
+          "ids_container_bytes": 4280,
+          "reverse_map_bytes": 272,
+          "metadata_file_bytes": 3144,
+          "native_bytes": 99612,
+          "native_capacity": 512,
+          "native_tombstones": 0
+        },
+        {
+          "cycle": 256,
+          "live": 8,
+          "next_label": 2056,
+          "metadata_version": 1,
+          "stored_label_entries": 2056,
+          "ids_container_bytes": 17304,
+          "reverse_map_bytes": 272,
+          "metadata_file_bytes": 12360,
+          "native_bytes": 99612,
+          "native_capacity": 512,
+          "native_tombstones": 0
+        },
+        {
+          "cycle": 1024,
+          "live": 8,
+          "next_label": 8200,
+          "metadata_version": 1,
+          "stored_label_entries": 8200,
+          "ids_container_bytes": 68568,
+          "reverse_map_bytes": 272,
+          "metadata_file_bytes": 49224,
+          "native_bytes": 99612,
+          "native_capacity": 512,
+          "native_tombstones": 0
+        },
+        {
+          "cycle": 4096,
+          "live": 8,
+          "next_label": 32776,
+          "metadata_version": 1,
+          "stored_label_entries": 32776,
+          "ids_container_bytes": 278360,
+          "reverse_map_bytes": 272,
+          "metadata_file_bytes": 196680,
+          "native_bytes": 99612,
+          "native_capacity": 512,
+          "native_tombstones": 0
+        },
+        {
+          "cycle": 8192,
+          "live": 8,
+          "next_label": 65544,
+          "metadata_version": 1,
+          "stored_label_entries": 65544,
+          "ids_container_bytes": 562904,
+          "reverse_map_bytes": 272,
+          "metadata_file_bytes": 393288,
+          "native_bytes": 99612,
+          "native_capacity": 512,
+          "native_tombstones": 0
+        }
+      ],
+      "complete": {
+        "status": "passed",
+        "cycles": 8192,
+        "elapsed_seconds": 3.5355862279999997,
+        "final": {
+          "cycle": 8192,
+          "live": 8,
+          "next_label": 65544,
+          "metadata_version": 1,
+          "stored_label_entries": 65544,
+          "ids_container_bytes": 562904,
+          "reverse_map_bytes": 272,
+          "metadata_file_bytes": 393288,
+          "native_bytes": 99612,
+          "native_capacity": 512,
+          "native_tombstones": 0
+        },
+        "plan_sha256": "efee465aeca99aba7e2b5530b546766fe0bb0f40960190756ca5671116d9c326",
+        "observations_sha256": "1a5ae24410373bc0091ae5206b6f0557f3dc2db728f7d5c028bf89416cfbc8a7"
+      }
+    },
+    "metadata-churn-linux-sparse-01": {
+      "plan": {
+        "cycles": 8192,
+        "documents": 8,
+        "compact_every": 32,
+        "checkpoints": [
+          0,
+          64,
+          256,
+          1024,
+          4096,
+          8192
+        ],
+        "runner_sha256": "c5753ec53873b12cc5a50aa2a623a96ad562f0da1453b1a058f914863900b696",
+        "ir_sha256": "a6392eb1272ad8c9de4693558da6e4d284e5bfc23a07ce1568523bd6f8d110c9",
+        "native_sha256": "1778c5115a02c1ed93e69b5fd537ea9fc2f1e8ccc66b5c6957ce14bbc8b5648a",
+        "source_package": "/mnt/c/Users/Lajat/w1/Oryx/build/collection-sparse-linux/package/epzero",
+        "epzero_version": "0.6.0",
+        "scope": "fixed live population and vocabulary; replaces all documents each cycle; load/save at checkpoints",
+        "limits": [
+          "shallow container estimates exclude keys/values and process overhead",
+          "constant vocabulary does not test text-index vocabulary growth",
+          "not a performance benchmark"
+        ]
+      },
+      "observations": [
+        {
+          "cycle": 0,
+          "live": 8,
+          "next_label": 8,
+          "metadata_version": 2,
+          "stored_label_entries": 8,
+          "ids_container_bytes": 352,
+          "reverse_map_bytes": 272,
+          "metadata_file_bytes": 144,
+          "native_bytes": 1836,
+          "native_capacity": 8,
+          "native_tombstones": 0
+        },
+        {
+          "cycle": 64,
+          "live": 8,
+          "next_label": 520,
+          "metadata_version": 2,
+          "stored_label_entries": 8,
+          "ids_container_bytes": 352,
+          "reverse_map_bytes": 272,
+          "metadata_file_bytes": 162,
+          "native_bytes": 99612,
+          "native_capacity": 512,
+          "native_tombstones": 0
+        },
+        {
+          "cycle": 256,
+          "live": 8,
+          "next_label": 2056,
+          "metadata_version": 2,
+          "stored_label_entries": 8,
+          "ids_container_bytes": 352,
+          "reverse_map_bytes": 272,
+          "metadata_file_bytes": 171,
+          "native_bytes": 99612,
+          "native_capacity": 512,
+          "native_tombstones": 0
+        },
+        {
+          "cycle": 1024,
+          "live": 8,
+          "next_label": 8200,
+          "metadata_version": 2,
+          "stored_label_entries": 8,
+          "ids_container_bytes": 352,
+          "reverse_map_bytes": 272,
+          "metadata_file_bytes": 171,
+          "native_bytes": 99612,
+          "native_capacity": 512,
+          "native_tombstones": 0
+        },
+        {
+          "cycle": 4096,
+          "live": 8,
+          "next_label": 32776,
+          "metadata_version": 2,
+          "stored_label_entries": 8,
+          "ids_container_bytes": 352,
+          "reverse_map_bytes": 272,
+          "metadata_file_bytes": 180,
+          "native_bytes": 99612,
+          "native_capacity": 512,
+          "native_tombstones": 0
+        },
+        {
+          "cycle": 8192,
+          "live": 8,
+          "next_label": 65544,
+          "metadata_version": 2,
+          "stored_label_entries": 8,
+          "ids_container_bytes": 352,
+          "reverse_map_bytes": 272,
+          "metadata_file_bytes": 180,
+          "native_bytes": 99612,
+          "native_capacity": 512,
+          "native_tombstones": 0
+        }
+      ],
+      "complete": {
+        "status": "passed",
+        "cycles": 8192,
+        "elapsed_seconds": 3.511211314999997,
+        "final": {
+          "cycle": 8192,
+          "live": 8,
+          "next_label": 65544,
+          "metadata_version": 2,
+          "stored_label_entries": 8,
+          "ids_container_bytes": 352,
+          "reverse_map_bytes": 272,
+          "metadata_file_bytes": 180,
+          "native_bytes": 99612,
+          "native_capacity": 512,
+          "native_tombstones": 0
+        },
+        "plan_sha256": "41b1281ef75a2dadc8ed887833c0b772d2203f9aa40de3ff2fc1cf7b00f6c8e1",
+        "observations_sha256": "b5a51e5bc591d24db9d0e7609ace90d5c5bec47a3ce9a475ec158b9f275d4915"
+      }
+    },
+    "metadata-churn-windows-01": {
+      "plan": {
+        "cycles": 8192,
+        "documents": 8,
+        "compact_every": 32,
+        "checkpoints": [
+          0,
+          64,
+          256,
+          1024,
+          4096,
+          8192
+        ],
+        "runner_sha256": "c5753ec53873b12cc5a50aa2a623a96ad562f0da1453b1a058f914863900b696",
+        "ir_sha256": "a6392eb1272ad8c9de4693558da6e4d284e5bfc23a07ce1568523bd6f8d110c9",
+        "native_sha256": "c49f1cb79b303c6c43b49d79a6a2190a58d53fffc0845c65c609deff023ca4f9",
+        "source_package": "C:\\Users\\Lajat\\w1\\Oryx\\engine\\python\\epzero",
+        "epzero_version": "0.6.0",
+        "scope": "fixed live population and vocabulary; replaces all documents each cycle; load/save at checkpoints",
+        "limits": [
+          "shallow container estimates exclude keys/values and process overhead",
+          "constant vocabulary does not test text-index vocabulary growth",
+          "not a performance benchmark"
+        ]
+      },
+      "observations": [
+        {
+          "cycle": 0,
+          "live": 8,
+          "next_label": 8,
+          "metadata_version": 2,
+          "stored_label_entries": 8,
+          "ids_container_bytes": 352,
+          "reverse_map_bytes": 272,
+          "metadata_file_bytes": 144,
+          "native_bytes": 2156,
+          "native_capacity": 8,
+          "native_tombstones": 0
+        },
+        {
+          "cycle": 64,
+          "live": 8,
+          "next_label": 520,
+          "metadata_version": 2,
+          "stored_label_entries": 8,
+          "ids_container_bytes": 352,
+          "reverse_map_bytes": 272,
+          "metadata_file_bytes": 162,
+          "native_bytes": 120092,
+          "native_capacity": 512,
+          "native_tombstones": 0
+        },
+        {
+          "cycle": 256,
+          "live": 8,
+          "next_label": 2056,
+          "metadata_version": 2,
+          "stored_label_entries": 8,
+          "ids_container_bytes": 352,
+          "reverse_map_bytes": 272,
+          "metadata_file_bytes": 171,
+          "native_bytes": 120092,
+          "native_capacity": 512,
+          "native_tombstones": 0
+        },
+        {
+          "cycle": 1024,
+          "live": 8,
+          "next_label": 8200,
+          "metadata_version": 2,
+          "stored_label_entries": 8,
+          "ids_container_bytes": 352,
+          "reverse_map_bytes": 272,
+          "metadata_file_bytes": 171,
+          "native_bytes": 120092,
+          "native_capacity": 512,
+          "native_tombstones": 0
+        },
+        {
+          "cycle": 4096,
+          "live": 8,
+          "next_label": 32776,
+          "metadata_version": 2,
+          "stored_label_entries": 8,
+          "ids_container_bytes": 352,
+          "reverse_map_bytes": 272,
+          "metadata_file_bytes": 180,
+          "native_bytes": 120092,
+          "native_capacity": 512,
+          "native_tombstones": 0
+        },
+        {
+          "cycle": 8192,
+          "live": 8,
+          "next_label": 65544,
+          "metadata_version": 2,
+          "stored_label_entries": 8,
+          "ids_container_bytes": 352,
+          "reverse_map_bytes": 272,
+          "metadata_file_bytes": 180,
+          "native_bytes": 120092,
+          "native_capacity": 512,
+          "native_tombstones": 0
+        }
+      ],
+      "complete": {
+        "status": "passed",
+        "cycles": 8192,
+        "elapsed_seconds": 3.4974572001956403,
+        "final": {
+          "cycle": 8192,
+          "live": 8,
+          "next_label": 65544,
+          "metadata_version": 2,
+          "stored_label_entries": 8,
+          "ids_container_bytes": 352,
+          "reverse_map_bytes": 272,
+          "metadata_file_bytes": 180,
+          "native_bytes": 120092,
+          "native_capacity": 512,
+          "native_tombstones": 0
+        },
+        "plan_sha256": "ec0c58e1bdd8ea353ef7d8ce8e889b0869228d3141c89795191e783459479fd9",
+        "observations_sha256": "ad487ea833ca8a0b560850a8c68fc27a4b3555358a37aff94ececa2a1835860d"
+      }
+    }
+  },
+  "recovery": {
+    "collection-recovery-windows-sparse-01": {
+      "plan": {
+        "cycles": 24,
+        "readers": 2,
+        "compact_every": 8,
+        "crashes": "cycle % 6 == 0 before publication; cycle % 6 == 3 after publication",
+        "initial_documents": 34,
+        "metric": "l2",
+        "runner_sha256": "227d1dc4c576282b0dca266d526ab6c62f37ba994e03ea73d5f697c645b99bb2",
+        "epzero_version": "0.6.0",
+        "native_sha256": "c49f1cb79b303c6c43b49d79a6a2190a58d53fffc0845c65c609deff023ca4f9",
+        "python_sha256": {
+          "ir.py": "a6392eb1272ad8c9de4693558da6e4d284e5bfc23a07ce1568523bd6f8d110c9",
+          "snapshots.py": "73620ab67e2cb932db9681513e376928be83bd6ac505a33f992b6454811608e1",
+          "collection_ids.py": "4f71682bf962777f2aca3f122eed7d20b8bd9c8c834c2f940185c2cf620a6fef"
+        },
+        "limits": [
+          "abrupt process exit, not power loss",
+          "local filesystem only; not PACE/network filesystem",
+          "one writer at a time, readers in separate processes",
+          "process startup is included in parent wall times",
+          "native memory estimate excludes Python label maps and allocator/process overhead"
+        ]
+      },
+      "complete": {
+        "status": "passed",
+        "cycles": 24,
+        "reader_checks": 499,
+        "crashes_before": 4,
+        "crashes_after": 4,
+        "committed_compactions": 2,
+        "final": {
+          "epoch": 23,
+          "documents": 35,
+          "native_tombstones": 207,
+          "native_capacity": 276,
+          "native_bytes": 71864,
+          "historical_label_slots": 726,
+          "live_label_entries": 35,
+          "dense_self_hit": true,
+          "cycle": 24,
+          "crash": "before",
+          "compact_requested": true,
+          "wall_seconds": 0.4232725000474602,
+          "snapshot_bytes": 32060,
+          "generations": 2
+        },
+        "dense_self_recall": 1.0,
+        "reader_p95_ms": 4.630450182594357,
+        "max_snapshot_bytes_after_cleanup": 51879,
+        "max_native_bytes": 71864,
+        "max_native_tombstones": 207,
+        "evidence_sha256": {
+          "cycles.json": "51ebcaade49b7f6a4c50e697d58d3f7cc745efc2b910b6505cee255ab18256ce",
+          "plan.json": "4ebe4ffb6b9d17d124b54a4ac04d8e4d09f2c3705385a710c92999d85f82a741",
+          "reader-0.jsonl": "0dc0ed0fbe22169b3d0198642f440415a2059669def877e40cd5b0f71b74e073",
+          "reader-1.jsonl": "ea7320e915b1fc0aacc1c9bb9c1c8111d8f839823e639105e5f8311d2aa74936"
+        }
+      }
+    },
+    "collection-recovery-linux-sparse-01": {
+      "plan": {
+        "cycles": 48,
+        "readers": 2,
+        "compact_every": 8,
+        "crashes": "cycle % 6 == 0 before publication; cycle % 6 == 3 after publication",
+        "initial_documents": 34,
+        "metric": "l2",
+        "runner_sha256": "227d1dc4c576282b0dca266d526ab6c62f37ba994e03ea73d5f697c645b99bb2",
+        "epzero_version": "0.6.0",
+        "native_sha256": "1778c5115a02c1ed93e69b5fd537ea9fc2f1e8ccc66b5c6957ce14bbc8b5648a",
+        "python_sha256": {
+          "ir.py": "a6392eb1272ad8c9de4693558da6e4d284e5bfc23a07ce1568523bd6f8d110c9",
+          "snapshots.py": "73620ab67e2cb932db9681513e376928be83bd6ac505a33f992b6454811608e1",
+          "collection_ids.py": "4f71682bf962777f2aca3f122eed7d20b8bd9c8c834c2f940185c2cf620a6fef"
+        },
+        "limits": [
+          "abrupt process exit, not power loss",
+          "local filesystem only; not PACE/network filesystem",
+          "one writer at a time, readers in separate processes",
+          "process startup is included in parent wall times",
+          "native memory estimate excludes Python label maps and allocator/process overhead"
+        ]
+      },
+      "complete": {
+        "status": "passed",
+        "cycles": 48,
+        "reader_checks": 3664,
+        "crashes_before": 8,
+        "crashes_after": 8,
+        "committed_compactions": 4,
+        "final": {
+          "epoch": 47,
+          "documents": 35,
+          "native_tombstones": 207,
+          "native_capacity": 552,
+          "native_bytes": 114368,
+          "historical_label_slots": 1418,
+          "live_label_entries": 35,
+          "dense_self_hit": true,
+          "cycle": 48,
+          "crash": "before",
+          "compact_requested": true,
+          "wall_seconds": 1.0551164950000071,
+          "snapshot_bytes": 32131,
+          "generations": 2
+        },
+        "dense_self_recall": 1.0,
+        "reader_p95_ms": 42.691337599992345,
+        "max_snapshot_bytes_after_cleanup": 91918,
+        "max_native_bytes": 120624,
+        "max_native_tombstones": 415,
+        "evidence_sha256": {
+          "cycles.json": "a11167a67360977d7b08c4c69ddc57d6d69c67c41910838c372a007ba716dc5a",
+          "plan.json": "6cf125b55b20eb56519596f42cee3307ba079160471e3f19ea0986512151ec84",
+          "reader-0.jsonl": "5a26e81c7c6ff50edc704be313619de5d6257b196380d56b3633ed0406b7c276",
+          "reader-1.jsonl": "48a0db360205a834680c83cc7e39171c9a992781d79d198ad75da78592af8df3"
+        }
+      }
+    }
+  },
+  "tests": {
+    "windows": {
+      "tests": 102,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2,
+      "report_sha256": "835639aaf1957a4cb58c47b191b215cb1e739ba8c0f0ae4473f5b2048e3e135d",
+      "skip_reasons": [
+        "could not import 'pytrec_eval': No module named 'pytrec_eval'",
+        "symlinks require platform privileges"
+      ]
+    },
+    "linux_fresh_wheel": {
+      "tests": 102,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "report_sha256": "8466c628fac82915d981d8e407cbe6ac7286f7e69a780ca32f93078ac51f5304",
+      "skip_reasons": []
+    }
+  },
+  "wheel": {
+    "name": "epzero-0.6.0-cp312-cp312-linux_x86_64.whl",
+    "sha256": "667e031f6a57abdf3f28d17dc60828fc4c17712320c2f8bb6e379ccbbc43fd7f"
+  },
+  "installed_cli": {
+    "documents": 8,
+    "dimensions": 8,
+    "keyword_search": true,
+    "label_slots": 65544,
+    "retired_label_slots": 65536,
+    "live_label_entries": 8,
+    "native_tombstones": 0,
+    "native_capacity": 512,
+    "native_bytes": 99612,
+    "snapshot_bytes": 4352,
+    "snapshots": [
+      {
+        "generation": "generation-b143c776117442ef86e116a839cba70b",
+        "committed": true,
+        "bytes": 2176,
+        "modified_ns": 1796184475266068800,
+        "components": [
+          "ids.json",
+          "text.epzero",
+          "vectors.epzero"
+        ]
+      },
+      {
+        "generation": "generation-d5e6882afbfb473db5fcb496305b4ffe",
+        "committed": false,
+        "bytes": 2176,
+        "modified_ns": 1796184473841939600,
+        "components": [
+          "ids.json",
+          "text.epzero",
+          "vectors.epzero"
+        ]
+      }
+    ]
+  },
+  "source_sha256": {
+    "engine/python/epzero/ir.py": "a6392eb1272ad8c9de4693558da6e4d284e5bfc23a07ce1568523bd6f8d110c9",
+    "engine/python/epzero/collection_ids.py": "4f71682bf962777f2aca3f122eed7d20b8bd9c8c834c2f940185c2cf620a6fef",
+    "engine/python/epzero/snapshots.py": "73620ab67e2cb932db9681513e376928be83bd6ac505a33f992b6454811608e1",
+    "engine/python/epzero/collection_cli.py": "40068bfc97b6cd5d4cc661bd1a62967e3c00a59e9f5678e587f0bd94aafdfaa6",
+    "engine/fuzz/make_seeds.cpp": "ebcd31d50f0a0f84c9af7403025b5986507fe8d647a67f83d1b7fb503768e2ef",
+    "scripts/pace/collection_metadata_churn.py": "c5753ec53873b12cc5a50aa2a623a96ad562f0da1453b1a058f914863900b696",
+    "scripts/pace/collection_recovery.py": "227d1dc4c576282b0dca266d526ab6c62f37ba994e03ea73d5f697c645b99bb2"
+  },
+  "released_fixture_provenance": {
+    "producer": "released PyPI epzero 0.6.0, unmodified installed Python and native extension",
+    "python_ir_sha256": "c6018b266ce4c837d51d982db2c2d3c516fa997664321f43005e3930b3400945",
+    "native_sha256": "c49f1cb79b303c6c43b49d79a6a2190a58d53fffc0845c65c609deff023ca4f9",
+    "v1_manifest": "added by this fixture generator around identical release-written components; not a released manifest format",
+    "expected_live_ids": [
+      "a",
+      "c",
+      "d"
+    ],
+    "expected_next_label": 5,
+    "files": {
+      "legacy/ids.json": "ab000b8f4627f5e9f997858e37c1db4b3f39f82cf1541339696cc867c0b7ae86",
+      "legacy/text.epzero": "24dccc2ddcfa2eb744b1ed6c10d71dcaa1b08007f0f80222a2e04bee96e6ceda",
+      "legacy/vectors.epzero": "4b646e1dd05fce42a51091d06712d7f4173206d3909099f4e1113d8606fb6ea6",
+      "v1/collection.json": "49e283ad80fd9f5f7a96780ba44bed1a40839ac44da989fd152fd97052a8e35d",
+      "v1/generation-0123456789abcdef0123456789abcdef/ids.json": "ab000b8f4627f5e9f997858e37c1db4b3f39f82cf1541339696cc867c0b7ae86",
+      "v1/generation-0123456789abcdef0123456789abcdef/text.epzero": "24dccc2ddcfa2eb744b1ed6c10d71dcaa1b08007f0f80222a2e04bee96e6ceda",
+      "v1/generation-0123456789abcdef0123456789abcdef/vectors.epzero": "4b646e1dd05fce42a51091d06712d7f4173206d3909099f4e1113d8606fb6ea6"
+    }
+  },
+  "generated_format_seeds": {
+    "empty-exhausted-v2.json": "007ebc72a0f6fa263c76d598aa4cd442bef8e330704553c44d58c5d0702d9a55",
+    "valid-v1.json": "f571bccd395a31ded147b4a73a5987226b486e9506fffddc2406499287eb629d",
+    "valid-v2.json": "255fc36bd6ef854ac22ff801529e158e122b33174634c9257218942f9d76de49"
+  },
+  "limits": [
+    "The paired baseline is the frozen previous development implementation, not a released v1-manifest package.",
+    "Only live metadata entry count is bounded by live documents; file bytes also depend on ID and integer lengths.",
+    "Shallow container sizes exclude keys, values, allocator and process overhead; native reserved capacity and vocabulary growth remain separate.",
+    "Sparse dictionaries and explicit label pairs can cost more per live entry than the old dense representation in fresh collections.",
+    "Legacy and v1 are readable; saved v2 requires upgraded readers. Migration initially parses the old dense array.",
+    "Recovery tests cover abrupt process exit on local filesystems, not power loss or PACE/network-filesystem behavior.",
+    "Generated codec seeds and deterministic randomized tests are not a coverage-guided fuzz campaign.",
+    "No research quality/cost comparison or universal memory/performance claim follows from these tests."
+  ]
+}

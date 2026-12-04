@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-02",
+  "status": "passed locally; remote platform matrix not executed",
+  "jobs": {
+    "7473644": "running in latest user-provided snapshot, completion not supplied",
+    "7458177": "pending Priority in latest user-provided snapshot, completion not supplied"
+  },
+  "submitted_archives_unchanged": true,
+  "package_version": "0.7.0.dev0",
+  "tests": {
+    "tests.xml": {
+      "tests": 260,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "archive-tests.xml": {
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "test_classes": {
+    "python.tests.test_auto": 24,
+    "python.tests.test_collection_cli": 3,
+    "python.tests.test_collection_compact": 7,
+    "python.tests.test_collection_ids": 34,
+    "python.tests.test_epzero": 20,
+    "python.tests.test_haystack.TestEpzeroDocumentStore": 49,
+    "python.tests.test_haystack": 2,
+    "python.tests.test_ingest": 8,
+    "python.tests.test_ir": 44,
+    "python.tests.test_langchain": 10,
+    "python.tests.test_langchain.TestStandardVectorStore": 25,
+    "python.tests.test_llamaindex": 5,
+    "python.tests.test_metadata": 4,
+    "python.tests.test_snapshots": 14,
+    "python.tests.test_storage_reclamation": 11
+  },
+  "workflow_validation": "YAML parsed and embedded Python compiled; remote Actions not executed",
+  "distribution": {
+    "status": "passed",
+    "wheel_sha256": "eaff84e411725d9c4a5e200b5d196f99ea036608052410b3948ce2b63a8a49b1",
+    "license_matches_repository": true,
+    "license_member": "epzero-0.7.0.dev0.dist-info/licenses/LICENSE",
+    "source_archive_sha256": "2191ba422784cdf4b331fa7859bb88d737bf5c87359353fdfdf7e1036d9bf97c"
+  },
+  "sha256": {
+    ".github/workflows/wheels.yml": "eb8fbdd4af53866b2091ea0f7b91026f538523deab4808b6fd9025e6c836bcfa",
+    "scripts/verify_sdist.py": "1de95090b36ba8d839f052a30453a9522e1a3af9a33614ed0c45f675f9eb5354",
+    "scripts/tests/test_verify_sdist.py": "1647f15cb3c34cb175b35fde0acb146385d0495627d873dd61dee005d83577f9",
+    "engine/pyproject.toml": "2e77c7a00fc52320752ea62b379af52cd8a12030b74c206544687d7a4ac70969",
+    "engine/LICENSE": "b53f6ce778bd3ccbd5e5857481610d63f3c2042eb4a25d7e63795d3e1f57464e",
+    "engine/CHANGELOG.md": "517c09906ccc0f87c622fcf94b90a5c0207bc1d377246ce04573b15bf71e9f1c",
+    "CONTRIBUTING.md": "45d0e7a7732385239515b0eec286058b48f754b51946f1ca00d9bede8b1440e3",
+    "build/full-release-02/dist/epzero-0.7.0.dev0.tar.gz": "2191ba422784cdf4b331fa7859bb88d737bf5c87359353fdfdf7e1036d9bf97c",
+    "build/full-release-02/wheels/epzero-0.7.0.dev0-cp312-cp312-linux_x86_64.whl": "eaff84e411725d9c4a5e200b5d196f99ea036608052410b3948ce2b63a8a49b1",
+    "build/full-release-02/distribution-check.json": "2ba9718421ce66f7fe992a769fdbbe5dedad5e14ef79afc0c8e83ed8a2bf48fc",
+    "build/full-release-02/sdist-check.json": "5cc25eb1b4a6b619646f9f95fbdb5d7040cab6901f0fa25a2bcd5e5a78343ea3",
+    "build/full-release-04/complete.json": "ead9ff1e5e23f5b659c02a766482ffdd2b8213c117eebf0b4a2779263057a041",
+    "build/full-release-04/requirements.txt": "6d29804d820100a601509e9b1a56fc98c2655de67fd9772a01f28ec27f21ce23",
+    "build/full-release-04/tests.xml": "fce557632db9c60feb9394ee4eb45edd08d1e4b76b63f69ae0f65fc128cbe123",
+    "build/full-release-04/archive-tests.xml": "aa9ff992b42f14106c10f9609cd5e112a01c207e0b6d6409671fa2dd6cd2bf83",
+    "build/full-release-04/pip-check.log": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09"
+  },
+  "limits": [
+    "Linux CPython 3.12 validation, not all supported OS/Python/architecture combinations",
+    "local YAML/embedded-script checks, not an executed GitHub Actions run",
+    "adapter tests use deterministic/mock embeddings, not semantic retrieval quality",
+    "no package published and no PACE job changed"
+  ]
+}

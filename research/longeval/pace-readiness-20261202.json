@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-02",
+  "status": "local preparation complete; remote readiness output required",
+  "tests": {
+    "pace-readiness-tests-01.xml": {
+      "tests": 37,
+      "sha256": "685d573c415fd7656302fa99cfba910582ffa405d2f0433ffd078c0758571516"
+    },
+    "pace-readiness-tests-final.xml": {
+      "tests": 14,
+      "sha256": "267950a6accad4c8f4a24015ed032df843cae765cc87614fa112b35c064124bd"
+    },
+    "pace-readiness-tests-linux.xml": {
+      "tests": 14,
+      "sha256": "fd93367baefec0c0fe795b8b3fc74ddba44dcfaaff35f91cfe1021afb2707f27"
+    }
+  },
+  "header_evidence": {
+    "kind": "public header inspection only; not full download or provenance authentication",
+    "observed_at_utc": "2026-12-02T07:12:50.202073+00:00",
+    "files": [
+      {
+        "url": "https://comp21storage.z5.web.core.windows.net/comp21/MSFT-TURING-ANNS/base1b.fbin",
+        "status": 206,
+        "content_range": "bytes 0-7/400000000008",
+        "content_length": "8",
+        "etag": "\"0x8DBD5894EBA566D\"",
+        "header_hex": "00ca9a3b64000000",
+        "rows_dimensions": [
+          1000000000,
+          100
+        ]
+      },
+      {
+        "url": "https://comp21storage.z5.web.core.windows.net/comp21/MSFT-TURING-ANNS/testQuery10K.fbin",
+        "status": 206,
+        "content_range": "bytes 0-7/4000008",
+        "content_length": "8",
+        "etag": "\"0x8DBD587A6446E5E\"",
+        "header_hex": "1027000064000000",
+        "rows_dimensions": [
+          10000,
+          100
+        ]
+      }
+    ]
+  },
+  "replay_config_unchanged": true,
+  "replay_config_sha256": "fbeafa981e66c6135f1a543fe02406dbbe6029159e85da36407f65fa6bab235e",
+  "source_and_evidence_sha256": {
+    "scripts/pace/pace_readiness.py": "3b11c2deeac614c29e82b79ffb9476cc945870308509aec7536d3fbebe74efbb",
+    "scripts/pace/tests/test_pace_readiness.py": "bcf538dc050bd90fc29ac424696811597bb506c29cb2640c9ecbaf6a1550eee6",
+    "scripts/pace/audit_cleanann_artifacts.py": "907bf808772e552b619255702e54ddbb138013c249fc833e8e9ed613e6ae8740",
+    "build/msturing-public-headers-20261202/headers.json": "71591ef984efacfcdd3d1909513ca2956c13da04fe19c970d6497a3591cf5c72",
+    "build/cleanann-author-artifacts-data-corrected/audit.json": "1acc520b999cafc5a09d0bc97782429bcb3f0cfc11a1834f0a43cee8835809cf",
+    "docs/pace-readiness-20261202.md": "9d9b0a32896d5ee2c20cd67e8d436579cd98d28248e057197ba5cb6ade4bb3fa"
+  },
+  "correction": "public MSTuring uses 100 dimensions; prior 128 requirement was unverified paper metadata",
+  "limits": [
+    "headers do not verify full payload or author data identity",
+    "no remote job completion evidence received",
+    "no jobs changed or submitted"
+  ]
+}

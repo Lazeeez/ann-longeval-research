@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-03",
+  "public_package": {
+    "version": "0.6.0",
+    "classifier": "Beta"
+  },
+  "collection_pr": {
+    "url": "https://github.com/Lazeeez/Epzero/pull/1",
+    "status": "draft",
+    "passing_pr_checks": 10
+  },
+  "stable_candidate": {
+    "version": "1.0.0",
+    "commit": "fdc7ea7fd8432ec4bf0972b1098b1f51984d36a8",
+    "url": "https://github.com/Lazeeez/Epzero/pull/2",
+    "base": "codex/collection-release-20261202",
+    "status": "draft; unpublished; 11 PR checks and final wheel/source run passed",
+    "wheel_run": "https://github.com/Lazeeez/Epzero/actions/runs/46995733116",
+    "engine_run": "https://github.com/Lazeeez/Epzero/actions/runs/46995737048",
+    "cluster_run": "https://github.com/Lazeeez/Epzero/actions/runs/46995736786",
+    "benchmark_adapter_run": "https://github.com/Lazeeez/Epzero/actions/runs/46995737116",
+    "artifact_audit": "build/stable-artifact-audit-20261203.json",
+    "verified_wheels": 20,
+    "source_tests_passed": 260
+  },
+  "vibe": {
+    "upstream": "f6618700f07c6b78d146ec90abaf69c42b75b16c",
+    "epzero_version": "0.6.0",
+    "local_tests_passed": 6,
+    "upstream_pr": null,
+    "container_validated": false,
+    "independent_results": false
+  },
+  "website": {
+    "local_changes": "benchmark provenance disclosures",
+    "svelte_errors": 0,
+    "svelte_warnings": 0,
+    "deployed": false
+  },
+  "research": {
+    "intake_pipeline": "complete",
+    "windows_tests": 37,
+    "linux_tests": 70,
+    "pending_result_intake": [
+      7478691,
+      7478693
+    ],
+    "latest_scheduler_state": "last user-supplied snapshot only; no live PACE access",
+    "received_results": {
+      "7458177": "passed_aggregate_consistency_with_qualifications",
+      "7478692_0": "passed_structural_validation; 1 of 9 task cells"
+    },
+    "remaining_cost_cells": 8,
+    "arxiv_query_bootstrap_independently_recomputed": false,
+    "cleanann_replacement": "staged package prepared; replacement submission IDs not reported"
+  },
+  "limits": [
+    "Public stable release has not occurred.",
+    "CI statuses are a snapshot, not automatic monitoring.",
+    "Public benchmark acceptance and independent execution remain external outcomes."
+  ]
+}
