@@ -1,0 +1,745 @@
+{
+  "kind": "result-intake plan for the submitted packages; does not claim results received",
+  "cleanann": {
+    "id": "7478691",
+    "evidence": "build/pace-cleanann-replay/jobs/7478691",
+    "archive_sha256": "27bb2b62f82042e52b28167f813508fb432c159c6e39a1e7a5d9204ff13e0f20",
+    "tests": {
+      "count": 112,
+      "identities": [
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_audit_cleanann_artifacts",
+          "test_ablation_cannot_silently_change_other_settings"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_audit_cleanann_artifacts",
+          "test_means_and_checkpoints_keep_arms_and_widths_separate"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_audit_cleanann_artifacts",
+          "test_missing_stages_and_invalid_arms_fail[<lambda>-count]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_audit_cleanann_artifacts",
+          "test_missing_stages_and_invalid_arms_fail[<lambda>-duplicate]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_audit_cleanann_artifacts",
+          "test_missing_stages_and_invalid_arms_fail[<lambda>-incomplete]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_audit_cleanann_artifacts",
+          "test_missing_stages_and_invalid_arms_fail[<lambda>-missing search]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_audit_cleanann_artifacts",
+          "test_missing_stages_and_invalid_arms_fail[<lambda>-overhead]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_audit_cleanann_artifacts",
+          "test_mixed_execution_is_rejected"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_audit_cleanann_artifacts",
+          "test_recall_population_and_range_corruption_is_rejected[average-0.5]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_audit_cleanann_artifacts",
+          "test_recall_population_and_range_corruption_is_rejected[average-nan]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_audit_cleanann_artifacts",
+          "test_recall_population_and_range_corruption_is_rejected[maximum-51]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_audit_cleanann_artifacts",
+          "test_recall_population_and_range_corruption_is_rejected[minimum--1]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_audit_cleanann_artifacts",
+          "test_recall_population_and_range_corruption_is_rejected[num_queries-3]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_audit_cleanann_artifacts",
+          "test_recall_population_and_range_corruption_is_rejected[recall_k-10]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_audit_cleanann_artifacts",
+          "test_recall_population_and_range_corruption_is_rejected[recall_n-10]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_audit_cleanann_artifacts",
+          "test_search_and_timing_corruption_is_rejected[num_tasks-1-settings]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_audit_cleanann_artifacts",
+          "test_search_and_timing_corruption_is_rejected[qps-value3-qps]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_audit_cleanann_artifacts",
+          "test_search_and_timing_corruption_is_rejected[qps-value4-qps]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_audit_cleanann_artifacts",
+          "test_search_and_timing_corruption_is_rejected[qps-value7-repetitions]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_audit_cleanann_artifacts",
+          "test_search_and_timing_corruption_is_rejected[search_l-256-settings]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_audit_cleanann_artifacts",
+          "test_search_and_timing_corruption_is_rejected[search_latencies-value5-latencies]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_audit_cleanann_artifacts",
+          "test_search_and_timing_corruption_is_rejected[search_latencies-value6-disagree]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_audit_cleanann_artifacts",
+          "test_search_and_timing_corruption_is_rejected[search_n-10-settings]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_execution",
+          "test_independent_truth_scan_and_corruption"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_execution",
+          "test_manifest_corruption_rejected"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_execution",
+          "test_manifest_path_escape_rejected[../outside]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_execution",
+          "test_manifest_path_escape_rejected[/outside]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_execution",
+          "test_manifest_path_escape_rejected[a\\\\b]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_all_checkpoint_labels_and_distances_match_bruteforce[1-1]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_all_checkpoint_labels_and_distances_match_bruteforce[12-100]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_all_checkpoint_labels_and_distances_match_bruteforce[7-4]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_changed_input_never_gets_completion_receipt"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_dimension_mismatch_and_trailing_bytes_fail_before_output"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_distance_overflow_rejected_without_receipt"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_duplicate_yaml_keys_and_missing_stages_rejected"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_exact_ties_are_ordered_by_original_id_after_deletion"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_float64_ranking_survives_float32_distance_ties"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_inspection_estimates_without_materializing_matrices"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_invalid_fbin_headers_and_truncation[1234567]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_invalid_fbin_headers_and_truncation[\\x00\\x00\\x00\\x00\\x05\\x00\\x00\\x00]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_invalid_fbin_headers_and_truncation[\\x18\\x00\\x00\\x00\\x05\\x00\\x00\\x00]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_invalid_fbin_headers_and_truncation[]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_invalid_live_histories_and_schema_fail_before_output[change0-non-live]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_invalid_live_histories_and_schema_fail_before_output[change1-reinsertion]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_invalid_live_histories_and_schema_fail_before_output[change2-sequential]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_invalid_live_histories_and_schema_fail_before_output[change3-max_pts]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_invalid_live_histories_and_schema_fail_before_output[change4-range]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_invalid_live_histories_and_schema_fail_before_output[change5-range]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_invalid_live_histories_and_schema_fail_before_output[change6-fewer]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_invalid_live_histories_and_schema_fail_before_output[change7-sequential]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_invalid_workers_fail_before_output[-1]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_invalid_workers_fail_before_output[0]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_invalid_workers_fail_before_output[1.5]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_invalid_workers_fail_before_output[257]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_invalid_workers_fail_before_output[True]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_noncontiguous_live_blocks_match_independent_oracle"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_nonfinite_values_never_get_completion_receipt[-inf]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_nonfinite_values_never_get_completion_receipt[inf]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_nonfinite_values_never_get_completion_receipt[nan]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_groundtruth",
+          "test_spawned_workers_match_serial_with_ties"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_reproduction",
+          "test_arm_configuration_does_not_use_unused_probability_to_disable_bridges"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_reproduction",
+          "test_checksum_and_path_validation"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_reproduction",
+          "test_equal_depth_windows_require_intersection"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_reproduction",
+          "test_exact_groundtruth_preserves_external_ids_and_breaks_ties"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_reproduction",
+          "test_incomplete_or_incorrect_native_output_fails[bad-recall]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_reproduction",
+          "test_incomplete_or_incorrect_native_output_fails[extra-job]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_reproduction",
+          "test_incomplete_or_incorrect_native_output_fails[missing-arm]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_reproduction",
+          "test_incomplete_or_incorrect_native_output_fails[missing-stage]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_reproduction",
+          "test_incomplete_or_incorrect_native_output_fails[nan-recall]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_reproduction",
+          "test_incomplete_or_incorrect_native_output_fails[wrong-count]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_reproduction",
+          "test_incomplete_or_incorrect_native_output_fails[wrong-delete]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_reproduction",
+          "test_incomplete_or_incorrect_native_output_fails[wrong-extrema]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_reproduction",
+          "test_incomplete_or_incorrect_native_output_fails[wrong-order]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_reproduction",
+          "test_incomplete_or_incorrect_native_output_fails[wrong-settings]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_reproduction",
+          "test_invalid_depth_windows[bounds0]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_reproduction",
+          "test_invalid_depth_windows[bounds1]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_reproduction",
+          "test_invalid_depth_windows[bounds2]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_reproduction",
+          "test_invalid_live_ids[ids0-1]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_reproduction",
+          "test_invalid_live_ids[ids1-1]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_reproduction",
+          "test_invalid_live_ids[ids2-1]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_reproduction",
+          "test_invalid_live_ids[ids3-2]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_reproduction",
+          "test_invalid_live_ids[ids4-0]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_reproduction",
+          "test_package_is_repeatable_and_excludes_unavailable_data"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_reproduction",
+          "test_prepare_refuses_overwrite"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_reproduction",
+          "test_recorded_floor_convention[10000000-expected2]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_reproduction",
+          "test_recorded_floor_convention[1024-expected0]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_reproduction",
+          "test_recorded_floor_convention[300000-expected1]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_reproduction",
+          "test_stream_groundtruth_matches_independent_brute_force"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_reproduction",
+          "test_valid_native_output"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_reproduction",
+          "test_wrong_source_revision_is_rejected"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_sliding",
+          "test_changed_inputs_rejected_before_execution"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_sliding",
+          "test_output_audit_rejects_wrong_query_settings_and_missing_stages"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_sliding",
+          "test_reported_configuration_changes_are_rejected[build-alpha-1.3]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_sliding",
+          "test_reported_configuration_changes_are_rejected[build-data-/some/other/base.fbin]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_sliding",
+          "test_reported_configuration_changes_are_rejected[build-distance-cosine]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_sliding",
+          "test_reported_configuration_changes_are_rejected[build-l_build-64]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_sliding",
+          "test_reported_configuration_changes_are_rejected[build-max_degree-32]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_sliding",
+          "test_reported_configuration_changes_are_rejected[build-multi_insert-True]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_sliding",
+          "test_reported_configuration_changes_are_rejected[build-num_threads-2]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_sliding",
+          "test_reported_configuration_changes_are_rejected[build-start_point_strategy-random]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_sliding",
+          "test_reported_configuration_changes_are_rejected[runbook_params-ip_delete_num_to_replace-4]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_sliding",
+          "test_reported_configuration_changes_are_rejected[search_phase-reps-2]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_sliding",
+          "test_sliding_exact_targets_use_only_current_live_ids"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_cleanann_sliding",
+          "test_upstream_absolute_paths_float32_and_null_defaults_are_accepted"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_msturing_download",
+          "test_bad_metadata_rejected[Content-Encoding-gzip]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_msturing_download",
+          "test_bad_metadata_rejected[Content-Length-100]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_msturing_download",
+          "test_bad_metadata_rejected[Content-Range-bytes 0-7/99]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_msturing_download",
+          "test_bad_metadata_rejected[ETag-W/\"weak\"]"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_msturing_download",
+          "test_ignored_range_rejected_before_read"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_msturing_download",
+          "test_object_changes_between_requests"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_msturing_download",
+          "test_prefix_has_correct_header_payload_and_provenance"
+        ],
+        [
+          "build.cleanann-execution-linux-extracted-02.cleanann-execution-20261202.tests.test_msturing_download",
+          "test_truncated_payload_rejected"
+        ]
+      ],
+      "reference_xml_sha256": "4001d87b4b367d321b3fc4aeb8649eb0c44919dd765a71d001299a0427b9dacc"
+    },
+    "required": [
+      "status.txt",
+      "SHA256SUMS",
+      "package-SHA256SUMS",
+      "manifest.json",
+      "tests.xml",
+      "data-provenance.json",
+      "groundtruth-plan.json",
+      "groundtruth-complete.json",
+      "truth-audit.json",
+      "binary.sha256",
+      "replay/provenance.json",
+      "replay/results.json",
+      "replay/complete.json",
+      "hardware.txt",
+      "packages.txt"
+    ],
+    "expected_search_rows": 600
+  },
+  "realstream_cost": {
+    "archive_sha256": "c388f9eae94c2592170e385b1c16049a670077110aa7862029e8ff8dbe53faa4",
+    "tests": {
+      "count": 35,
+      "identities": [
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_realstream_cost",
+          "test_cohorts_tiebreak_and_query_split_preserved"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_realstream_cost",
+          "test_invalid_arrival_identity_rejected[cohort.npy-data0]"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_realstream_cost",
+          "test_invalid_arrival_identity_rejected[lexical-rank.npy-data1]"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_budget",
+          "test_bad_arrival_boundaries_rejected_before_output[ends0]"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_budget",
+          "test_bad_arrival_boundaries_rejected_before_output[ends1]"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_budget",
+          "test_bad_arrival_boundaries_rejected_before_output[ends2]"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_budget",
+          "test_bad_arrival_boundaries_rejected_before_output[ends3]"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_budget",
+          "test_false_cost_and_storage_records_are_rejected[buffer_bytes-100]"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_budget",
+          "test_false_cost_and_storage_records_are_rejected[graph_deletes-999]"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_budget",
+          "test_false_cost_and_storage_records_are_rejected[insert_seconds-nan]"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_budget",
+          "test_false_cost_and_storage_records_are_rejected[maintenance_seconds--1]"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_budget",
+          "test_false_cost_and_storage_records_are_rejected[native_capacity-0]"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_budget",
+          "test_false_cost_and_storage_records_are_rejected[native_live-999]"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_budget",
+          "test_false_cost_and_storage_records_are_rejected[native_tombstones-999]"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_budget",
+          "test_false_cost_and_storage_records_are_rejected[peak_native_bytes_lower_bound-0]"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_budget",
+          "test_false_cost_and_storage_records_are_rejected[process_memory-value9]"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_budget",
+          "test_false_cost_and_storage_records_are_rejected[update_seconds-0]"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_budget",
+          "test_isolated_worker_curves_are_independently_audited"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_budget",
+          "test_query_split_overlap_rejected"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_budget",
+          "test_real_arrival_boundaries_preserved_and_independently_audited"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_budget",
+          "test_semantic_result_corruption_fails_even_with_repaired_hashes"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_churn",
+          "test_all_native_arms_with_deletion_and_search_grid[cosine]"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_churn",
+          "test_all_native_arms_with_deletion_and_search_grid[ip]"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_churn",
+          "test_all_native_arms_with_deletion_and_search_grid[l2]"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_churn",
+          "test_deletion_does_not_renumber_arrival_history_or_fixed_content"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_churn",
+          "test_independent_auditor_rejects_corrupted_results[cohort-content_rank_counts]"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_churn",
+          "test_independent_auditor_rejects_corrupted_results[delta-paired delta]"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_churn",
+          "test_independent_auditor_rejects_corrupted_results[inactive-inactive returned]"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_churn",
+          "test_independent_auditor_rejects_corrupted_results[input-input hash]"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_churn",
+          "test_independent_auditor_rejects_corrupted_results[missing-result cells]"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_churn",
+          "test_independent_auditor_rejects_corrupted_results[targets-exact mismatch]"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_churn",
+          "test_invalid_workload_rejected_before_output_directory"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_churn",
+          "test_metric_targets_and_ties_are_independent_of_label_order"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_churn",
+          "test_refine_offsets_and_buffer_deletions_follow_native_physical_slots"
+        ],
+        [
+          "build.realstream-cost-linux-extracted-01.realstream-cost-20261202.scripts.pace.tests.test_stream_churn",
+          "test_schedule_preserves_live_sets_and_never_reinserts_deleted_ids"
+        ]
+      ],
+      "reference_xml_sha256": "5e2186ddcde2d299a27966760fa6bc38eab6e2320549014d0d39792f92cd2747"
+    },
+    "tasks": [
+      {
+        "id": "7478692_0",
+        "task": 0,
+        "seed": 17,
+        "fraction": 0,
+        "evidence": "build/pace-realstream-cost/jobs/7478692_0",
+        "expected_curves": 105,
+        "expected_calibration_decisions": 63
+      },
+      {
+        "id": "7478693_1",
+        "task": 1,
+        "seed": 17,
+        "fraction": 0.1,
+        "evidence": "build/pace-realstream-cost/jobs/7478693_1",
+        "expected_curves": 105,
+        "expected_calibration_decisions": 63
+      },
+      {
+        "id": "7478693_2",
+        "task": 2,
+        "seed": 17,
+        "fraction": 0.3,
+        "evidence": "build/pace-realstream-cost/jobs/7478693_2",
+        "expected_curves": 105,
+        "expected_calibration_decisions": 63
+      },
+      {
+        "id": "7478693_3",
+        "task": 3,
+        "seed": 29,
+        "fraction": 0,
+        "evidence": "build/pace-realstream-cost/jobs/7478693_3",
+        "expected_curves": 105,
+        "expected_calibration_decisions": 63
+      },
+      {
+        "id": "7478693_4",
+        "task": 4,
+        "seed": 29,
+        "fraction": 0.1,
+        "evidence": "build/pace-realstream-cost/jobs/7478693_4",
+        "expected_curves": 105,
+        "expected_calibration_decisions": 63
+      },
+      {
+        "id": "7478693_5",
+        "task": 5,
+        "seed": 29,
+        "fraction": 0.3,
+        "evidence": "build/pace-realstream-cost/jobs/7478693_5",
+        "expected_curves": 105,
+        "expected_calibration_decisions": 63
+      },
+      {
+        "id": "7478693_6",
+        "task": 6,
+        "seed": 43,
+        "fraction": 0,
+        "evidence": "build/pace-realstream-cost/jobs/7478693_6",
+        "expected_curves": 105,
+        "expected_calibration_decisions": 63
+      },
+      {
+        "id": "7478693_7",
+        "task": 7,
+        "seed": 43,
+        "fraction": 0.1,
+        "evidence": "build/pace-realstream-cost/jobs/7478693_7",
+        "expected_curves": 105,
+        "expected_calibration_decisions": 63
+      },
+      {
+        "id": "7478693_8",
+        "task": 8,
+        "seed": 43,
+        "fraction": 0.3,
+        "evidence": "build/pace-realstream-cost/jobs/7478693_8",
+        "expected_curves": 105,
+        "expected_calibration_decisions": 63
+      }
+    ],
+    "required": [
+      "status.txt",
+      "SHA256SUMS",
+      "package-SHA256SUMS",
+      "protocol.json",
+      "tests.xml",
+      "task.txt",
+      "hardware.txt",
+      "packages.txt",
+      "preparation.json",
+      "vector-audit.json",
+      "sample.json",
+      "input-provenance.json",
+      "budget/plan.json",
+      "budget/complete.json",
+      "budget/audit.json"
+    ],
+    "expected_total_curves": 945,
+    "expected_total_calibration_decisions": 567
+  },
+  "gates": [
+    "verify exact file coverage and every transport digest without executing returned scripts",
+    "compare package identity to original frozen archive, not changed working source",
+    "require exit_code=0 phase=done and the exact test identity sets with no failures/errors/skips",
+    "check all nine seed/deletion cells, consistent sample/input hashes, complete arm and width coverage",
+    "retain calibration failures and evaluation misses; count update costs once per checkpoint",
+    "separate within-node arm comparisons from timing differences across nodes or tasks"
+  ],
+  "limits": [
+    "large input vectors and reference caches are node-local and are not returned",
+    "without reconstructing verified inputs, local checks cannot independently recompute the full exact-neighbor audit",
+    "CleanANN aggregate output lacks per-query IDs; structural re-audit cannot replace a per-query recall audit",
+    "do not apply the historical 251-test intake gate to these 112-test and 35-test packages"
+  ]
+}

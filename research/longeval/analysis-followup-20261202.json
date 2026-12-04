@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-02",
+  "submitted_cpu_job": "user reported submission; ID and results not yet supplied",
+  "arxiv_7458177_modified": false,
+  "submitted_archives_unchanged": true,
+  "tests": {
+    "build/analysis-followup-01/linux-tests.xml": {
+      "tests": 114,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "build/analysis-followup-windows-tests.xml": {
+      "tests": 114,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 1
+    }
+  },
+  "cleanann_reaudit": "eight saved cases passed complete declared-configuration checks",
+  "budget_reaudit": "1260 rows passed stronger accounting checks; previous audit output unchanged",
+  "intake_scope": "transport/configuration gates tested locally; actual PACE job intake awaits returned evidence",
+  "sha256": {
+    "scripts/pace/cleanann_sliding.py": "575a03066a34d70e9468fd49642630e4d30f3a6cf9b89c5fb2cb81dcde504bb3",
+    "scripts/pace/audit_stream_budget.py": "def95302824a02fe3947416ab72c0f79fd472f1e3f523308cb9bcda2e752a1b3",
+    "scripts/pace/intake_independent.py": "55e3fc4945a7dc34d4b84b9041f4a6eaf0c39309cb3cc7a91598662a0234c519",
+    "scripts/pace/tests/test_cleanann_sliding.py": "6db1e76691e98792026108281c061c3065c513f102dd13052a4add7beccd83f0",
+    "scripts/pace/tests/test_stream_budget.py": "12207af93a4e9d00695d2d5160fe03d51b376a9322cf706ef1920171d2c18455",
+    "scripts/pace/tests/test_intake_independent.py": "45bf5ee0c0ec70f8f895d55bb8bae5775afef1b3b71b22b074b7da0ead2bbeb8",
+    "docs/research-analysis-contract-20261202.md": "7548ae99fd463a585da152c1d7d72ca1b320f5d8efc3e480e2a530e714b9952e",
+    "build/analysis-followup-01/cleanann-reaudit.json": "146fa5267a2e4ad967da031cb23c4ac62125c7f58a92371e0371f203cbbd64ed",
+    "build/analysis-followup-01/budget-reaudit.json": "7968e4367713cd1b07ff79655939c0ad63ffc975180f8e932e169f2d4227743a",
+    "build/analysis-followup-01/package-check.json": "f80389b3154a8c588afd7233522a87f19f1eaf2a3a4c5d12f607ba1817052ed7",
+    "build/analysis-followup-01/linux-tests.xml": "f2239acf9cf3178e710a403ff204e621a9e66c6bb0e14048107b0d17be5c9be4",
+    "build/analysis-followup-windows-tests.xml": "0fcc385e3990357563072909f8b9a3465eb501eeeaaf1e33b4897dbfdc3524c8"
+  }
+}

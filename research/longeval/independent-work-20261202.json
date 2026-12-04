@@ -1,0 +1,441 @@
+{
+  "date": "2026-12-02",
+  "status": "local work complete; independent remote research gates remain open",
+  "arxiv_job_7458177_modified": false,
+  "package_version": "0.7.0.dev0",
+  "tests": {
+    "build/independent-release-linux-02/collection-tests.xml": {
+      "tests": 169,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "disabled": 0,
+      "sha256": "1abb3f746bfd32491a5eb12018439bd17dd55b5a99caeb60ffb6a0eaded2594a"
+    },
+    "build/independent-release-linux-02/research-tests.xml": {
+      "tests": 82,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "disabled": 0,
+      "sha256": "35ef5de5096ec378ab46e47e3c2b45ade44bdb0bf6a9948ae46dfc93e674c853"
+    },
+    "build/independent-release-windows-01/collection-tests.xml": {
+      "tests": 169,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 2,
+      "disabled": 0,
+      "sha256": "8e5a9861bd4839c96a1bfd665b32b7b568a0e4348c1d9deac789b2823da3a548"
+    },
+    "build/independent-release-windows-01/research-tests.xml": {
+      "tests": 82,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "disabled": 0,
+      "sha256": "13f5a328e4d5efaa750158116f3a7abbd1088c5b79751bed310fe2eec4954df0"
+    },
+    "build/reclamation-linux-01/native-tests.xml": {
+      "tests": 128,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "disabled": 0,
+      "sha256": "15829a92624929df4f132dd5e8cf49ea73587d67017dc6bb2f121b23c1daf8ff"
+    }
+  },
+  "budget": {
+    "rows": 1260,
+    "query_records": 80640,
+    "selection_outcomes": {
+      "base": {
+        "selected": 108,
+        "unreachable": 0,
+        "evaluation_failures": 5
+      },
+      "more-links": {
+        "selected": 108,
+        "unreachable": 0,
+        "evaluation_failures": 15
+      },
+      "repair": {
+        "selected": 108,
+        "unreachable": 0,
+        "evaluation_failures": 9
+      },
+      "compact": {
+        "selected": 108,
+        "unreachable": 0,
+        "evaluation_failures": 18
+      },
+      "compact-repair": {
+        "selected": 108,
+        "unreachable": 0,
+        "evaluation_failures": 12
+      },
+      "rebuild": {
+        "selected": 108,
+        "unreachable": 0,
+        "evaluation_failures": 9
+      },
+      "exact-buffer": {
+        "selected": 108,
+        "unreachable": 0,
+        "evaluation_failures": 2
+      }
+    },
+    "final_ef16_evaluation_means": {
+      "base": 0.9965277777777778,
+      "more-links": 0.9979166666666667,
+      "repair": 0.9972222222222222,
+      "compact": 0.9909722222222223,
+      "compact-repair": 0.9986111111111111,
+      "rebuild": 0.9875,
+      "exact-buffer": 0.9996527777777777
+    },
+    "execution_limits": {
+      "recorded_on": "2026-12-02",
+      "timings_for_comparative_performance_claims": false,
+      "reason": "Other local diagnostics, audit work and compilation overlapped the development run.",
+      "next_validation": "Sequential workloads on an exclusive PACE CPU node; development data remain static and previously inspected."
+    },
+    "audit_limits": [
+      "selection uses calibration queries only; evaluation can fail the target",
+      "timing and RSS were not independently remeasured",
+      "update costs repeat across ef rows; count once per case/step",
+      "local development comparison; no universal method ranking"
+    ]
+  },
+  "mechanism": {
+    "audit": {
+      "status": "passed",
+      "rows": 54,
+      "query_records": 3456,
+      "plan_sha256": "f3dca72fd646cce386876f971fdf4e3f923b33d8066498adb5d21a1319c89744",
+      "limits": [
+        "saved adjacency consistency, not an independent graph rebuild",
+        "exposure per-node history is not independently replayed",
+        "no causal conclusion follows from this audit"
+      ]
+    },
+    "summary": {
+      "grown/M8/forward": {
+        "mean_recall": 0.9916666666666667,
+        "mean_conditional_newest_minus_oldest_miss": 0.007337526205450733,
+        "seeds": [
+          17,
+          29,
+          43
+        ]
+      },
+      "deleted/M8/forward": {
+        "mean_recall": 0.9979166666666667,
+        "mean_conditional_newest_minus_oldest_miss": 0.0016025641025641027,
+        "seeds": [
+          17,
+          29,
+          43
+        ]
+      },
+      "grown/M8/reverse": {
+        "mean_recall": 0.9942708333333333,
+        "mean_conditional_newest_minus_oldest_miss": 0.0041928721174004195,
+        "seeds": [
+          17,
+          29,
+          43
+        ]
+      },
+      "deleted/M8/reverse": {
+        "mean_recall": 0.9963541666666667,
+        "mean_conditional_newest_minus_oldest_miss": 0.020833333333333336,
+        "seeds": [
+          17,
+          29,
+          43
+        ]
+      },
+      "grown/M8/shuffle": {
+        "mean_recall": 0.9864583333333333,
+        "mean_conditional_newest_minus_oldest_miss": -0.0017221394270574598,
+        "seeds": [
+          17,
+          29,
+          43
+        ]
+      },
+      "deleted/M8/shuffle": {
+        "mean_recall": 0.9953125,
+        "mean_conditional_newest_minus_oldest_miss": 0.0015578563896078994,
+        "seeds": [
+          17,
+          29,
+          43
+        ]
+      },
+      "grown/M16/forward": {
+        "mean_recall": 0.9953125,
+        "mean_conditional_newest_minus_oldest_miss": 0.0020964360587002093,
+        "seeds": [
+          17,
+          29,
+          43
+        ]
+      },
+      "deleted/M16/forward": {
+        "mean_recall": 0.9984375,
+        "mean_conditional_newest_minus_oldest_miss": 0.0,
+        "seeds": [
+          17,
+          29,
+          43
+        ]
+      },
+      "grown/M16/reverse": {
+        "mean_recall": 0.9947916666666667,
+        "mean_conditional_newest_minus_oldest_miss": 0.009433962264150943,
+        "seeds": [
+          17,
+          29,
+          43
+        ]
+      },
+      "deleted/M16/reverse": {
+        "mean_recall": 0.996875,
+        "mean_conditional_newest_minus_oldest_miss": 0.009615384615384616,
+        "seeds": [
+          17,
+          29,
+          43
+        ]
+      },
+      "grown/M16/shuffle": {
+        "mean_recall": 0.99375,
+        "mean_conditional_newest_minus_oldest_miss": 0.0012632799086638603,
+        "seeds": [
+          17,
+          29,
+          43
+        ]
+      },
+      "deleted/M16/shuffle": {
+        "mean_recall": 0.9984375,
+        "mean_conditional_newest_minus_oldest_miss": 0.0029239766081871343,
+        "seeds": [
+          17,
+          29,
+          43
+        ]
+      },
+      "grown/M32/forward": {
+        "mean_recall": 0.9947916666666667,
+        "mean_conditional_newest_minus_oldest_miss": 0.003144654088050314,
+        "seeds": [
+          17,
+          29,
+          43
+        ]
+      },
+      "deleted/M32/forward": {
+        "mean_recall": 0.9984375,
+        "mean_conditional_newest_minus_oldest_miss": 0.0,
+        "seeds": [
+          17,
+          29,
+          43
+        ]
+      },
+      "grown/M32/reverse": {
+        "mean_recall": 0.9942708333333333,
+        "mean_conditional_newest_minus_oldest_miss": 0.009433962264150943,
+        "seeds": [
+          17,
+          29,
+          43
+        ]
+      },
+      "deleted/M32/reverse": {
+        "mean_recall": 0.9973958333333333,
+        "mean_conditional_newest_minus_oldest_miss": 0.008012820512820514,
+        "seeds": [
+          17,
+          29,
+          43
+        ]
+      },
+      "grown/M32/shuffle": {
+        "mean_recall": 0.9942708333333333,
+        "mean_conditional_newest_minus_oldest_miss": -0.000558213716108453,
+        "seeds": [
+          17,
+          29,
+          43
+        ]
+      },
+      "deleted/M32/shuffle": {
+        "mean_recall": 0.9989583333333333,
+        "mean_conditional_newest_minus_oldest_miss": 0.0,
+        "seeds": [
+          17,
+          29,
+          43
+        ]
+      }
+    }
+  },
+  "cleanann": {
+    "cases": 8,
+    "checkpoints": 808,
+    "query_evaluations": 12928,
+    "recall_every_checkpoint": 1.0,
+    "published_positive_regime_reproduced": false,
+    "limits": [
+      "static development images, not paper datasets or a timestamped stream",
+      "one initial insertion batch",
+      "single worker and local debug build; no throughput comparison",
+      "query-time adaptation remains active",
+      "upstream background repair completion is not guaranteed by stage return",
+      "no author-confirmed rounding or N convention",
+      "example depth values and bridge cap are sensitivity controls, not asserted paper configuration",
+      "search widths run in separate processes; no selection based on the resulting recall"
+    ]
+  },
+  "sustained": {
+    "status": "passed",
+    "cycles": 200,
+    "replacements": 12800,
+    "reader_checks": 4710,
+    "reader_pair_p50_ms": 0.09669099995335273,
+    "reader_pair_p95_ms": 0.6563275999724286,
+    "reader_pair_p99_ms": 2.4927291199469392,
+    "final_text": {
+      "documents": 2048,
+      "document_slots": 2048,
+      "terms": 4098,
+      "live_terms": 4098,
+      "postings": 6144
+    },
+    "final_capacity": 2048,
+    "final_native_bytes": 726592,
+    "final_memory": {
+      "rss_bytes": 57188352,
+      "peak_rss_bytes": 57188352
+    },
+    "evidence_sha256": {
+      "plan.json": "d3ccdb706bc620cba39de11ccc34116a6ba7a18699523da7f1bbcce66a29df86",
+      "observations.json": "1632a2f2ca09a07307d1c417b6b62783a34563f565b7231f1c1a36523f0d5201",
+      "reader_seconds.npy": "577dcdcac97107e65078a1f546357ba4b9b2b005b7754bbbc7afc6e2cd9fe905"
+    }
+  },
+  "recovery": {
+    "linux": {
+      "status": "passed",
+      "cycles": 48,
+      "reader_checks": 3724,
+      "crashes_before": 8,
+      "crashes_after": 8,
+      "committed_compactions": 4,
+      "final": {
+        "epoch": 47,
+        "documents": 35,
+        "native_tombstones": 207,
+        "native_capacity": 552,
+        "native_bytes": 114368,
+        "historical_label_slots": 1418,
+        "live_label_entries": 35,
+        "dense_self_hit": true,
+        "cycle": 48,
+        "crash": "before",
+        "compact_requested": true,
+        "wall_seconds": 0.7022544069999412,
+        "snapshot_bytes": 32131,
+        "generations": 2
+      },
+      "dense_self_recall": 1.0,
+      "reader_p95_ms": 44.78463494994571,
+      "max_snapshot_bytes_after_cleanup": 91918,
+      "max_native_bytes": 120624,
+      "max_native_tombstones": 415,
+      "evidence_sha256": {
+        "cycles.json": "fa5770741fa9fb70fefd75e315f8d21fde0de6ed268c4dddced6611093b8e102",
+        "plan.json": "ae6eaf83aa6d0935c445ea9007ce73ef1eefef5a1dbe06e6dd08084330d9d655",
+        "reader-0.jsonl": "3dafab02552f48a83fb072151407fbd55e4e9cb640586247ddee8b30aa52c872",
+        "reader-1.jsonl": "ac31601993641882a452e7edebb0c789c1b216cd32727b0ba55d519073101e4f"
+      }
+    },
+    "windows": {
+      "status": "passed",
+      "cycles": 24,
+      "reader_checks": 660,
+      "crashes_before": 4,
+      "crashes_after": 4,
+      "committed_compactions": 2,
+      "final": {
+        "epoch": 23,
+        "documents": 35,
+        "native_tombstones": 207,
+        "native_capacity": 276,
+        "native_bytes": 71864,
+        "historical_label_slots": 726,
+        "live_label_entries": 35,
+        "dense_self_hit": true,
+        "cycle": 24,
+        "crash": "before",
+        "compact_requested": true,
+        "wall_seconds": 0.3764665999915451,
+        "snapshot_bytes": 32060,
+        "generations": 2
+      },
+      "dense_self_recall": 1.0,
+      "reader_p95_ms": 4.750844847876578,
+      "max_snapshot_bytes_after_cleanup": 51879,
+      "max_native_bytes": 71864,
+      "max_native_tombstones": 207,
+      "evidence_sha256": {
+        "cycles.json": "8382bc53f59d34f8ca5b2e490ca4d820c942fbeccafecd82b5531240ab0c5577",
+        "plan.json": "8f032a6be6af49ae024e3ea814ed88a491c2ee546cd3aafb9559ef217682a562",
+        "reader-0.jsonl": "71344e9a537d56459e7f6d09b438f6e01bb0362c8d881a5ce5ba18c3ddd729fa",
+        "reader-1.jsonl": "331a66a1074142f3d282aa83c698f20bec95a147a225e3b9982c3237bc31be7f"
+      }
+    }
+  },
+  "embedding_adapter": {
+    "documents": 2,
+    "dimensions": 3,
+    "output": "build/ingestion-real-adapter-01/vectors.jsonl",
+    "status": "passed",
+    "provider": "sentence-transformers 5.1.2",
+    "model": "offline BoW fixture",
+    "network": "disabled",
+    "scope": "adapter integration only, not semantic retrieval quality"
+  },
+  "evidence_sha256": {
+    "build/fashion-budget-01/plan.json": "279ebf3b5a540fdce1de04b6ff20ca1a30c90a794a8b2b0ed5bdee6e661e41f7",
+    "build/fashion-budget-01/complete.json": "53a6b20c9fa1cd0df95b84b96780f936fdc2dc01952012816251cab87398dcab",
+    "build/fashion-budget-01/execution-limits.json": "bab47f49277bf400f9b4046dd90ea45c4046f4ef926ecdb641abe1c007a5a0c6",
+    "build/fashion-budget-01-audit.json": "72fdb0321666a46128d5f9db0be6a8e8fd092f5e1e2090f0ac8159bddd1ad7f8",
+    "build/fashion-mechanism-01/plan.json": "f3dca72fd646cce386876f971fdf4e3f923b33d8066498adb5d21a1319c89744",
+    "build/fashion-mechanism-01/complete.json": "0d87902a78e9e776f518cfa219a7256bf5988c5712c36739773d449554cf23ad",
+    "build/fashion-mechanism-01-audit.json": "c76ea61cab8745e03e2b188599a48ca9e115122c5f932207ab3005b2504f3601",
+    "build/cleanann-sliding-03/inputs/plan.json": "65f3533ab020835c7c4e2fe334923e0ed54e0cd942a11fb6b847144a756f3ffa",
+    "build/cleanann-sliding-03/source-verification.json": "a8f14106dbf3161e95747f2296d430da71e22314fb16ac5d8969027f500b8642",
+    "build/cleanann-sliding-03/results/complete.json": "146fa5267a2e4ad967da031cb23c4ac62125c7f58a92371e0371f203cbbd64ed",
+    "build/cleanann-sliding-03/results/binary.json": "37660e76f88cae26c30c52633640f1b74d49cce63f218648eef4a41f932ae926",
+    "build/collection-sustained-01/complete.json": "c68547ddffa4f80ca4140b79f18a542a0532ea1ecd0033f3053a7b6e30098c2e",
+    "build/collection-recovery-reclamation-01/complete.json": "501b3cb3e4d8bf09ab11bd40dd01fc092b43eacf649aaa21942af02800313d75",
+    "build/collection-recovery-reclamation-windows-01/complete.json": "4a77281bb3c1caadb4917f20bfaf8c2a4fded9523ceac873fff186b94a5915f1",
+    "build/ingestion-real-adapter-01.json": "3e470fec7a1556f79af57674a410469d10e93a13aa174d8542a69868d767d2cf"
+  },
+  "wheels": {
+    "epzero-0.7.0.dev0-cp312-cp312-linux_x86_64.whl": "07eae6c7c98df9daa63c4c889cf665b5d0d9148fdf1aed4165895dab57fb14c2",
+    "epzero-0.7.0.dev0-cp311-cp311-win_amd64.whl": "6bf6fdc29d572d3290fcb7ec4b6e237e0fcba253d7887d0438e823b4ea0a08a7"
+  },
+  "open_gates": [
+    "exclusive-node development cost run",
+    "positive published CleanANN regime and configuration provenance",
+    "real-stream matched-cost efficacy and untouched mechanism predictions",
+    "arXiv A1 results from job 7458177",
+    "platform release CI before publication"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "kind": "user-supplied PACE submission and queue snapshot; not result validation",
+  "date_received": "2026-12-02",
+  "observed_at_utc": null,
+  "remote_root": "~/scratch/longeval-20261116/Epzero",
+  "archives_reported_checksum_ok": [
+    "cleanann-execution-20261202.tar.gz",
+    "realstream-cost-20261202.tar.gz"
+  ],
+  "jobs": [
+    {
+      "id": "7478691",
+      "name": "cleanann-replay",
+      "state": "PENDING",
+      "reason": "None",
+      "elapsed": "0:00"
+    },
+    {
+      "id": "7478692_0",
+      "array_id": 7478692,
+      "name": "oryx-real-cost",
+      "state": "PENDING",
+      "reason": "None",
+      "elapsed": "0:00"
+    },
+    {
+      "id": "7478693_[1-8%1]",
+      "array_id": 7478693,
+      "name": "oryx-real-cost",
+      "state": "PENDING",
+      "reason": "None",
+      "elapsed": "0:00",
+      "submitted_dependency": "afterok:7478692",
+      "dependency_source": "validated submission helper; not separately inspected in scontrol"
+    },
+    {
+      "id": "7458177",
+      "name": "arxiv-all",
+      "state": "PENDING",
+      "reason": "QOSGrpGRES",
+      "elapsed": "00:00:00",
+      "accounting_exit_code": "0:0"
+    }
+  ],
+  "submission_receipts": "~/scratch/longeval-20261116/Epzero/build/research-submission-20261202",
+  "limits": [
+    "all jobs pending in supplied snapshot; no numerical result is available",
+    "accounting 0:0 while pending is not a successful execution",
+    "no current scheduler access or background monitoring from this workspace"
+  ]
+}

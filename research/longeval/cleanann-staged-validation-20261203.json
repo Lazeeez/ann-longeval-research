@@ -1,0 +1,38 @@
+{
+  "status": "prepared_and_locally_validated_not_submitted",
+  "archive": "build\\cleanann-staged-20261203.tar.gz",
+  "sha256": "78d272316cf70f42eeee77145214adc649fb000ff5dcee651703452f1b52bfa4",
+  "tests": {
+    "windows": {
+      "passed": 61,
+      "xml": "build/cleanann-staged-tests-02.xml",
+      "sha256": "b51f2b4ed939323d5e676eea64f8a85ae1637cdf8f3d4bbb2c3b76eb5c2e1e79"
+    },
+    "linux": {
+      "passed": 61,
+      "xml": "build/cleanann-staged-linux-tests-01.xml",
+      "sha256": "398096f4bc9561b0bff2aeb43a73f374cf528eb3b876291a5b525e9edf85c445"
+    },
+    "packaged": {
+      "passed": 11,
+      "xml": "build/cleanann-checkpoint-packaged-tests-01.xml",
+      "sha256": "4b15cc296bacb65506bbc8d57fbd9d8125ba6999d4d1c9de2030ed52244c3e19"
+    },
+    "original": {
+      "passed": 112,
+      "xml": "build/cleanann-frozen-with-addon-tests-01.xml",
+      "sha256": "db984ba34161f3b570ab3fc46d1646ed1be2aca031d97bdea1dcc6ead222d557"
+    },
+    "scheduler": {
+      "passed": 3,
+      "xml": "build/cleanann-submit-tests-01.xml",
+      "sha256": "f93c7f36f0d8b0acecd143561606483b8087d6c5abe00fab2526dd955e05d3db"
+    }
+  },
+  "original_archive_sha256": "27bb2b62f82042e52b28167f813508fb432c159c6e39a1e7a5d9204ff13e0f20",
+  "limits": [
+    "single native arm must still fit its wall limit; graph not checkpointed",
+    "replay uses nonexclusive 64-CPU allocation",
+    "no remote cancellation or submission performed"
+  ]
+}

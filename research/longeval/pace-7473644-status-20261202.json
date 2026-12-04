@@ -1,0 +1,30 @@
+{
+  "source": "user-supplied output of pace_readiness.py; not direct cluster access",
+  "observed_at_utc": "2026-12-02T07:21:29.276966+00:00",
+  "job_id": 7473644,
+  "job_name": "oryx-independent",
+  "scheduler_state": "COMPLETED",
+  "scheduler_exit_code": "0:0",
+  "elapsed": "00:09:48",
+  "completion_status": "exit_code=0 phase=done",
+  "reported_evidence_files_present": [
+    "SHA256SUMS", "package-SHA256SUMS", "tests.xml", "packages.txt", "hardware.txt",
+    "budget-audit.json", "mechanism-audit.json", "sustained/complete.json", "recovery/complete.json"
+  ],
+  "remote_folder": "~/scratch/longeval-20261116/Epzero/build/pace-independent/jobs/7473644",
+  "intake_status": "full evidence transfer and local audit pending",
+  "arxiv_job": {"id": 7458177, "state": "PENDING", "reason": "Priority"},
+  "data_inventory": {
+    "candidate_files_found": 0,
+    "entries_examined": 25408,
+    "entry_or_candidate_limit_reached": false,
+    "depth_limit": 7,
+    "scan_errors": [],
+    "interpretation": "no matching filenames in the bounded scan; not proof that data are unavailable elsewhere"
+  },
+  "limits": [
+    "reported successful completion is not independent verification of numerical results",
+    "shared filesystem free space does not establish the user's quota",
+    "no job resubmission needed for evidence intake"
+  ]
+}

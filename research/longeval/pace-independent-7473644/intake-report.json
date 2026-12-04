@@ -1,0 +1,101 @@
+{
+  "status": "passed_with_supplemental_validation",
+  "evidence_files": 1557,
+  "package_files": 182,
+  "tests": {
+    "tests": 251,
+    "passed": 250,
+    "failures": 0,
+    "skipped": 1,
+    "supplemental_tests_passed": 1,
+    "supplement_receipt_sha256": "48d549895098499cb8a2f705cef720f1f9edf3ab2e104392a445e3707b6b94a2",
+    "qualification": "PACE optional TREC test was skipped; identical submitted Python source passed a separate local Linux cross-check"
+  },
+  "package_manifest_sha256": "145ccd30c343a2242839c53358fb8bb95c054788c59c27db28dcc6ad4d7b3c42",
+  "evidence_manifest_sha256": "d6c2d0214d0415fcd256de59c0ad756dba0d9f66c89e90fec15dba532e7fd158",
+  "native_sha256": "df6d426b24bfa1895c89a542ea188f0fe7da7cfda769a78bd9db073507c847bd",
+  "budget": {
+    "rows": 1260,
+    "query_records": 80640,
+    "plan_sha256": "e2ba238bbec7cd7eb84ed6ac5ca7c04c3a85ce2d250e5d89136d47edd7cd240d"
+  },
+  "mechanism": {
+    "status": "passed",
+    "rows": 54,
+    "query_records": 3456,
+    "plan_sha256": "93250eda0ae9f0247a56b6881e1a06bd5ac21bc08fea4f474e4ea9b5b50fd32b",
+    "limits": [
+      "saved adjacency consistency, not an independent graph rebuild",
+      "exposure per-node history is not independently replayed",
+      "no causal conclusion follows from this audit"
+    ]
+  },
+  "sustained": {
+    "status": "passed",
+    "cycles": 200,
+    "replacements": 12800,
+    "reader_checks": 486,
+    "reader_pair_p50_ms": 0.22464455105364323,
+    "reader_pair_p95_ms": 167.68144024536014,
+    "reader_pair_p99_ms": 169.99505988787857,
+    "final_text": {
+      "documents": 2048,
+      "document_slots": 2048,
+      "terms": 4098,
+      "live_terms": 4098,
+      "postings": 6144
+    },
+    "final_capacity": 2048,
+    "final_native_bytes": 726592,
+    "final_memory": {
+      "rss_bytes": 64344064,
+      "peak_rss_bytes": 64344064
+    },
+    "evidence_sha256": {
+      "plan.json": "ba8169009db3f7d9c3b273156a5edd340466ff319d13982c1448a1610a2df8ba",
+      "observations.json": "29a39f06c0af96015fcc688239e6b8f795850a3d0c950e6032e8ff6269172a56",
+      "reader_seconds.npy": "8d3d657293afff07a762b2ce124422c7d2df85817570e45b61aac3d6c3d47ded"
+    }
+  },
+  "recovery": {
+    "status": "passed",
+    "cycles": 48,
+    "reader_checks": 1816,
+    "crashes_before": 8,
+    "crashes_after": 8,
+    "committed_compactions": 4,
+    "final": {
+      "epoch": 47,
+      "documents": 35,
+      "native_tombstones": 207,
+      "native_capacity": 552,
+      "native_bytes": 114368,
+      "historical_label_slots": 1418,
+      "live_label_entries": 35,
+      "dense_self_hit": true,
+      "cycle": 48,
+      "crash": "before",
+      "compact_requested": true,
+      "wall_seconds": 0.19354607304558158,
+      "snapshot_bytes": 32143,
+      "generations": 2
+    },
+    "dense_self_recall": 1.0,
+    "reader_p95_ms": 1.7542422283440828,
+    "max_snapshot_bytes_after_cleanup": 91930,
+    "max_native_bytes": 120624,
+    "max_native_tombstones": 415,
+    "evidence_sha256": {
+      "cycles.json": "145b691605d3be0b5d78df5e180120a64453e9a0cc4fccc695c6f68bee43f923",
+      "plan.json": "f1e9f3027c51e93e3c3fe9d8c91b3292fe4ee3eaa150872d92ca2e357ad15b90",
+      "reader-0.jsonl": "41c549ff2d015bf253c62616f218daa6430ecb7985d1b1d354f7e9f3f14b27bf",
+      "reader-1.jsonl": "d85c006ab029d393aa190912fb423b66b1979405e6537ef9a2c0f57dcf1b7105"
+    }
+  },
+  "limits": [
+    "supplied checksums are not authenticated remote provenance",
+    "timing, scheduler isolation and hardware claims are not independently remeasured",
+    "recovery/sustained checks validate reported completion and file integrity, not native snapshot replay",
+    "static development data do not establish paper-scale efficacy or final CleanANN reproduction"
+  ]
+}

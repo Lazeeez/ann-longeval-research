@@ -1,0 +1,19 @@
+# Reference register for the working manuscript
+
+Checked 2 December 2026 against the linked primary pages. Entries are pinned where revisions affect interpretation. Publication metadata and abstract-level scope are distinguished from full artifact/proof validation. This is a targeted register, not an exhaustive literature survey.
+
+| Citation | Primary source and version | Relevance and scope |
+| --- | --- | --- |
+| Malkov and Yashunin, HNSW | [Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs](https://arxiv.org/abs/1603.09320v4), v4, 2018 | Original index background. |
+| Elliott and Clark | [The Impacts of Data, Ordering, and Intrinsic Dimensionality on Recall in Hierarchical Navigable Small Worlds](https://arxiv.org/abs/2405.17813), 2024 | Insertion-order effects already established; order sensitivity alone is not novelty. |
+| Singh et al., FreshDiskANN | [FreshDiskANN: A Fast and Accurate Graph-Based ANN Index for Streaming Similarity Search](https://arxiv.org/abs/2105.09613), 2021 | Streaming graph maintenance and consolidation baseline. |
+| Simhadri et al., Big-ANN | [Results of the Big ANN: NeurIPS'23 competition](https://arxiv.org/abs/2409.17424), 2024 | Includes streaming evaluation; do not infer an exhaustive absence of subgroup analysis from aggregate reporting. |
+| Zhang, Wei, Engels and Shun, CleanANN | [CleanANN, final SPAA 2026 paper](https://jshun.csail.mit.edu/CleanANN.pdf), DOI 10.1145/3816782.3819219 | Final Rust artifact differs from historical C++ screen. Public-prefix replay and paper-level reproduction are different claims. |
+| Hua et al., hardness detection and repair | [Dynamically Detect and Fix Hardness for Efficient Approximate Nearest Neighbor Search](https://arxiv.org/abs/2510.22316), v1; page records SIGMOD 2026 acceptance | NGFix is one component; small NGFix screens do not evaluate the full approach. |
+| Xu et al., IP-DiskANN | [In-Place Updates of a Graph Index for Streaming Approximate Nearest Neighbor Search](https://arxiv.org/abs/2502.13826v1), 2025 | In-place update alternative to batch consolidation. No replication here. |
+| Li, Koudas and Mittal, REWEAVE | [REWEAVE: Online Learning for Workload-Adaptive HNSW Indexes](https://arxiv.org/abs/2611.16060v1), 11 November 2026 | Query-feedback rewiring within degree limits is existing work; generic adaptive repair is insufficient differentiation. |
+| Loh and Lee, PQR-Search | [Per-Query Recall Guarantees for Approximate Nearest Neighbor Search in Dynamic Vector Databases](https://arxiv.org/abs/2611.07579v2), 11 November 2026 | Query-level guarantee under stated assumptions, distinct from cohort measurement. Page describes an ICDE 2027 submission, not acceptance. |
+| Li et al., CTR | [Graph-Based Nearest-Neighbor Search with Recall Guarantees Using Graph Spanners](https://arxiv.org/abs/2607.02338v3), 11 November 2026 | Correct name is Certify-then-Rectify. Certification/recovery with exact fallback is different from the present measurement study. |
+| Mishra, Naamad, Wagner and Zhang, SPatch | [Graph-based Nearest Neighbors with Dynamic Updates via Random Walks](https://arxiv.org/abs/2512.18060v2), 23 November 2026 | Version notice withdraws linear patch-edge sufficiency and adds/corrects theorem conditions. Cite v2 rather than repeating v1's stronger claim. |
+
+LongEval vector counts in the manuscript refer to the processed collection and are backed by local scan manifests in the methods audit. The obsolete unverified bracket label “CLEF LongEval 2025” was removed; dataset citation metadata should be bound to the exact dataset release in the final submission. Supplemental short related-work claims lacking a claim-specific check were removed rather than treated as verified. This does not erase their relevance from the broader research notes.

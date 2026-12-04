@@ -1,0 +1,23 @@
+	Command being timed: "/tmp/longeval-7458177.uHJjDc/build-venv/bin/python -P -m research.arxiv_stream.stream sample /tmp/longeval-7458177.uHJjDc/vectors /tmp/longeval-7458177.uHJjDc/package/inputs /tmp/longeval-7458177.uHJjDc/sample"
+	User time (seconds): 755.50
+	System time (seconds): 139.57
+	Percent of CPU this job got: 297%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 5:01.00
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 17235472
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 99
+	Minor (reclaiming a frame) page faults: 1742630
+	Voluntary context switches: 2573
+	Involuntary context switches: 6535
+	Swaps: 0
+	File system inputs: 25952
+	File system outputs: 150640
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

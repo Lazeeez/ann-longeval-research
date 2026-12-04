@@ -1,0 +1,30 @@
+{
+  "design": "docs/screen-a1-arxiv-stream.md",
+  "dataset": "arxiv-bge-base-submission-order",
+  "metric": "ip",
+  "count": 3259971,
+  "dimension": 768,
+  "queries": 5000,
+  "confirm_queries": 5000,
+  "queries_role": "new-content",
+  "confirm_role": "uniform",
+  "cohort_sizes": {
+    "1": 1086657,
+    "2": 1086657,
+    "3": 1086657
+  },
+  "cohort_first_month": {
+    "1": 198604,
+    "2": 201603,
+    "3": 202304
+  },
+  "months": 447,
+  "exact_seconds": 224.263256566599,
+  "encoding_report_sha256": "deaa4917e94c52d7ba705b906533860000e324c3d36831a21124c25cee33ca92",
+  "derived_sha256": {
+    "cohort": "23e218ac18c8d8d25a1369aeb4850af1ad1522c85c70a86748d3fe6719920abe",
+    "month": "b47e62d9d0be332ff87ef59d0ef5426bdb73ec59fa90d68a6ccc2d177416acd1",
+    "exact_new": "4f1f2737aa0eb8513939d21053545a2566c7454c4dcbb58232d39f385ec38ce9",
+    "exact_uniform": "3cd354314df3f70d90502922002a71bf37a0999aa00cfd1988b23f75b958867f"
+  }
+}

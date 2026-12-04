@@ -1,0 +1,305 @@
+{
+  "status": "passed_aggregate_consistency_with_qualifications",
+  "job": 7458177,
+  "validator_sha256": "9a592a017c9ec32ecf605d203cf3744ba3b9197c40f7a30ffbe5ff52fe9330d4",
+  "evidence_files_verified": 95,
+  "evidence_manifest_sha256": "bbc51c1839ef56858f1a03f3dc17a707d638e68871df411be9646fb7541e1282",
+  "package_manifest_sha256": "cd1099db7c03da65892dbd0b9865a1d2540bd99b7c175052a8d9d942243d5e96",
+  "unlisted_files_locally_hashed": {
+    "sample.json": "d58836f018ec76b5d3b74da7051bd81b8061375649fe39ec7005d0d40c97d2f8",
+    "encoding-report.json": "deaa4917e94c52d7ba705b906533860000e324c3d36831a21124c25cee33ca92",
+    "build-status.txt": "e868df33c753f4ec9836ce2bb8a06a6bb5ea8c76a569c9789bb8e148293bcf45",
+    "exit-code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+  },
+  "local_source_comparison": {
+    "exact_matches": [
+      "research/__init__.py",
+      "research/arxiv_stream/__init__.py",
+      "research/arxiv_stream/analyze.py",
+      "research/arxiv_stream/encode.py",
+      "research/arxiv_stream/prepare.py",
+      "research/arxiv_stream/stream.py",
+      "research/arxiv_stream/tests/test_prepare.py",
+      "research/arxiv_stream/tests/test_stream.py",
+      "research/longeval/__init__.py",
+      "research/longeval/__main__.py",
+      "research/longeval/a3_links.py",
+      "research/longeval/a3_model.py",
+      "research/longeval/accumulation.py",
+      "research/longeval/arrival_audit.py",
+      "research/longeval/audit.py",
+      "research/longeval/auto_build_screen.py",
+      "research/longeval/backends.py",
+      "research/longeval/backlink_screen.py",
+      "research/longeval/bge_encoder.py",
+      "research/longeval/bge_heldout.py",
+      "research/longeval/bge_sample.py",
+      "research/longeval/bge_seeds_analysis.py",
+      "research/longeval/bigann_stream.py",
+      "research/longeval/calibration_screen.py",
+      "research/longeval/contracts.py",
+      "research/longeval/coverage.py",
+      "research/longeval/cross_pilot.py",
+      "research/longeval/deletion_screen.py",
+      "research/longeval/dense.py",
+      "research/longeval/development_relevance.py",
+      "research/longeval/documents.py",
+      "research/longeval/donor_screen.py",
+      "research/longeval/encoder-requirements.txt",
+      "research/longeval/encoder.py",
+      "research/longeval/engine_arm.py",
+      "research/longeval/engine_arm_analysis.py",
+      "research/longeval/evaluation.py",
+      "research/longeval/failure_diagnostic.py",
+      "research/longeval/feasibility.py",
+      "research/longeval/fixture.py",
+      "research/longeval/freeze_extension.py",
+      "research/longeval/freeze_protocol.py",
+      "research/longeval/frontier_pilot.py",
+      "research/longeval/frontier_search.py",
+      "research/longeval/grading_inputs.py",
+      "research/longeval/heldout.py",
+      "research/longeval/heldout_analysis.py",
+      "research/longeval/heldout_cost.py",
+      "research/longeval/heldout_exploratory.py",
+      "research/longeval/heldout_extension.py",
+      "research/longeval/heldout_pool.py",
+      "research/longeval/heldout_robustness.py",
+      "research/longeval/heldout_seeds.py",
+      "research/longeval/heldout_sensitivity.py",
+      "research/longeval/insertion_pilot.py",
+      "research/longeval/insertion_strata.py",
+      "research/longeval/ivf_trajectory.py",
+      "research/longeval/ivf_verification.py",
+      "research/longeval/judge.py",
+      "research/longeval/mapped.py",
+      "research/longeval/native_cost.py",
+      "research/longeval/native_cost_verification.py",
+      "research/longeval/ngfix_arrival.py",
+      "research/longeval/ngfix_disjoint.py",
+      "research/longeval/ngfix_inputs.py",
+      "research/longeval/ngfix_screen.py",
+      "research/longeval/oracle.py",
+      "research/longeval/order_pairs.py",
+      "research/longeval/order_relevance.py",
+      "research/longeval/paired_inference.py",
+      "research/longeval/pareto_screen.py",
+      "research/longeval/product_screen.py",
+      "research/longeval/pseudo_queries.py",
+      "research/longeval/pseudo_query_gates.py",
+      "research/longeval/query_diagnostic.py",
+      "research/longeval/query_sensitivity.py",
+      "research/longeval/reanalyses.py",
+      "research/longeval/refine_pass_screen.py",
+      "research/longeval/region_margin.py",
+      "research/longeval/release.py",
+      "research/longeval/relevance_analysis.py",
+      "research/longeval/repair_relevance.py",
+      "research/longeval/representation.py",
+      "research/longeval/rerank_screen.py",
+      "research/longeval/retention_diagnostic.py",
+      "research/longeval/retention_search.py",
+      "research/longeval/runner.py",
+      "research/longeval/seeds_analysis.py",
+      "research/longeval/standard_graph_pilot.py",
+      "research/longeval/standard_graphs.py",
+      "research/longeval/storage.py",
+      "research/longeval/test_queries.py",
+      "research/longeval/tests/test_bge_encoder.py",
+      "research/longeval/trace_phases.py",
+      "research/longeval/trajectory.py",
+      "research/longeval/vamana_screen.py",
+      "research/longeval/witness_pilot.py",
+      "research/longeval/witness_repair.py",
+      "research/longeval/work_budget.py",
+      "scripts/pace/arxiv-all.sbatch",
+      "scripts/pace/arxiv-bge.sbatch",
+      "scripts/pace/arxiv-stream.sbatch",
+      "scripts/pace/longeval-node-env.sh",
+      "scripts/pace/package-arxiv-stream.py"
+    ],
+    "changed": [
+      "docs/screen-a1-arxiv-stream.md",
+      "scripts/pace/ARXIV_STREAM.md"
+    ],
+    "missing": [
+      "inputs/corpus.jsonl.gz",
+      "inputs/manifest.json",
+      "inputs/queries-new.jsonl.gz",
+      "inputs/queries-uniform.jsonl.gz"
+    ]
+  },
+  "tests": {
+    "tests-encoder.xml": {
+      "passed": 9,
+      "skipped": [
+        "test_encoder_end_to_end_on_the_pinned_model"
+      ]
+    },
+    "tests-stream.xml": {
+      "passed": 8,
+      "skipped": []
+    }
+  },
+  "test_totals": {
+    "passed_executions": 17,
+    "skipped_executions": 1,
+    "unique_tests": 14,
+    "unique_passed": 13,
+    "unique_skipped": 1,
+    "repeated_executions": 4
+  },
+  "result": {
+    "summaries": [
+      {
+        "query_set": "new-content",
+        "backend": "epzero",
+        "appended_excess_pp": {
+          "value": 1.5812835482198522,
+          "interval_95": [
+            1.373722561739956,
+            1.7840393136864556
+          ]
+        },
+        "reversal_change_pp": {
+          "value": -2.591925598431745,
+          "interval_95": [
+            -2.8292000601157143,
+            -2.3501800716372707
+          ]
+        },
+        "repaired_excess_pp": {
+          "value": 0.39919627428494303,
+          "interval_95": [
+            0.22465932756245918,
+            0.5772652023137811
+          ]
+        },
+        "recall_mean": {
+          "appended": 0.9765146666666666,
+          "repaired": 0.98102
+        },
+        "recall_gain_pp": 0.4505333333333361,
+        "excess_reduction_percent": 74.75492142226214
+      },
+      {
+        "query_set": "new-content",
+        "backend": "faiss_hnsw",
+        "appended_excess_pp": {
+          "value": 1.2580017715396032,
+          "interval_95": [
+            1.0708079181633483,
+            1.450564539425118
+          ]
+        },
+        "reversal_change_pp": {
+          "value": -1.9018005516466927,
+          "interval_95": [
+            -2.1046077283599596,
+            -1.6958149036925396
+          ]
+        }
+      },
+      {
+        "query_set": "uniform",
+        "backend": "epzero",
+        "appended_excess_pp": {
+          "value": 1.2933468739170177,
+          "interval_95": [
+            1.1400912550360252,
+            1.4587820378626095
+          ]
+        },
+        "reversal_change_pp": {
+          "value": -2.1996558649454987,
+          "interval_95": [
+            -2.3801621650686595,
+            -2.0267457989708464
+          ]
+        },
+        "repaired_excess_pp": {
+          "value": 0.3317161285159381,
+          "interval_95": [
+            0.19541453863269248,
+            0.47207407409201524
+          ]
+        },
+        "recall_mean": {
+          "appended": 0.9809040000000001,
+          "repaired": 0.9833906666666667
+        },
+        "recall_gain_pp": 0.2486666666666637,
+        "excess_reduction_percent": 74.35211425444545
+      },
+      {
+        "query_set": "uniform",
+        "backend": "faiss_hnsw",
+        "appended_excess_pp": {
+          "value": 0.9668657499571883,
+          "interval_95": [
+            0.8226682673939215,
+            1.115073809999121
+          ]
+        },
+        "reversal_change_pp": {
+          "value": -1.6302295997660199,
+          "interval_95": [
+            -1.7908226806823457,
+            -1.4785559179658652
+          ]
+        }
+      }
+    ],
+    "prediction_flags": {
+      "1_appended_excess_above_1pp_interval_above_0": {
+        "new-content/epzero": true,
+        "new-content/faiss_hnsw": true,
+        "uniform/epzero": true,
+        "uniform/faiss_hnsw": false
+      },
+      "2_reversal_below_minus_1pp_interval_below_0": {
+        "new-content/epzero": true,
+        "new-content/faiss_hnsw": true,
+        "uniform/epzero": true,
+        "uniform/faiss_hnsw": true
+      },
+      "3_shuffled_position_positive": {
+        "new-content/epzero": true,
+        "new-content/faiss_hnsw": true,
+        "uniform/epzero": true,
+        "uniform/faiss_hnsw": true
+      },
+      "4_repair": {
+        "new-content": {
+          "removes_at_least_half": true,
+          "oldest_rise_at_most_0.75pp": true,
+          "recall_not_lower": true
+        },
+        "uniform": {
+          "removes_at_least_half": true,
+          "oldest_rise_at_most_0.75pp": true,
+          "recall_not_lower": true
+        }
+      },
+      "5_exposure_r2_at_least_0.9": {
+        "epzero-11": true,
+        "epzero-29": true,
+        "epzero-47": true,
+        "faiss_hnsw-11": true,
+        "faiss_hnsw-29": true,
+        "faiss_hnsw-47": true
+      }
+    }
+  },
+  "limits": [
+    "Checksums establish internal consistency, not authenticated execution provenance.",
+    "Four supplementary files lack entries in the returned checksum manifest.",
+    "Query tables, labels, vectors and exact targets were not returned: estimates and bootstrap CIs are not independently recomputed.",
+    "Query bootstrap holds three build seeds fixed; it does not estimate unseen-seed variability.",
+    "Age curve is pooled new-content seed 11, a deviation from the planned within-query relative curve.",
+    "Exposure R2 is an in-sample descriptive decile fit, not causal or out-of-sample validation.",
+    "Encoder unit integration test skipped; production report separately records 1000-abstract CPU verification.",
+    "Concurrent builds do not support cross-arm timing comparisons.",
+    "Ground truth rescored float32 top-200 candidates in float64, not exhaustive float64 ranking."
+  ]
+}

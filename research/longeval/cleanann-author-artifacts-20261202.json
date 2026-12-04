@@ -1,0 +1,171 @@
+{
+  "date": "2026-12-02",
+  "status": "local artifact audit complete; replay not executed",
+  "upstream_commit": "d7a194f9fbce6ab2103ff395dca7fa57ca624610",
+  "cleanup_removal_commit": "4a4e534e225c1526e908f9c856985e90ade2b7e4",
+  "tests": {
+    "cleanann-artifact-tests-01.xml": {
+      "tests": 63,
+      "sha256": "063a4d6b5acc3848dfa1b9f1ab525ec053cf7abc3d17d980027e8f086976633d"
+    },
+    "cleanann-artifact-tests-linux.xml": {
+      "tests": 63,
+      "sha256": "4435690a31304077e4d855f0e2796568ba6bbe5024fc6d09d22075e512b2703c"
+    },
+    "cleanann-artifact-tests-final.xml": {
+      "tests": 23,
+      "sha256": "047fb500c797be3f07300067a13bf9e6d09722d31c0ebad24dbc58a4a69d65b3"
+    }
+  },
+  "descriptive_summary": [
+    {
+      "dataset": "msturing",
+      "search_l": 200,
+      "checkpoints": 100,
+      "full_mean": 0.9230232799999999,
+      "off_mean": 0.9205216599999999,
+      "difference_percentage_points": 0.2501619999999982,
+      "evidence_type": "author artifact, descriptive only"
+    },
+    {
+      "dataset": "spacev",
+      "search_l": 200,
+      "checkpoints": 101,
+      "full_mean": 0.9701215096949728,
+      "off_mean": 0.968260207314223,
+      "difference_percentage_points": 0.18613023807497742,
+      "evidence_type": "author artifact, descriptive only"
+    },
+    {
+      "dataset": "redcaps",
+      "search_l": 200,
+      "checkpoints": 101,
+      "full_mean": 0.9380492574257422,
+      "off_mean": 0.9360849009900987,
+      "difference_percentage_points": 0.19643564356435217,
+      "evidence_type": "author artifact, descriptive only"
+    }
+  ],
+  "fixture_matches": {
+    "msturing": {
+      "arms_compared": [
+        "insert-and-search-bridges",
+        "insert-bridges",
+        "bridges-off"
+      ],
+      "search_width_differences": [],
+      "result_arms_without_fixture": []
+    },
+    "spacev": {
+      "arms_compared": [
+        "insert-and-search-bridges",
+        "bridges-off"
+      ],
+      "search_width_differences": [
+        {
+          "arm": "insert-and-search-bridges",
+          "fixture": [
+            51,
+            64,
+            128,
+            200
+          ],
+          "result": [
+            128,
+            200
+          ]
+        },
+        {
+          "arm": "bridges-off",
+          "fixture": [
+            51,
+            64,
+            128,
+            200
+          ],
+          "result": [
+            128,
+            200
+          ]
+        }
+      ],
+      "result_arms_without_fixture": [
+        "insert-bridges"
+      ]
+    },
+    "redcaps": {
+      "arms_compared": [
+        "insert-and-search-bridges",
+        "insert-bridges",
+        "bridges-off"
+      ],
+      "search_width_differences": [],
+      "result_arms_without_fixture": []
+    }
+  },
+  "replay": {
+    "file": "msturing-replay.json",
+    "sha256": "fbeafa981e66c6135f1a543fe02406dbbe6029159e85da36407f65fa6bab235e",
+    "path_changes_only": true,
+    "required_data": "unclustered MSTuring 10M x 128 float32; 10000 queries",
+    "requires": "verified data identity, exact live-set ground truth, pinned binary and 64-worker allocation",
+    "execution_status": "not executed"
+  },
+  "artifact_validation": {
+    "status": "passed",
+    "source_files_checked": 9,
+    "replay_jobs_checked": 3,
+    "allowed_replay_path_changes": [
+      [
+        "build",
+        "data"
+      ],
+      [
+        "search_phase",
+        "queries"
+      ],
+      [
+        "search_phase",
+        "groundtruth"
+      ],
+      [
+        "runbook_params",
+        "runbook_path"
+      ],
+      [
+        "runbook_params",
+        "gt_directory"
+      ]
+    ],
+    "search_rows_audited": 1812,
+    "history_patch_sha256": "98c142f03e4ba96679e33bf5665d9c3574266e2e12ce1956a209041a00f726cc"
+  },
+  "artifact_files_sha256": {
+    "audit.json": "68f7c4990941fbf43d672466a2875b75ecb5b93f55df62971bb8709436203386",
+    "msturing-replay.json": "fbeafa981e66c6135f1a543fe02406dbbe6029159e85da36407f65fa6bab235e",
+    "sources/diskann-benchmark/example/async-dynamic-streaming-msturing-scan-l-k50.json": "f107a4c901333e8e1be7d7ac49452360c5309c772ab1133b6029edda010dd464",
+    "sources/diskann-benchmark/example/async-dynamic-streaming-redcaps-scan-l-k50.json": "47c0e37bf5a511c00a9cd7f037b9c55ffbddff0ea483fefdd8c5cabc786ed8a5",
+    "sources/diskann-benchmark/example/async-dynamic-streaming-spacev-scan-l-k50.json": "276d6eabd50e97572d43e72da604087974772213322fc8350c22d990dfe796d5",
+    "sources/msturing-10M_slidingwindow_runbook.yaml": "039af38563c1f070944e7c1a173715c95a763e6f6750efe712ca2b1bea90d0bb",
+    "sources/rebuttal_results/msturing-cleanann-k50.json": "67d81cc7e137fadaa708a62f771573af39eca5ba013d73b31769405a80b0b18c",
+    "sources/rebuttal_results/redcaps-cleanann-k50.json": "7da7a36cfb25115de408b9385befbe95b4bf389381703b4880d245403b1e812a",
+    "sources/rebuttal_results/spacev-cleanann-k50.json": "050cfc7c1ed831fadb6166654c723eff71fb677512aa18c23299b750dbef8566",
+    "sources/redcaps_slidingwindow_runbook.yaml": "18d7f6238e91300f34b39bc0fa468724d8d95a19e2522d0605025700cf5ee4b4",
+    "sources/spacev-30m_slidingwindow_runbook.yaml": "37e518dd932bc9d034139ce8365b2594992afffd712f9a4e989d39e4c842de78",
+    "upstream-rebuttal-fixes.patch": "98c142f03e4ba96679e33bf5665d9c3574266e2e12ce1956a209041a00f726cc",
+    "validation.json": "7ebb3c41d38e61712730188c9749fc7e11b799b8f5673960022eaaa976395775"
+  },
+  "source_sha256": {
+    "scripts\\pace\\audit_cleanann_artifacts.py": "cf7dc47d4fe1dfd2bec08d94fa452b2e8d2716642f405e050a26d58ef8f0585c",
+    "scripts\\pace\\tests\\test_audit_cleanann_artifacts.py": "ae6e15c4e6edf223057ff281d30bce700e4fe5573c4e6137f653c256d113befd",
+    "docs\\cleanann-author-artifacts-20261202.md": "053bad2a75b37e3b83ef2350f7fed98487963691d8b0aade67f3f56acd74051e"
+  },
+  "limits": [
+    "artifact upload commit does not prove which executable produced the results",
+    "inputs lack dataset content hashes and per-query neighbor outputs",
+    "search widths share a mutating graph in the released jobs",
+    "checkpoint averages are repeated measurements, not independent replicates",
+    "no Oryx comparison, confidence interval, or reproduced throughput claim"
+  ],
+  "submitted_jobs_or_packages_changed": false
+}

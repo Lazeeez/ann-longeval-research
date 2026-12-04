@@ -3,7 +3,12 @@
 Working map for the draft (`plan-paper-a.md`). Started on 28 November 2026; each row names the record that holds
 the numbers. Epzero is named as one HNSW implementation among others. Rows marked *pending* wait for runs.
 
-## C1. Incremental graph insertion serves its newest vectors worst
+Scope update, 2 December 2026: claims are conditional on the measured workloads and configurations.
+The older C++ CleANN screen is not evidence against final SPAA CleanANN. The local six-arm pilot
+and held-out Rust diagnostics validate execution only; neither establishes real-data superiority.
+See `plan-paper-a.md` for current decision gates and `screen-a2-cleanann.md` for evidence and limits.
+
+## C1. Incremental graph insertion can disadvantage its newest vectors
 
 | Evidence | Numbers | Record |
 | --- | --- | --- |
@@ -32,15 +37,16 @@ the numbers. Epzero is named as one HNSW implementation among others. Rows marke
 | Measured-rate model, nothing fitted to the scored build | M 16: S within 0.3 links, R within 1.4 | `docs/a3-mechanism-derivation.md` §9 |
 | List-process model | R within 0.7 (M 16) and 1.8 (M 32) links | `docs/a3-mechanism-derivation.md` §11 |
 
-## C4. The repair removes it at small cost
+## C4. The tested repair reduces the gap at the reported settings and costs
 
 | Evidence | Numbers | Record |
 | --- | --- | --- |
 | Extra back-links plus batch refine, LongEval full scale | gap removed, about 9% more insertion work | `research/longeval/paper/manuscript-long.md` §13 |
 | Big-ANN stream | gap removed | `BIGANN_STREAM.md` |
 | Sparse deletions (LongEval, 10% per step) | −1.93 [−2.36, −1.52] points, all of it | `docs/screen-m2-deletions.md` Part B |
-| CleanANN (authors' code) at the paper's bridge window | bridges barely fire; as arrived 1.47 / 1.50 (SIFT, off / on), 1.01 / 1.01 (LongEval): DiskANN's behaviour | `docs/screen-a2-cleanann.md` |
-| CleanANN at a shallow window that fires | as arrived 1.53 / 1.00 (SIFT / LongEval) against 1.47 / 1.01 off; recall within 0.06 points | same, amendment 2 |
+| Historical C++ CleANN fork, selected deep window (not final SPAA CleanANN) | bridges barely fire; as arrived 1.47 / 1.50 (SIFT, off / on), 1.01 / 1.01 (LongEval): DiskANN's behaviour | `docs/screen-a2-cleanann.md` |
+| Historical C++ CleANN fork, shallow window (not final SPAA CleanANN) | as arrived 1.53 / 1.00 (SIFT / LongEval) against 1.47 / 1.01 off; recall within 0.06 points | same, amendment 2 |
+| Final SPAA CleanANN Rust candidate | pinned source and held-out protocol checked; comparative efficacy pending | `docs/screen-a2-cleanann.md` |
 | NGFix by arrival (authors' code, query-fitted) | removes 3% (GloVe) and 10% (LongEval) of the as-arrived excess; recall +0.15 to +0.18 points | `docs/screen-a2b-ngfix.md` |
 
 ## C5. Deletion and other graph designs
@@ -57,3 +63,82 @@ the numbers. Epzero is named as one HNSW implementation among others. Rows marke
 
 Streaming benchmarks (Big-ANN, CANDOR-Bench) average recall over the collection; Ada-ef and MERIT report overall
 recall per batch. Prior work and its limits: `docs/arrival-bias-research.md` §7.
+
+## C7. Independent development checks and claim boundaries — 2 December 2026
+
+| Evidence | Result | Claim boundary |
+| --- | --- | --- |
+| Seven-arm cost development matrix | 1,260 rows / 80,640 query records audited | Saturated static sample; overlapping local diagnostics invalidate comparative timings |
+| Order/M/deletion/density mechanism controls | 54 rows / 3,456 queries audited | Small mixed-sign conditional gaps; no universal mechanism or causal identification |
+| Unmodified pinned Rust sliding execution | Eight cases, all 808 checkpoints recall 1.0 | Not a positive-regime reproduction or evidence against CleanANN |
+| Product sustained workload | 12,800 replacements / 4,710 reader checks | Local correctness/storage observation, not ANN novelty or service guarantees |
+| Additional recovery | 72 cycles / 24 deliberate exits across Windows/Linux | Process-exit consistency, not power-loss or network-storage certification |
+
+Raw provenance and hashes: `research/longeval/independent-work-20261202.json`.
+Literature update and research decisions: [independent results](independent-results-20261202.md).
+The exposure expectation in C3 is conditional on exchangeable selection; random ordering alone
+does not establish that assumption. Historic empirical fits remain measurements of their settings.
+
+## Post-submission analysis safeguards — 2 December 2026
+
+The user reports submitting the independent CPU package; its ID and results have not yet been
+provided. Both submitted jobs and the original package are unchanged. The strengthened CleanANN
+audit checks the complete declared configuration; all eight saved cases pass. Stricter cost/storage
+accounting passes all 1,260 existing development rows without changing the prior audit output.
+Research tests pass 114 on Linux and 113 on Windows with one symlink-permission skip.
+
+[The analysis contract](research-analysis-contract-20261202.md) records intake gates, treatment
+of failed calibration targets, complete cost accounting, correlated queries/seeds, competitor
+provenance and null-result decisions before the newly submitted CPU results are inspected.
+It does not amend the frozen A1 protocol or turn the reused Fashion sample into a confirmation set.
+The new intake tool is tested locally; actual PACE intake awaits the returned evidence directory.
+Receipts: `research/longeval/analysis-followup-20261202.json`. No new efficacy claim follows.
+
+
+## Audited PACE evidence and remaining execution — 2 December 2026
+
+Job 7473644 is no longer awaiting intake. All 1,557 returned files and both numerical audits
+passed. The original no-skip gate was not met: 250 remote tests passed and one optional TREC
+reference test skipped; that exact Python source passed the missing check separately on Linux.
+This qualification is preserved in the result receipt, not hidden by rewriting the remote report.
+
+| Evidence | Observed result | Interpretation |
+| --- | --- | --- |
+| Exclusive-node static development costs | 1,260 rows; all 756 calibration decisions retained; 73 evaluation misses | Reliable accounting for this reused Fashion sample; no real-stream efficacy claim |
+| Base versus repair, final target 0.99 | 9/9 versus 8/9 evaluation cells meet target | Does not support a generally superior repair policy |
+| Whole-case median allocation + updates | Base 1.1505 s; repair 2.1041 s | Descriptive across correlated seed/order cells; do not charge the repeated width rows again |
+| Conditional mechanism controls | Gap −0.8197 to +2.8846 pp; 33 positive, 4 negative, 17 zero cells | Configuration-dependent behavior, not universal causal identification |
+| Product platform gate | 20 wheels; five OS/architecture targets; 260 source tests without skips | Release engineering evidence, not research novelty |
+| Prepared CleanANN / LongEval jobs | 112 / 35 packaged tests pass | Execution readiness only; full-scale runtime and numerical results pending |
+
+Full numbers and qualification: [PACE results](pace-independent-results-7473644.md).
+Commands, package hashes and remaining gates: [execution handoff](execution-handoff-20261202.md).
+The existing arXiv job preserves aggregates/build reports rather than all per-query arrays;
+returned evidence alone will not permit independently reconstructing every bootstrap.
+
+
+## arXiv and first cost-task intake — 3 December 2026
+
+Job 7458177 has completed and its aggregates are audited: all 95 checksum entries and 21 build
+reports match, the original archive verifies all 110 manifest-listed files, and its manifest is
+byte-identical to the returned manifest. Thirteen distinct remote tests passed (17 passing
+executions, including four repeats) and one pinned-model integration test skipped; production encoding separately reports a 1,000-abstract CPU cross-check.
+The local audit has 14 passing synthetic corruption/consistency tests.
+
+The reversal contrast is negative in both implementations and both query sets (−1.630 to
+−2.592 pp). Epzero repair reduces the conditional gap by 74.35–74.75%, with recall gains of
+0.2487–0.4505 pp. FAISS/uniform misses the prespecified +1 pp magnitude threshold (0.967 pp).
+Do not report every prediction as satisfied. The pooled single-seed age curve deviates from
+the planned within-query relative curve, and query arrays were not retained for local bootstrap
+reconstruction. The exposure fit is descriptive, and concurrent build timings are not comparative
+cost evidence. Four exit-trap metadata/status files lack entries in the remote checksum manifest.
+
+Cost job 7478692_0 passes its original-package intake: 35 tests, seven arms, 105 curves and
+63 decisions. It supplies seed 17/deletion fraction 0 only. Eight cells of the full nine-cell
+cost grid remain unavailable locally; complete-grid inference stays gated. The staged CleanANN
+replacement is prepared for the observed QoS limit; no replacement job IDs/results are reported.
+
+Details and decisions: [A1 result audit](arxiv-results-7458177.md).
+Receipts, reported aggregates and figure: `research/longeval/arxiv-intake-7458177/`.
+Preserve the conditional measurement/mechanism thesis and all negative controls. Neither this
+replication nor the first cost cell establishes a generally superior repair policy.

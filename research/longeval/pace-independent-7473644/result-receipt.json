@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-02",
+  "job": 7473644,
+  "status": "passed_with_supplemental_validation",
+  "remote_strict_test_gate": {
+    "status": "not_met",
+    "reason": "failed or skipped test"
+  },
+  "remote_test_counts": {
+    "tests": 251,
+    "passed": 250,
+    "failures": 0,
+    "skipped": 1,
+    "supplemental_tests_passed": 1,
+    "supplement_receipt_sha256": "48d549895098499cb8a2f705cef720f1f9edf3ab2e104392a445e3707b6b94a2",
+    "qualification": "PACE optional TREC test was skipped; identical submitted Python source passed a separate local Linux cross-check"
+  },
+  "numerical_budget_rows": 1260,
+  "numerical_mechanism_rows": 54,
+  "transport_files": 1557,
+  "calibration_unreachable": 0,
+  "evaluation_misses": 73,
+  "evaluation_successes": 683,
+  "local_tool_tests": {
+    "pace-qualified-intake-tests-final.xml": {
+      "tests": 25,
+      "skipped": 1,
+      "failures": 0,
+      "errors": 0,
+      "sha256": "9bc8cbd980a4b98dab48beb0b70b9ab7527b0632b0f23c40fb61fc0c0ce2e988"
+    },
+    "pace-qualified-intake-tests-linux.xml": {
+      "tests": 25,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "sha256": "df890e8782eddc305e618fdff75358e995f52810e6e2c991ff9ce2a95312a260"
+    }
+  },
+  "evidence_sha256": {
+    "build\\pace-intake-7473644\\7473644\\SHA256SUMS": "d6c2d0214d0415fcd256de59c0ad756dba0d9f66c89e90fec15dba532e7fd158",
+    "build\\pace-intake-7473644\\intake-report.json": "ad080a9a8377f62295d9b02d097e2faf1850d22ac5d18d6fd9b721674259e04e",
+    "build\\pace-intake-7473644\\analysis\\summary.json": "0f379a88226cdc870870a55b987dbac675b2e723cf9c4a384690107abeaaf8f4",
+    "build\\pace-intake-7473644\\trec-supplement\\complete.json": "48d549895098499cb8a2f705cef720f1f9edf3ab2e104392a445e3707b6b94a2",
+    "scripts\\pace\\intake_independent.py": "ce08580234f39740fd0426ab519c3e7f47bd5c0883861068675d99f6cb987696",
+    "scripts\\pace\\summarize_independent.py": "9d69bb48eb46375e1a6348cd25a63e8e94a96a3c75bbb2147645988e1b5ead4d",
+    "scripts\\pace\\independent-cpu.sbatch": "99cd8501a894a718cfee399658ac69cfccaee064a7cf4833b44d730345b599e9",
+    "docs\\pace-independent-results-7473644.md": "4e427d5858f3752ed76027c70654fc37a60a9f9a351ff8e29aedb1a2cc924268"
+  },
+  "original_submitted_archive_changed": false,
+  "limits": [
+    "remote no-skip test gate was not met; missing optional Python test passed separately",
+    "observational timings on reused development data; no paper-scale efficacy conclusion",
+    "arxiv and final CleanANN replay remain separate gates"
+  ]
+}

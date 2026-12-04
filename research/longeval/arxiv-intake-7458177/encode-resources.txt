@@ -1,0 +1,23 @@
+	Command being timed: "/tmp/longeval-7458177.uHJjDc/gpu-venv/bin/python -P -m research.arxiv_stream.encode /tmp/longeval-7458177.uHJjDc/model /tmp/longeval-7458177.uHJjDc/package/inputs /tmp/longeval-7458177.uHJjDc/vectors --device cuda --batch-size 256"
+	User time (seconds): 10513.38
+	System time (seconds): 14.36
+	Percent of CPU this job got: 104%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:47:33
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 16272948
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 3977
+	Minor (reclaiming a frame) page faults: 4077396
+	Voluntary context switches: 204999
+	Involuntary context switches: 209312
+	Swaps: 0
+	File system inputs: 91144
+	File system outputs: 19641664
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

@@ -1,0 +1,93 @@
+{
+  "batch_size": 256,
+  "corpus_seconds": 8141.423846722115,
+  "design": "docs/screen-a1-arxiv-stream.md",
+  "device": "cuda",
+  "files": {
+    "corpus-ids.json.gz": "ffb410aae98da8319d0b833f876d968aa7a08b104385ca2d0999924a611f5cf2",
+    "corpus.npy": "f1b794b0e2ccd1fee2799999a7cc84ffc5485b8632da3992b00b9686d32b5f14",
+    "queries-new-ids.json.gz": "8ac2c3b52a4a617a41f794a081dff864b4ad6a16e0b0cf7989b6fcc00b53d20f",
+    "queries-new.npy": "4810cc2da938445cd723be07d2f077f9d3bf720700b2f505fea725e216b72260",
+    "queries-uniform-ids.json.gz": "af902ade4f3c709a0ec063f5c4cb3b3b272c52d127ffd011a38c4c6c0ac96d5e",
+    "queries-uniform.npy": "79b6351cdf2b918f63fbdc74abb26f707c7698f12312acc2cc6965ae5e4e73cb"
+  },
+  "gpu": "NVIDIA H200",
+  "instruction": null,
+  "max_length": 512,
+  "model": "BAAI/bge-base-en-v1.5",
+  "model_device": "cuda:0",
+  "model_identity": {
+    "files": {
+      "1_Pooling/config.json": {
+        "bytes": 190,
+        "sha256": "c9bef85e8bbf4b2eab4941b3fb62bd33f88686748b478f2e264d256472d9643b"
+      },
+      "config.json": {
+        "bytes": 777,
+        "sha256": "bc00af31a4a31b74040d73370aa83b62da34c90b75eb77bfa7db039d90abd591"
+      },
+      "model.safetensors": {
+        "bytes": 437955512,
+        "sha256": "c7c1988aae201f80cf91a5dbbd5866409503b89dcaba877ca6dba7dd0a5167d7"
+      },
+      "modules.json": {
+        "bytes": 349,
+        "sha256": "84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf"
+      },
+      "sentence_bert_config.json": {
+        "bytes": 52,
+        "sha256": "84e39fda68ccbff05bfa723ae9c0e70e23e2ec373b76e0f8c6e71af72a693cbf"
+      },
+      "special_tokens_map.json": {
+        "bytes": 125,
+        "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+      },
+      "tokenizer.json": {
+        "bytes": 711396,
+        "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+      },
+      "tokenizer_config.json": {
+        "bytes": 366,
+        "sha256": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3"
+      },
+      "vocab.txt": {
+        "bytes": 231508,
+        "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+      }
+    },
+    "model": "BAAI/bge-base-en-v1.5",
+    "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a"
+  },
+  "normalisation": "float32 L2",
+  "packages": {
+    "numpy": "2.4.6",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.22.2",
+    "torch": "2.9.0+cu128",
+    "transformers": "4.57.1"
+  },
+  "pooling": "CLS",
+  "prepared_manifest_sha256": "c0892e9388e73a7e1e764791a74e53e7275356ee098497b9d589cc9a6da6ab21",
+  "revision": "a5beb1e3e68b9ab74eb54cfd186867f64f240e1a",
+  "rows": {
+    "corpus": 3259971,
+    "queries-new": 5000,
+    "queries-uniform": 5000
+  },
+  "source_sha256": "08068eb546f1ca766097093b5c987dcba81c002e78570fdf00d6d1aa431b8952",
+  "status": "completed",
+  "tokens": {
+    "mean_capped": 216.9426645206353,
+    "p50_capped": 209.0,
+    "truncated": 18372,
+    "truncated_share": 0.005635632955017084
+  },
+  "truncation": "right",
+  "verification": {
+    "abstracts": 1000,
+    "batch_size": 1,
+    "min_cosine": 0.9999998807907104,
+    "required": 0.9999,
+    "second_setting": "cpu"
+  }
+}

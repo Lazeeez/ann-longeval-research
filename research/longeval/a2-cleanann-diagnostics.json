@@ -1,0 +1,2973 @@
+{
+  "date": "2026-12-02",
+  "kind": "local diagnostic evidence; not a paper-result reproduction",
+  "commit": "d7a194f9fbce6ab2103ff395dca7fa57ca624610",
+  "experiments": {
+    "initial_mechanism_checks": {
+      "plan": {
+        "kind": "diagnostic execution, not paper effectiveness or performance",
+        "commit": "d7a194f9fbce6ab2103ff395dca7fa57ca624610",
+        "binary_sha256": "9a370dba9f93c02a079e3e5f40a1e8d754ffa4fa199503f9d4be3ba65264f7b9",
+        "modes": [
+          "service",
+          "read-only"
+        ],
+        "arms": [
+          "bridges-off",
+          "insert-bridges",
+          "service-bridges",
+          "wide-window-control",
+          "disjoint-window",
+          "query-bridges-always"
+        ],
+        "repetitions": 2,
+        "input_sha256": {
+          "base.fbin": "4f0cb554ae95d4429eaa4ceed988cb101d7e5a437f04ef2b87022b9d27046806",
+          "bridges-off.json": "ecfedb42b7799a43e8cc5690cf0bac36fc8aa14c5f8f0bb35ef264c3fbb89bce",
+          "disjoint-window.json": "2a3a4148e764da3478d5cb75e71d4d4a14a4167fd69c4f1dcedbfc1828f9d996",
+          "gt/step2.gt10": "77696b4709bfbef4c7bb8a579ed6b15e9e5c174cd22ed37f9bd130fe2ac827ad",
+          "gt/step4.gt10": "9e9dd58bc75d1a3045748fc05141ac36d94d1c6e0d9a9519349043cd615e10f6",
+          "gt/step6.gt10": "803f289d48187169e26e5ee2de4de263d8f2db32d2a14b3188bff4d706b3d935",
+          "gt/step8.gt10": "842cbf42541eac595078f31db3be8def1eeeb362dc1b83b43025530f42c2042d",
+          "insert-bridges.json": "60a684d01fdffd0c0235a747b65a2212035c5fa6fb5d4b1ae6f54da9178fea0a",
+          "queries.fbin": "4fc135279bda58f3507885622419cfbbe08845506e8bc6709e9f89f9187040ca",
+          "query-bridges-always.json": "26d8a3fe83031b04781fece03b887f8a1d3c8fd1a1c5d7573415a64de5570d0b",
+          "readiness.json": "7ce68ba17770c9b1f95d00b0aba715089dfbbb508e5cc23437c48e3a62f034ca",
+          "runbook.yaml": "7fa218f80b55938ac9bc85a785e58dabdfd0202e7e0a0d714445cda3488357a9",
+          "service-bridges.json": "1fa376bf791a0bcef722f3f0c4030a3a427c7834d91a1d7edfae413a2bf7f734",
+          "wide-window-control.json": "b89a2362ea7d21a4ea3242e320ccf33dbd4ad2099faafe6a5ac73102f179c5be"
+        }
+      },
+      "source_provenance": {
+        "commit": "d7a194f9fbce6ab2103ff395dca7fa57ca624610",
+        "kind": "instrumented diagnostic fork; not a published baseline",
+        "patch_sha256": "6af4d6974c1a5ff98de1c08feb3bd06550b451319ee129139ce7fc3591b6ed89",
+        "changed_files": [
+          "diskann-benchmark-core/src/search/graph/knn.rs",
+          "diskann-benchmark/src/backend/index/benchmarks.rs",
+          "diskann/src/diagnostics.rs",
+          "diskann/src/graph/index.rs",
+          "diskann/src/lib.rs"
+        ],
+        "semantics": [
+          "completed bridge updates are not counts of retained or novel edges",
+          "service mode preserves detached repair scheduling; counters may perturb scheduling",
+          "read-only mode drains tracked repair tasks then bypasses query bridges and repairs",
+          "one process, one runbook, one search thread, one repetition; not concurrency evidence"
+        ]
+      },
+      "observations": [
+        {
+          "mode": "service",
+          "arm": "bridges-off",
+          "recall_at_10_by_step_and_repetition": {
+            "2": [
+              1.0,
+              1.0
+            ],
+            "4": [
+              1.0,
+              1.0
+            ],
+            "6": [
+              1.0,
+              1.0
+            ],
+            "8": [
+              1.0,
+              1.0
+            ]
+          },
+          "maintenance_complete": true,
+          "runtime_boundaries": [],
+          "counters_by_step": {
+            "1": {},
+            "2": {
+              "query_repairs": 128
+            },
+            "3": {
+              "query_repairs": 128
+            },
+            "4": {
+              "query_repairs": 256
+            },
+            "5": {
+              "query_repairs": 256
+            },
+            "6": {
+              "query_repairs": 384,
+              "repair_adjacency_writes": 739,
+              "repair_completed": 11995,
+              "repair_pending": 0,
+              "repair_scheduled": 11995,
+              "soft_releases_completed": 121
+            },
+            "7": {
+              "query_repairs": 384,
+              "repair_adjacency_writes": 739,
+              "repair_completed": 12043,
+              "repair_pending": 4943,
+              "repair_scheduled": 16986,
+              "soft_releases_completed": 121
+            },
+            "8": {
+              "query_repairs": 512,
+              "repair_adjacency_writes": 739,
+              "repair_completed": 21228,
+              "repair_pending": 0,
+              "repair_scheduled": 21228,
+              "soft_releases_completed": 121
+            }
+          },
+          "depth_histogram": {},
+          "returned_id_records": 512,
+          "read_only_queries_checked": 0,
+          "trace_sha256": "93bbb6b306a9a1635c2a7688afc994c19185b7ae0f77bc32f6dc9a09827f9706",
+          "result_sha256": "d26d41d0335a835dd2eb4781c0fba22629cdc64bce9e64740751c788535f05a4",
+          "status": "passed"
+        },
+        {
+          "mode": "service",
+          "arm": "insert-bridges",
+          "recall_at_10_by_step_and_repetition": {
+            "2": [
+              1.0,
+              1.0
+            ],
+            "4": [
+              1.0,
+              1.0
+            ],
+            "6": [
+              1.0,
+              1.0
+            ],
+            "8": [
+              1.0,
+              1.0
+            ]
+          },
+          "maintenance_complete": true,
+          "runtime_boundaries": [],
+          "counters_by_step": {
+            "1": {
+              "bridge_calls": 512,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 2,
+              "bridge_submitted_edges": 2,
+              "bridge_update_attempts": 2,
+              "bridge_updates_completed": 2,
+              "bridge_visited": 57805
+            },
+            "2": {
+              "bridge_calls": 512,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 2,
+              "bridge_submitted_edges": 2,
+              "bridge_update_attempts": 2,
+              "bridge_updates_completed": 2,
+              "bridge_visited": 57805,
+              "query_repairs": 128
+            },
+            "3": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 12,
+              "bridge_submitted_edges": 12,
+              "bridge_update_attempts": 9,
+              "bridge_updates_completed": 9,
+              "bridge_visited": 90916,
+              "query_repairs": 128
+            },
+            "4": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 12,
+              "bridge_submitted_edges": 12,
+              "bridge_update_attempts": 9,
+              "bridge_updates_completed": 9,
+              "bridge_visited": 90916,
+              "query_repairs": 256
+            },
+            "5": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 12,
+              "bridge_submitted_edges": 12,
+              "bridge_update_attempts": 9,
+              "bridge_updates_completed": 9,
+              "bridge_visited": 90916,
+              "query_repairs": 256
+            },
+            "6": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 12,
+              "bridge_submitted_edges": 12,
+              "bridge_update_attempts": 9,
+              "bridge_updates_completed": 9,
+              "bridge_visited": 90916,
+              "query_repairs": 384,
+              "repair_adjacency_writes": 741,
+              "repair_completed": 12016,
+              "repair_pending": 0,
+              "repair_scheduled": 12016,
+              "soft_releases_completed": 123
+            },
+            "7": {
+              "bridge_calls": 1024,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 180,
+              "bridge_submitted_edges": 154,
+              "bridge_update_attempts": 26,
+              "bridge_updates_completed": 26,
+              "bridge_visited": 124058,
+              "query_repairs": 384,
+              "repair_adjacency_writes": 741,
+              "repair_completed": 12551,
+              "repair_pending": 4217,
+              "repair_scheduled": 16768,
+              "soft_releases_completed": 123
+            },
+            "8": {
+              "bridge_calls": 1024,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 180,
+              "bridge_submitted_edges": 154,
+              "bridge_update_attempts": 26,
+              "bridge_updates_completed": 26,
+              "bridge_visited": 124058,
+              "query_repairs": 512,
+              "repair_adjacency_writes": 741,
+              "repair_completed": 20880,
+              "repair_pending": 0,
+              "repair_scheduled": 20880,
+              "soft_releases_completed": 123
+            }
+          },
+          "depth_histogram": {
+            "0": 1024,
+            "1": 17019,
+            "10": 2,
+            "2": 24338,
+            "3": 35041,
+            "4": 27535,
+            "5": 13244,
+            "6": 4429,
+            "7": 1185,
+            "8": 207,
+            "9": 34
+          },
+          "returned_id_records": 512,
+          "read_only_queries_checked": 0,
+          "trace_sha256": "682502759cddf7b2d2c07ccae0599ec9dba40108b361b427dfb890b5581066a1",
+          "result_sha256": "6667a70a77b8e6b9d199822980c0b2b88a23a3621a39870b62edc374ae609ede",
+          "status": "passed"
+        },
+        {
+          "mode": "service",
+          "arm": "service-bridges",
+          "recall_at_10_by_step_and_repetition": {
+            "2": [
+              1.0,
+              1.0
+            ],
+            "4": [
+              1.0,
+              1.0
+            ],
+            "6": [
+              1.0,
+              1.0
+            ],
+            "8": [
+              1.0,
+              1.0
+            ]
+          },
+          "maintenance_complete": true,
+          "runtime_boundaries": [],
+          "counters_by_step": {
+            "1": {
+              "bridge_calls": 512,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 2,
+              "bridge_submitted_edges": 2,
+              "bridge_update_attempts": 2,
+              "bridge_updates_completed": 2,
+              "bridge_visited": 57805
+            },
+            "2": {
+              "bridge_calls": 514,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 2,
+              "bridge_submitted_edges": 2,
+              "bridge_update_attempts": 2,
+              "bridge_updates_completed": 2,
+              "bridge_visited": 58063,
+              "query_bridges": 2,
+              "query_repairs": 126
+            },
+            "3": {
+              "bridge_calls": 770,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 12,
+              "bridge_submitted_edges": 12,
+              "bridge_update_attempts": 9,
+              "bridge_updates_completed": 9,
+              "bridge_visited": 91174,
+              "query_bridges": 2,
+              "query_repairs": 126
+            },
+            "4": {
+              "bridge_calls": 775,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 12,
+              "bridge_submitted_edges": 12,
+              "bridge_update_attempts": 9,
+              "bridge_updates_completed": 9,
+              "bridge_visited": 91821,
+              "query_bridges": 7,
+              "query_repairs": 249
+            },
+            "5": {
+              "bridge_calls": 775,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 12,
+              "bridge_submitted_edges": 12,
+              "bridge_update_attempts": 9,
+              "bridge_updates_completed": 9,
+              "bridge_visited": 91821,
+              "query_bridges": 7,
+              "query_repairs": 249
+            },
+            "6": {
+              "bridge_calls": 782,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 12,
+              "bridge_submitted_edges": 12,
+              "bridge_update_attempts": 9,
+              "bridge_updates_completed": 9,
+              "bridge_visited": 92728,
+              "query_bridges": 14,
+              "query_repairs": 370,
+              "repair_adjacency_writes": 737,
+              "repair_completed": 11975,
+              "repair_pending": 0,
+              "repair_scheduled": 11975,
+              "soft_releases_completed": 120
+            },
+            "7": {
+              "bridge_calls": 1038,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 172,
+              "bridge_submitted_edges": 146,
+              "bridge_update_attempts": 26,
+              "bridge_updates_completed": 26,
+              "bridge_visited": 125875,
+              "query_bridges": 14,
+              "query_repairs": 370,
+              "repair_adjacency_writes": 737,
+              "repair_completed": 12034,
+              "repair_pending": 5056,
+              "repair_scheduled": 17090,
+              "soft_releases_completed": 121
+            },
+            "8": {
+              "bridge_calls": 1044,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 172,
+              "bridge_submitted_edges": 146,
+              "bridge_update_attempts": 26,
+              "bridge_updates_completed": 26,
+              "bridge_visited": 126653,
+              "query_bridges": 20,
+              "query_repairs": 492,
+              "repair_adjacency_writes": 737,
+              "repair_completed": 21348,
+              "repair_pending": 0,
+              "repair_scheduled": 21348,
+              "soft_releases_completed": 121
+            }
+          },
+          "depth_histogram": {
+            "0": 1044,
+            "1": 17178,
+            "10": 1,
+            "2": 24567,
+            "3": 35736,
+            "4": 28495,
+            "5": 13673,
+            "6": 4536,
+            "7": 1195,
+            "8": 196,
+            "9": 32
+          },
+          "returned_id_records": 512,
+          "read_only_queries_checked": 0,
+          "trace_sha256": "2b83e8fb415d1ae2b71c3f2aaa60227b48d530c6f51b86fed91ac8b70d629a6c",
+          "result_sha256": "fa04efd1b2d5afc526f2a84744d4f88d5db4612c55fe3820e60264b92f8e059a",
+          "status": "passed"
+        },
+        {
+          "mode": "service",
+          "arm": "wide-window-control",
+          "recall_at_10_by_step_and_repetition": {
+            "2": [
+              1.0,
+              1.0
+            ],
+            "4": [
+              1.0,
+              1.0
+            ],
+            "6": [
+              1.0,
+              1.0
+            ],
+            "8": [
+              1.0,
+              1.0
+            ]
+          },
+          "maintenance_complete": true,
+          "runtime_boundaries": [],
+          "counters_by_step": {
+            "1": {
+              "bridge_calls": 512,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 2154076,
+              "bridge_submitted_edges": 558646,
+              "bridge_update_attempts": 57185,
+              "bridge_updates_completed": 57185,
+              "bridge_visited": 57805
+            },
+            "2": {
+              "bridge_calls": 512,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 2154076,
+              "bridge_submitted_edges": 558646,
+              "bridge_update_attempts": 57185,
+              "bridge_updates_completed": 57185,
+              "bridge_visited": 57805,
+              "query_repairs": 128
+            },
+            "3": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 3297172,
+              "bridge_submitted_edges": 877548,
+              "bridge_update_attempts": 89999,
+              "bridge_updates_completed": 89999,
+              "bridge_visited": 90918,
+              "query_repairs": 128
+            },
+            "4": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 3297172,
+              "bridge_submitted_edges": 877548,
+              "bridge_update_attempts": 89999,
+              "bridge_updates_completed": 89999,
+              "bridge_visited": 90918,
+              "query_repairs": 256
+            },
+            "5": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 3297172,
+              "bridge_submitted_edges": 877548,
+              "bridge_update_attempts": 89999,
+              "bridge_updates_completed": 89999,
+              "bridge_visited": 90918,
+              "query_repairs": 256
+            },
+            "6": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 3297172,
+              "bridge_submitted_edges": 877548,
+              "bridge_update_attempts": 89999,
+              "bridge_updates_completed": 89999,
+              "bridge_visited": 90918,
+              "query_repairs": 384,
+              "repair_adjacency_writes": 767,
+              "repair_completed": 12360,
+              "repair_pending": 0,
+              "repair_scheduled": 12360,
+              "soft_releases_completed": 140
+            },
+            "7": {
+              "bridge_calls": 1024,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 4392742,
+              "bridge_submitted_edges": 1198818,
+              "bridge_update_attempts": 122800,
+              "bridge_updates_completed": 122800,
+              "bridge_visited": 124041,
+              "query_repairs": 384,
+              "repair_adjacency_writes": 767,
+              "repair_completed": 12373,
+              "repair_pending": 5800,
+              "repair_scheduled": 18173,
+              "soft_releases_completed": 140
+            },
+            "8": {
+              "bridge_calls": 1024,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 4392742,
+              "bridge_submitted_edges": 1198818,
+              "bridge_update_attempts": 122800,
+              "bridge_updates_completed": 122800,
+              "bridge_visited": 124041,
+              "query_repairs": 512,
+              "repair_adjacency_writes": 767,
+              "repair_completed": 21257,
+              "repair_pending": 0,
+              "repair_scheduled": 21257,
+              "soft_releases_completed": 140
+            }
+          },
+          "depth_histogram": {
+            "0": 1024,
+            "1": 19763,
+            "10": 1,
+            "2": 19262,
+            "3": 40909,
+            "4": 29255,
+            "5": 10857,
+            "6": 2502,
+            "7": 387,
+            "8": 75,
+            "9": 6
+          },
+          "returned_id_records": 512,
+          "read_only_queries_checked": 0,
+          "trace_sha256": "82c8a6a40bc0d4da47b8a4c85cf99c98e27b62a5446fdf6e4a0eb875d5ebf063",
+          "result_sha256": "0fcaa5cf419b78942ab12ae135f8bca4fb50f44bc7bfced82536bbf91837edf1",
+          "status": "passed"
+        },
+        {
+          "mode": "service",
+          "arm": "disjoint-window",
+          "recall_at_10_by_step_and_repetition": {
+            "2": [
+              1.0,
+              1.0
+            ],
+            "4": [
+              1.0,
+              1.0
+            ],
+            "6": [
+              1.0,
+              1.0
+            ],
+            "8": [
+              1.0,
+              1.0
+            ]
+          },
+          "maintenance_complete": true,
+          "runtime_boundaries": [],
+          "counters_by_step": {
+            "1": {
+              "bridge_calls": 512,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 0,
+              "bridge_visited": 57805
+            },
+            "2": {
+              "bridge_calls": 512,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 0,
+              "bridge_visited": 57805,
+              "query_repairs": 128
+            },
+            "3": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 0,
+              "bridge_visited": 90916,
+              "query_repairs": 128
+            },
+            "4": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 0,
+              "bridge_visited": 90916,
+              "query_repairs": 256
+            },
+            "5": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 0,
+              "bridge_visited": 90916,
+              "query_repairs": 256
+            },
+            "6": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 0,
+              "bridge_visited": 90916,
+              "query_repairs": 384,
+              "repair_adjacency_writes": 739,
+              "repair_completed": 12001,
+              "repair_pending": 0,
+              "repair_scheduled": 12001,
+              "soft_releases_completed": 122
+            },
+            "7": {
+              "bridge_calls": 1024,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 0,
+              "bridge_visited": 124064,
+              "query_repairs": 384,
+              "repair_adjacency_writes": 739,
+              "repair_completed": 12084,
+              "repair_pending": 4908,
+              "repair_scheduled": 16992,
+              "soft_releases_completed": 122
+            },
+            "8": {
+              "bridge_calls": 1024,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 0,
+              "bridge_visited": 124064,
+              "query_repairs": 512,
+              "repair_adjacency_writes": 739,
+              "repair_completed": 21234,
+              "repair_pending": 0,
+              "repair_scheduled": 21234,
+              "soft_releases_completed": 122
+            }
+          },
+          "depth_histogram": {
+            "0": 1024,
+            "1": 17061,
+            "10": 1,
+            "2": 24303,
+            "3": 35343,
+            "4": 27543,
+            "5": 13133,
+            "6": 4299,
+            "7": 1124,
+            "8": 202,
+            "9": 31
+          },
+          "returned_id_records": 512,
+          "read_only_queries_checked": 0,
+          "trace_sha256": "46b43d8fbd35b861316e47ce9d182d19a69a1f99bee2a03febf043282309256d",
+          "result_sha256": "bbe6e5246182970d80bab3344a97524ae822e73d30f8d32162ec1acecce8c23b",
+          "status": "passed"
+        },
+        {
+          "mode": "service",
+          "arm": "query-bridges-always",
+          "recall_at_10_by_step_and_repetition": {
+            "2": [
+              1.0,
+              1.0
+            ],
+            "4": [
+              1.0,
+              1.0
+            ],
+            "6": [
+              1.0,
+              1.0
+            ],
+            "8": [
+              1.0,
+              1.0
+            ]
+          },
+          "maintenance_complete": false,
+          "runtime_boundaries": [],
+          "counters_by_step": {
+            "1": {
+              "bridge_calls": 512,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 2154076,
+              "bridge_submitted_edges": 558646,
+              "bridge_update_attempts": 57185,
+              "bridge_updates_completed": 57185,
+              "bridge_visited": 57805
+            },
+            "2": {
+              "bridge_calls": 640,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 2725710,
+              "bridge_submitted_edges": 716336,
+              "bridge_update_attempts": 73558,
+              "bridge_updates_completed": 73558,
+              "bridge_visited": 74333,
+              "query_bridges": 128
+            },
+            "3": {
+              "bridge_calls": 896,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 3886772,
+              "bridge_submitted_edges": 1035734,
+              "bridge_update_attempts": 106360,
+              "bridge_updates_completed": 106360,
+              "bridge_visited": 107445,
+              "query_bridges": 128
+            },
+            "4": {
+              "bridge_calls": 1024,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 4473194,
+              "bridge_submitted_edges": 1195846,
+              "bridge_update_attempts": 122779,
+              "bridge_updates_completed": 122779,
+              "bridge_visited": 124021,
+              "query_bridges": 256
+            },
+            "5": {
+              "bridge_calls": 1024,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 4473194,
+              "bridge_submitted_edges": 1195846,
+              "bridge_update_attempts": 122779,
+              "bridge_updates_completed": 122779,
+              "bridge_visited": 124021,
+              "query_bridges": 256
+            },
+            "6": {
+              "bridge_calls": 1152,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 5050990,
+              "bridge_submitted_edges": 1355610,
+              "bridge_update_attempts": 139199,
+              "bridge_updates_completed": 139199,
+              "bridge_visited": 140600,
+              "query_bridges": 384,
+              "repair_abandoned": 6495,
+              "repair_adjacency_writes": 743,
+              "repair_completed": 9028,
+              "repair_pending": 0,
+              "repair_scheduled": 15523,
+              "soft_releases_completed": 256
+            },
+            "7": {
+              "bridge_calls": 1408,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 6147178,
+              "bridge_submitted_edges": 1674818,
+              "bridge_update_attempts": 172038,
+              "bridge_updates_completed": 172038,
+              "bridge_visited": 173769,
+              "query_bridges": 384,
+              "repair_abandoned": 6495,
+              "repair_adjacency_writes": 743,
+              "repair_completed": 9038,
+              "repair_pending": 22895,
+              "repair_scheduled": 38428,
+              "soft_releases_completed": 256
+            },
+            "8": {
+              "bridge_calls": 1536,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 6726310,
+              "bridge_submitted_edges": 1833186,
+              "bridge_update_attempts": 188451,
+              "bridge_updates_completed": 188451,
+              "bridge_visited": 190345,
+              "query_bridges": 512,
+              "repair_abandoned": 6495,
+              "repair_adjacency_writes": 743,
+              "repair_completed": 31933,
+              "repair_pending": 0,
+              "repair_scheduled": 38428,
+              "soft_releases_completed": 256
+            }
+          },
+          "depth_histogram": {
+            "0": 1536,
+            "1": 22704,
+            "2": 31325,
+            "3": 62680,
+            "4": 48036,
+            "5": 18699,
+            "6": 4496,
+            "7": 758,
+            "8": 104,
+            "9": 7
+          },
+          "returned_id_records": 512,
+          "read_only_queries_checked": 0,
+          "trace_sha256": "3ac1e21a0a68faf87651c6e1811e164bc7d3eb725159737c99134e52b2f7cc22",
+          "result_sha256": "1ff2bcc5534809dd0dbb502b299dc93dc6850ce5cf3f10adeae953871b18542c",
+          "status": "incomplete-maintenance"
+        },
+        {
+          "mode": "read-only",
+          "arm": "bridges-off",
+          "recall_at_10_by_step_and_repetition": {
+            "2": [
+              1.0,
+              1.0
+            ],
+            "4": [
+              1.0,
+              1.0
+            ],
+            "6": [
+              1.0,
+              1.0
+            ],
+            "8": [
+              1.0,
+              1.0
+            ]
+          },
+          "maintenance_complete": true,
+          "runtime_boundaries": [],
+          "counters_by_step": {
+            "1": {},
+            "2": {
+              "query_read_only": 128
+            },
+            "3": {
+              "query_read_only": 128
+            },
+            "4": {
+              "query_read_only": 256
+            },
+            "5": {
+              "query_read_only": 256
+            },
+            "6": {
+              "query_read_only": 384
+            },
+            "7": {
+              "query_read_only": 384,
+              "repair_pending": 33097,
+              "repair_scheduled": 33097
+            },
+            "8": {
+              "query_read_only": 512,
+              "repair_adjacency_writes": 392,
+              "repair_completed": 33097,
+              "repair_pending": 0,
+              "repair_scheduled": 33097
+            }
+          },
+          "depth_histogram": {},
+          "returned_id_records": 512,
+          "read_only_queries_checked": 512,
+          "trace_sha256": "31f494ff378e5ff3989636b31349e2eee6bef214e36225a9cf98e3d165416412",
+          "result_sha256": "c764aeb24cbe01e935db57796d14c50fa2f47b4b791fc343080a2361a70b002b",
+          "status": "passed"
+        },
+        {
+          "mode": "read-only",
+          "arm": "insert-bridges",
+          "recall_at_10_by_step_and_repetition": {
+            "2": [
+              1.0,
+              1.0
+            ],
+            "4": [
+              1.0,
+              1.0
+            ],
+            "6": [
+              1.0,
+              1.0
+            ],
+            "8": [
+              1.0,
+              1.0
+            ]
+          },
+          "maintenance_complete": true,
+          "runtime_boundaries": [],
+          "counters_by_step": {
+            "1": {
+              "bridge_calls": 512,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 2,
+              "bridge_submitted_edges": 2,
+              "bridge_update_attempts": 2,
+              "bridge_updates_completed": 2,
+              "bridge_visited": 57805
+            },
+            "2": {
+              "bridge_calls": 512,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 2,
+              "bridge_submitted_edges": 2,
+              "bridge_update_attempts": 2,
+              "bridge_updates_completed": 2,
+              "bridge_visited": 57805,
+              "query_read_only": 128
+            },
+            "3": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 12,
+              "bridge_submitted_edges": 12,
+              "bridge_update_attempts": 9,
+              "bridge_updates_completed": 9,
+              "bridge_visited": 90916,
+              "query_read_only": 128
+            },
+            "4": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 12,
+              "bridge_submitted_edges": 12,
+              "bridge_update_attempts": 9,
+              "bridge_updates_completed": 9,
+              "bridge_visited": 90916,
+              "query_read_only": 256
+            },
+            "5": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 12,
+              "bridge_submitted_edges": 12,
+              "bridge_update_attempts": 9,
+              "bridge_updates_completed": 9,
+              "bridge_visited": 90916,
+              "query_read_only": 256
+            },
+            "6": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 12,
+              "bridge_submitted_edges": 12,
+              "bridge_update_attempts": 9,
+              "bridge_updates_completed": 9,
+              "bridge_visited": 90916,
+              "query_read_only": 384
+            },
+            "7": {
+              "bridge_calls": 1024,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 12,
+              "bridge_submitted_edges": 12,
+              "bridge_update_attempts": 9,
+              "bridge_updates_completed": 9,
+              "bridge_visited": 124117,
+              "query_read_only": 384,
+              "repair_pending": 33097,
+              "repair_scheduled": 33097
+            },
+            "8": {
+              "bridge_calls": 1024,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 12,
+              "bridge_submitted_edges": 12,
+              "bridge_update_attempts": 9,
+              "bridge_updates_completed": 9,
+              "bridge_visited": 124117,
+              "query_read_only": 512,
+              "repair_adjacency_writes": 387,
+              "repair_completed": 33097,
+              "repair_pending": 0,
+              "repair_scheduled": 33097
+            }
+          },
+          "depth_histogram": {
+            "0": 1024,
+            "1": 17733,
+            "10": 1,
+            "2": 25426,
+            "3": 35284,
+            "4": 27426,
+            "5": 12467,
+            "6": 3758,
+            "7": 852,
+            "8": 132,
+            "9": 14
+          },
+          "returned_id_records": 512,
+          "read_only_queries_checked": 512,
+          "trace_sha256": "1f91e1e59b5e961592e49a1797de6a5bdf1375abdfc2bc99f418a52e6205bf1f",
+          "result_sha256": "8714d885dc4c3901e10c7a3ce05fca542e6fccaf300a4417437dae77f43173b9",
+          "status": "passed"
+        },
+        {
+          "mode": "read-only",
+          "arm": "service-bridges",
+          "recall_at_10_by_step_and_repetition": {
+            "2": [
+              1.0,
+              1.0
+            ],
+            "4": [
+              1.0,
+              1.0
+            ],
+            "6": [
+              1.0,
+              1.0
+            ],
+            "8": [
+              1.0,
+              1.0
+            ]
+          },
+          "maintenance_complete": true,
+          "runtime_boundaries": [],
+          "counters_by_step": {
+            "1": {
+              "bridge_calls": 512,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 2,
+              "bridge_submitted_edges": 2,
+              "bridge_update_attempts": 2,
+              "bridge_updates_completed": 2,
+              "bridge_visited": 57805
+            },
+            "2": {
+              "bridge_calls": 512,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 2,
+              "bridge_submitted_edges": 2,
+              "bridge_update_attempts": 2,
+              "bridge_updates_completed": 2,
+              "bridge_visited": 57805,
+              "query_read_only": 128
+            },
+            "3": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 12,
+              "bridge_submitted_edges": 12,
+              "bridge_update_attempts": 9,
+              "bridge_updates_completed": 9,
+              "bridge_visited": 90916,
+              "query_read_only": 128
+            },
+            "4": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 12,
+              "bridge_submitted_edges": 12,
+              "bridge_update_attempts": 9,
+              "bridge_updates_completed": 9,
+              "bridge_visited": 90916,
+              "query_read_only": 256
+            },
+            "5": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 12,
+              "bridge_submitted_edges": 12,
+              "bridge_update_attempts": 9,
+              "bridge_updates_completed": 9,
+              "bridge_visited": 90916,
+              "query_read_only": 256
+            },
+            "6": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 12,
+              "bridge_submitted_edges": 12,
+              "bridge_update_attempts": 9,
+              "bridge_updates_completed": 9,
+              "bridge_visited": 90916,
+              "query_read_only": 384
+            },
+            "7": {
+              "bridge_calls": 1024,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 12,
+              "bridge_submitted_edges": 12,
+              "bridge_update_attempts": 9,
+              "bridge_updates_completed": 9,
+              "bridge_visited": 124117,
+              "query_read_only": 384,
+              "repair_pending": 33097,
+              "repair_scheduled": 33097
+            },
+            "8": {
+              "bridge_calls": 1024,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 12,
+              "bridge_submitted_edges": 12,
+              "bridge_update_attempts": 9,
+              "bridge_updates_completed": 9,
+              "bridge_visited": 124117,
+              "query_read_only": 512,
+              "repair_adjacency_writes": 383,
+              "repair_completed": 33097,
+              "repair_pending": 0,
+              "repair_scheduled": 33097
+            }
+          },
+          "depth_histogram": {
+            "0": 1024,
+            "1": 17733,
+            "10": 1,
+            "2": 25426,
+            "3": 35284,
+            "4": 27426,
+            "5": 12467,
+            "6": 3758,
+            "7": 852,
+            "8": 132,
+            "9": 14
+          },
+          "returned_id_records": 512,
+          "read_only_queries_checked": 512,
+          "trace_sha256": "6c50280b4a93caa2a4fe10edefa5124d6223d5e1cf56a141d1b04cc8a7a4adae",
+          "result_sha256": "12e001d69c7ce0f58744764cd0d3c7926ed3d23cef52f681a4b8bd2772bee791",
+          "status": "passed"
+        },
+        {
+          "mode": "read-only",
+          "arm": "wide-window-control",
+          "recall_at_10_by_step_and_repetition": {
+            "2": [
+              1.0,
+              1.0
+            ],
+            "4": [
+              1.0,
+              1.0
+            ],
+            "6": [
+              1.0,
+              1.0
+            ],
+            "8": [
+              1.0,
+              1.0
+            ]
+          },
+          "maintenance_complete": true,
+          "runtime_boundaries": [],
+          "counters_by_step": {
+            "1": {
+              "bridge_calls": 512,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 2154076,
+              "bridge_submitted_edges": 558646,
+              "bridge_update_attempts": 57185,
+              "bridge_updates_completed": 57185,
+              "bridge_visited": 57805
+            },
+            "2": {
+              "bridge_calls": 512,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 2154076,
+              "bridge_submitted_edges": 558646,
+              "bridge_update_attempts": 57185,
+              "bridge_updates_completed": 57185,
+              "bridge_visited": 57805,
+              "query_read_only": 128
+            },
+            "3": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 3297172,
+              "bridge_submitted_edges": 877548,
+              "bridge_update_attempts": 89999,
+              "bridge_updates_completed": 89999,
+              "bridge_visited": 90918,
+              "query_read_only": 128
+            },
+            "4": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 3297172,
+              "bridge_submitted_edges": 877548,
+              "bridge_update_attempts": 89999,
+              "bridge_updates_completed": 89999,
+              "bridge_visited": 90918,
+              "query_read_only": 256
+            },
+            "5": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 3297172,
+              "bridge_submitted_edges": 877548,
+              "bridge_update_attempts": 89999,
+              "bridge_updates_completed": 89999,
+              "bridge_visited": 90918,
+              "query_read_only": 256
+            },
+            "6": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 3297172,
+              "bridge_submitted_edges": 877548,
+              "bridge_update_attempts": 89999,
+              "bridge_updates_completed": 89999,
+              "bridge_visited": 90918,
+              "query_read_only": 384
+            },
+            "7": {
+              "bridge_calls": 1024,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 4523578,
+              "bridge_submitted_edges": 1198134,
+              "bridge_update_attempts": 122873,
+              "bridge_updates_completed": 122873,
+              "bridge_visited": 124118,
+              "query_read_only": 384,
+              "repair_pending": 33182,
+              "repair_scheduled": 33182
+            },
+            "8": {
+              "bridge_calls": 1024,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 4523578,
+              "bridge_submitted_edges": 1198134,
+              "bridge_update_attempts": 122873,
+              "bridge_updates_completed": 122873,
+              "bridge_visited": 124118,
+              "query_read_only": 512,
+              "repair_adjacency_writes": 364,
+              "repair_completed": 33182,
+              "repair_pending": 0,
+              "repair_scheduled": 33182
+            }
+          },
+          "depth_histogram": {
+            "0": 1024,
+            "1": 17733,
+            "2": 19792,
+            "3": 41830,
+            "4": 30120,
+            "5": 11001,
+            "6": 2270,
+            "7": 296,
+            "8": 51,
+            "9": 1
+          },
+          "returned_id_records": 512,
+          "read_only_queries_checked": 512,
+          "trace_sha256": "c4224acc17ed80ce24aa31b7fab8856bbe4664823991483b4543f0a344b784e6",
+          "result_sha256": "095bdc155778cba7f4d501a870df238736aa9fb8429f90647a50df5e1609e027",
+          "status": "passed"
+        },
+        {
+          "mode": "read-only",
+          "arm": "disjoint-window",
+          "recall_at_10_by_step_and_repetition": {
+            "2": [
+              1.0,
+              1.0
+            ],
+            "4": [
+              1.0,
+              1.0
+            ],
+            "6": [
+              1.0,
+              1.0
+            ],
+            "8": [
+              1.0,
+              1.0
+            ]
+          },
+          "maintenance_complete": true,
+          "runtime_boundaries": [],
+          "counters_by_step": {
+            "1": {
+              "bridge_calls": 512,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 0,
+              "bridge_visited": 57805
+            },
+            "2": {
+              "bridge_calls": 512,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 0,
+              "bridge_visited": 57805,
+              "query_read_only": 128
+            },
+            "3": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 0,
+              "bridge_visited": 90916,
+              "query_read_only": 128
+            },
+            "4": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 0,
+              "bridge_visited": 90916,
+              "query_read_only": 256
+            },
+            "5": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 0,
+              "bridge_visited": 90916,
+              "query_read_only": 256
+            },
+            "6": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 0,
+              "bridge_visited": 90916,
+              "query_read_only": 384
+            },
+            "7": {
+              "bridge_calls": 1024,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 0,
+              "bridge_visited": 124117,
+              "query_read_only": 384,
+              "repair_pending": 33097,
+              "repair_scheduled": 33097
+            },
+            "8": {
+              "bridge_calls": 1024,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 0,
+              "bridge_visited": 124117,
+              "query_read_only": 512,
+              "repair_adjacency_writes": 384,
+              "repair_completed": 33097,
+              "repair_pending": 0,
+              "repair_scheduled": 33097
+            }
+          },
+          "depth_histogram": {
+            "0": 1024,
+            "1": 17733,
+            "10": 1,
+            "2": 25426,
+            "3": 35281,
+            "4": 27427,
+            "5": 12466,
+            "6": 3760,
+            "7": 853,
+            "8": 132,
+            "9": 14
+          },
+          "returned_id_records": 512,
+          "read_only_queries_checked": 512,
+          "trace_sha256": "61a729b01cb67a091014fff2f376b133c5439ef6b76ce953d6b30250ebad651f",
+          "result_sha256": "9136df3fa38865bd6f55aa49de10f09d6007bb2e123ec98ee85b3b40ec69b314",
+          "status": "passed"
+        },
+        {
+          "mode": "read-only",
+          "arm": "query-bridges-always",
+          "recall_at_10_by_step_and_repetition": {
+            "2": [
+              1.0,
+              1.0
+            ],
+            "4": [
+              1.0,
+              1.0
+            ],
+            "6": [
+              1.0,
+              1.0
+            ],
+            "8": [
+              1.0,
+              1.0
+            ]
+          },
+          "maintenance_complete": true,
+          "runtime_boundaries": [],
+          "counters_by_step": {
+            "1": {
+              "bridge_calls": 512,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 2154076,
+              "bridge_submitted_edges": 558646,
+              "bridge_update_attempts": 57185,
+              "bridge_updates_completed": 57185,
+              "bridge_visited": 57805
+            },
+            "2": {
+              "bridge_calls": 512,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 2154076,
+              "bridge_submitted_edges": 558646,
+              "bridge_update_attempts": 57185,
+              "bridge_updates_completed": 57185,
+              "bridge_visited": 57805,
+              "query_read_only": 128
+            },
+            "3": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 3297172,
+              "bridge_submitted_edges": 877548,
+              "bridge_update_attempts": 89999,
+              "bridge_updates_completed": 89999,
+              "bridge_visited": 90918,
+              "query_read_only": 128
+            },
+            "4": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 3297172,
+              "bridge_submitted_edges": 877548,
+              "bridge_update_attempts": 89999,
+              "bridge_updates_completed": 89999,
+              "bridge_visited": 90918,
+              "query_read_only": 256
+            },
+            "5": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 3297172,
+              "bridge_submitted_edges": 877548,
+              "bridge_update_attempts": 89999,
+              "bridge_updates_completed": 89999,
+              "bridge_visited": 90918,
+              "query_read_only": 256
+            },
+            "6": {
+              "bridge_calls": 768,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 3297172,
+              "bridge_submitted_edges": 877548,
+              "bridge_update_attempts": 89999,
+              "bridge_updates_completed": 89999,
+              "bridge_visited": 90918,
+              "query_read_only": 384
+            },
+            "7": {
+              "bridge_calls": 1024,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 4523578,
+              "bridge_submitted_edges": 1198134,
+              "bridge_update_attempts": 122873,
+              "bridge_updates_completed": 122873,
+              "bridge_visited": 124118,
+              "query_read_only": 384,
+              "repair_pending": 33182,
+              "repair_scheduled": 33182
+            },
+            "8": {
+              "bridge_calls": 1024,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 4523578,
+              "bridge_submitted_edges": 1198134,
+              "bridge_update_attempts": 122873,
+              "bridge_updates_completed": 122873,
+              "bridge_visited": 124118,
+              "query_read_only": 512,
+              "repair_adjacency_writes": 364,
+              "repair_completed": 33182,
+              "repair_pending": 0,
+              "repair_scheduled": 33182
+            }
+          },
+          "depth_histogram": {
+            "0": 1024,
+            "1": 17733,
+            "2": 19792,
+            "3": 41830,
+            "4": 30120,
+            "5": 11001,
+            "6": 2270,
+            "7": 296,
+            "8": 51,
+            "9": 1
+          },
+          "returned_id_records": 512,
+          "read_only_queries_checked": 512,
+          "trace_sha256": "c4224acc17ed80ce24aa31b7fab8856bbe4664823991483b4543f0a344b784e6",
+          "result_sha256": "1393429e9255e2dd8a38fe20bc02e3b0a2000cf6f06bac8f75e6365b24836ec4",
+          "status": "passed"
+        }
+      ]
+    },
+    "runtime_control": {
+      "plan": {
+        "kind": "diagnostic execution, not paper effectiveness or performance",
+        "commit": "d7a194f9fbce6ab2103ff395dca7fa57ca624610",
+        "binary_sha256": "b355467161d8b32c61ca8693f183584e6a7827bd4b1f86537ebadcc5ef3ed6d6",
+        "modes": [
+          "service",
+          "service-drained"
+        ],
+        "arms": [
+          "query-bridges-always"
+        ],
+        "repetitions": 2,
+        "input_sha256": {
+          "base.fbin": "4f0cb554ae95d4429eaa4ceed988cb101d7e5a437f04ef2b87022b9d27046806",
+          "bridges-off.json": "c63cfa065addcc6ca9a5833dc229201c8bbb0e702469edc089bd37b787d41461",
+          "disjoint-window.json": "58a683306f387b8e0255105340fc309de9bf222f5010805ec8194725c00157bc",
+          "gt/step2.gt10": "77696b4709bfbef4c7bb8a579ed6b15e9e5c174cd22ed37f9bd130fe2ac827ad",
+          "gt/step4.gt10": "9e9dd58bc75d1a3045748fc05141ac36d94d1c6e0d9a9519349043cd615e10f6",
+          "gt/step6.gt10": "803f289d48187169e26e5ee2de4de263d8f2db32d2a14b3188bff4d706b3d935",
+          "gt/step8.gt10": "842cbf42541eac595078f31db3be8def1eeeb362dc1b83b43025530f42c2042d",
+          "insert-bridges.json": "274f2934a52e074945fe857b884823707b57142d1103fb4fd81910f7e547d882",
+          "queries.fbin": "4fc135279bda58f3507885622419cfbbe08845506e8bc6709e9f89f9187040ca",
+          "query-bridges-always.json": "34ab75fde658641f93a4950802e249ccabf99ce8621be8b25d45027316441e7e",
+          "readiness.json": "7ce68ba17770c9b1f95d00b0aba715089dfbbb508e5cc23437c48e3a62f034ca",
+          "runbook.yaml": "7fa218f80b55938ac9bc85a785e58dabdfd0202e7e0a0d714445cda3488357a9",
+          "service-bridges.json": "b935e4d3b7c2c8165e14a2e26a1386719c9e4cfb4b94ea55da3551104ab65fb3",
+          "wide-window-control.json": "ba4006c5b3a47e8cf61ba429df714fef2be35fd48ca4552daf86690b80350a7c"
+        }
+      },
+      "source_provenance": {
+        "commit": "d7a194f9fbce6ab2103ff395dca7fa57ca624610",
+        "kind": "instrumented diagnostic fork; not a published baseline",
+        "patch_sha256": "986fc3ae6c4d466bfb9689ed15364f82ee7ba2316cdecfb1712d22cc4396ec8a",
+        "changed_files": [
+          "diskann-benchmark-core/src/search/api.rs",
+          "diskann-benchmark-core/src/search/graph/knn.rs",
+          "diskann-benchmark/src/backend/index/benchmarks.rs",
+          "diskann/src/diagnostics.rs",
+          "diskann/src/graph/index.rs",
+          "diskann/src/lib.rs"
+        ],
+        "semantics": [
+          "completed bridge updates are not counts of retained or novel edges",
+          "service mode preserves detached repair scheduling; counters may perturb scheduling",
+          "read-only mode drains tracked repair tasks then bypasses query bridges and repairs",
+          "one process, one runbook, one search thread, one repetition; not concurrency evidence"
+        ]
+      },
+      "observations": [
+        {
+          "mode": "service",
+          "arm": "query-bridges-always",
+          "recall_at_10_by_step_and_repetition": {
+            "2": [
+              1.0,
+              1.0
+            ],
+            "4": [
+              1.0,
+              1.0
+            ],
+            "6": [
+              1.0,
+              1.0
+            ],
+            "8": [
+              1.0,
+              1.0
+            ]
+          },
+          "maintenance_complete": false,
+          "runtime_boundaries": [
+            {
+              "event": "search_runtime_before_drop",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 640,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 2725710,
+                "bridge_submitted_edges": 716336,
+                "bridge_update_attempts": 73558,
+                "bridge_updates_completed": 73558,
+                "bridge_visited": 74333,
+                "query_bridges": 128
+              },
+              "depth_histogram": {
+                "0": 640,
+                "1": 13828,
+                "2": 10793,
+                "3": 24079,
+                "4": 17014,
+                "5": 6323,
+                "6": 1435,
+                "7": 186,
+                "8": 35
+              }
+            },
+            {
+              "event": "search_runtime_after_drop",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 640,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 2725710,
+                "bridge_submitted_edges": 716336,
+                "bridge_update_attempts": 73558,
+                "bridge_updates_completed": 73558,
+                "bridge_visited": 74333,
+                "query_bridges": 128
+              },
+              "depth_histogram": {
+                "0": 640,
+                "1": 13828,
+                "2": 10793,
+                "3": 24079,
+                "4": 17014,
+                "5": 6323,
+                "6": 1435,
+                "7": 186,
+                "8": 35
+              }
+            },
+            {
+              "event": "search_runtime_before_drop",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 1024,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 4473194,
+                "bridge_submitted_edges": 1195846,
+                "bridge_update_attempts": 122779,
+                "bridge_updates_completed": 122779,
+                "bridge_visited": 124021,
+                "query_bridges": 256
+              },
+              "depth_histogram": {
+                "0": 1024,
+                "1": 17599,
+                "2": 19307,
+                "3": 41070,
+                "4": 30259,
+                "5": 11538,
+                "6": 2752,
+                "7": 424,
+                "8": 47,
+                "9": 1
+              }
+            },
+            {
+              "event": "search_runtime_after_drop",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 1024,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 4473194,
+                "bridge_submitted_edges": 1195846,
+                "bridge_update_attempts": 122779,
+                "bridge_updates_completed": 122779,
+                "bridge_visited": 124021,
+                "query_bridges": 256
+              },
+              "depth_histogram": {
+                "0": 1024,
+                "1": 17599,
+                "2": 19307,
+                "3": 41070,
+                "4": 30259,
+                "5": 11538,
+                "6": 2752,
+                "7": 424,
+                "8": 47,
+                "9": 1
+              }
+            },
+            {
+              "event": "search_runtime_before_drop",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 1152,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 5045586,
+                "bridge_submitted_edges": 1355568,
+                "bridge_update_attempts": 139200,
+                "bridge_updates_completed": 139200,
+                "bridge_visited": 140602,
+                "query_bridges": 384,
+                "repair_adjacency_writes": 659,
+                "repair_completed": 8859,
+                "repair_pending": 6694,
+                "repair_scheduled": 15553,
+                "soft_releases_completed": 256
+              },
+              "depth_histogram": {
+                "0": 1152,
+                "1": 19002,
+                "2": 22432,
+                "3": 46665,
+                "4": 34458,
+                "5": 13241,
+                "6": 3146,
+                "7": 457,
+                "8": 48,
+                "9": 1
+              }
+            },
+            {
+              "event": "search_runtime_after_drop",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 1152,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 5045586,
+                "bridge_submitted_edges": 1355568,
+                "bridge_update_attempts": 139200,
+                "bridge_updates_completed": 139200,
+                "bridge_visited": 140602,
+                "query_bridges": 384,
+                "repair_abandoned": 6647,
+                "repair_adjacency_writes": 683,
+                "repair_completed": 8906,
+                "repair_pending": 0,
+                "repair_scheduled": 15553,
+                "soft_releases_completed": 256
+              },
+              "depth_histogram": {
+                "0": 1152,
+                "1": 19002,
+                "2": 22432,
+                "3": 46665,
+                "4": 34458,
+                "5": 13241,
+                "6": 3146,
+                "7": 457,
+                "8": 48,
+                "9": 1
+              }
+            },
+            {
+              "event": "search_runtime_before_drop",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 1536,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 6718512,
+                "bridge_submitted_edges": 1834364,
+                "bridge_update_attempts": 188456,
+                "bridge_updates_completed": 188456,
+                "bridge_visited": 190344,
+                "query_bridges": 512,
+                "repair_abandoned": 6647,
+                "repair_adjacency_writes": 683,
+                "repair_completed": 32383,
+                "repair_pending": 0,
+                "repair_scheduled": 39030,
+                "soft_releases_completed": 256
+              },
+              "depth_histogram": {
+                "0": 1536,
+                "1": 22997,
+                "2": 31252,
+                "3": 62836,
+                "4": 47345,
+                "5": 18895,
+                "6": 4664,
+                "7": 718,
+                "8": 97,
+                "9": 4
+              }
+            },
+            {
+              "event": "search_runtime_after_drop",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 1536,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 6718512,
+                "bridge_submitted_edges": 1834364,
+                "bridge_update_attempts": 188456,
+                "bridge_updates_completed": 188456,
+                "bridge_visited": 190344,
+                "query_bridges": 512,
+                "repair_abandoned": 6647,
+                "repair_adjacency_writes": 683,
+                "repair_completed": 32383,
+                "repair_pending": 0,
+                "repair_scheduled": 39030,
+                "soft_releases_completed": 256
+              },
+              "depth_histogram": {
+                "0": 1536,
+                "1": 22997,
+                "2": 31252,
+                "3": 62836,
+                "4": 47345,
+                "5": 18895,
+                "6": 4664,
+                "7": 718,
+                "8": 97,
+                "9": 4
+              }
+            }
+          ],
+          "counters_by_step": {
+            "1": {
+              "bridge_calls": 512,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 2154076,
+              "bridge_submitted_edges": 558646,
+              "bridge_update_attempts": 57185,
+              "bridge_updates_completed": 57185,
+              "bridge_visited": 57805
+            },
+            "2": {
+              "bridge_calls": 640,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 2725710,
+              "bridge_submitted_edges": 716336,
+              "bridge_update_attempts": 73558,
+              "bridge_updates_completed": 73558,
+              "bridge_visited": 74333,
+              "query_bridges": 128
+            },
+            "3": {
+              "bridge_calls": 896,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 3886772,
+              "bridge_submitted_edges": 1035734,
+              "bridge_update_attempts": 106360,
+              "bridge_updates_completed": 106360,
+              "bridge_visited": 107445,
+              "query_bridges": 128
+            },
+            "4": {
+              "bridge_calls": 1024,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 4473194,
+              "bridge_submitted_edges": 1195846,
+              "bridge_update_attempts": 122779,
+              "bridge_updates_completed": 122779,
+              "bridge_visited": 124021,
+              "query_bridges": 256
+            },
+            "5": {
+              "bridge_calls": 1024,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 4473194,
+              "bridge_submitted_edges": 1195846,
+              "bridge_update_attempts": 122779,
+              "bridge_updates_completed": 122779,
+              "bridge_visited": 124021,
+              "query_bridges": 256
+            },
+            "6": {
+              "bridge_calls": 1152,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 5045586,
+              "bridge_submitted_edges": 1355568,
+              "bridge_update_attempts": 139200,
+              "bridge_updates_completed": 139200,
+              "bridge_visited": 140602,
+              "query_bridges": 384,
+              "repair_abandoned": 6647,
+              "repair_adjacency_writes": 683,
+              "repair_completed": 8906,
+              "repair_pending": 0,
+              "repair_scheduled": 15553,
+              "soft_releases_completed": 256
+            },
+            "7": {
+              "bridge_calls": 1408,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 6142086,
+              "bridge_submitted_edges": 1675738,
+              "bridge_update_attempts": 172039,
+              "bridge_updates_completed": 172039,
+              "bridge_visited": 173765,
+              "query_bridges": 384,
+              "repair_abandoned": 6647,
+              "repair_adjacency_writes": 683,
+              "repair_completed": 8922,
+              "repair_pending": 23461,
+              "repair_scheduled": 39030,
+              "soft_releases_completed": 256
+            },
+            "8": {
+              "bridge_calls": 1536,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 6718512,
+              "bridge_submitted_edges": 1834364,
+              "bridge_update_attempts": 188456,
+              "bridge_updates_completed": 188456,
+              "bridge_visited": 190344,
+              "query_bridges": 512,
+              "repair_abandoned": 6647,
+              "repair_adjacency_writes": 683,
+              "repair_completed": 32383,
+              "repair_pending": 0,
+              "repair_scheduled": 39030,
+              "soft_releases_completed": 256
+            }
+          },
+          "depth_histogram": {
+            "0": 1536,
+            "1": 22997,
+            "2": 31252,
+            "3": 62836,
+            "4": 47345,
+            "5": 18895,
+            "6": 4664,
+            "7": 718,
+            "8": 97,
+            "9": 4
+          },
+          "returned_id_records": 512,
+          "read_only_queries_checked": 0,
+          "trace_sha256": "29151e3390fe4158edc7574387a936a2ae5a0a20e66493f03da1f06fb8c8b70e",
+          "result_sha256": "c3ffe1535443fcebde4e917bafa339be6f3ca9a405e50bd645151ed03853e573",
+          "status": "incomplete-maintenance"
+        },
+        {
+          "mode": "service-drained",
+          "arm": "query-bridges-always",
+          "recall_at_10_by_step_and_repetition": {
+            "2": [
+              1.0,
+              1.0
+            ],
+            "4": [
+              1.0,
+              1.0
+            ],
+            "6": [
+              1.0,
+              1.0
+            ],
+            "8": [
+              1.0,
+              1.0
+            ]
+          },
+          "maintenance_complete": true,
+          "runtime_boundaries": [
+            {
+              "event": "search_runtime_before_drop",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 640,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 2725710,
+                "bridge_submitted_edges": 716336,
+                "bridge_update_attempts": 73558,
+                "bridge_updates_completed": 73558,
+                "bridge_visited": 74333,
+                "query_bridges": 128
+              },
+              "depth_histogram": {
+                "0": 640,
+                "1": 13828,
+                "2": 10793,
+                "3": 24079,
+                "4": 17014,
+                "5": 6323,
+                "6": 1435,
+                "7": 186,
+                "8": 35
+              }
+            },
+            {
+              "event": "search_runtime_drained",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 640,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 2725710,
+                "bridge_submitted_edges": 716336,
+                "bridge_update_attempts": 73558,
+                "bridge_updates_completed": 73558,
+                "bridge_visited": 74333,
+                "maintenance_wait_micros": 169,
+                "query_bridges": 128
+              },
+              "depth_histogram": {
+                "0": 640,
+                "1": 13828,
+                "2": 10793,
+                "3": 24079,
+                "4": 17014,
+                "5": 6323,
+                "6": 1435,
+                "7": 186,
+                "8": 35
+              }
+            },
+            {
+              "event": "search_runtime_after_drop",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 640,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 2725710,
+                "bridge_submitted_edges": 716336,
+                "bridge_update_attempts": 73558,
+                "bridge_updates_completed": 73558,
+                "bridge_visited": 74333,
+                "maintenance_wait_micros": 169,
+                "query_bridges": 128
+              },
+              "depth_histogram": {
+                "0": 640,
+                "1": 13828,
+                "2": 10793,
+                "3": 24079,
+                "4": 17014,
+                "5": 6323,
+                "6": 1435,
+                "7": 186,
+                "8": 35
+              }
+            },
+            {
+              "event": "search_runtime_before_drop",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 1024,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 4473194,
+                "bridge_submitted_edges": 1195846,
+                "bridge_update_attempts": 122779,
+                "bridge_updates_completed": 122779,
+                "bridge_visited": 124021,
+                "maintenance_wait_micros": 169,
+                "query_bridges": 256
+              },
+              "depth_histogram": {
+                "0": 1024,
+                "1": 17599,
+                "2": 19307,
+                "3": 41070,
+                "4": 30259,
+                "5": 11538,
+                "6": 2752,
+                "7": 424,
+                "8": 47,
+                "9": 1
+              }
+            },
+            {
+              "event": "search_runtime_drained",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 1024,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 4473194,
+                "bridge_submitted_edges": 1195846,
+                "bridge_update_attempts": 122779,
+                "bridge_updates_completed": 122779,
+                "bridge_visited": 124021,
+                "maintenance_wait_micros": 190,
+                "query_bridges": 256
+              },
+              "depth_histogram": {
+                "0": 1024,
+                "1": 17599,
+                "2": 19307,
+                "3": 41070,
+                "4": 30259,
+                "5": 11538,
+                "6": 2752,
+                "7": 424,
+                "8": 47,
+                "9": 1
+              }
+            },
+            {
+              "event": "search_runtime_after_drop",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 1024,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 4473194,
+                "bridge_submitted_edges": 1195846,
+                "bridge_update_attempts": 122779,
+                "bridge_updates_completed": 122779,
+                "bridge_visited": 124021,
+                "maintenance_wait_micros": 190,
+                "query_bridges": 256
+              },
+              "depth_histogram": {
+                "0": 1024,
+                "1": 17599,
+                "2": 19307,
+                "3": 41070,
+                "4": 30259,
+                "5": 11538,
+                "6": 2752,
+                "7": 424,
+                "8": 47,
+                "9": 1
+              }
+            },
+            {
+              "event": "search_runtime_before_drop",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 1152,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 5045250,
+                "bridge_submitted_edges": 1355570,
+                "bridge_update_attempts": 139204,
+                "bridge_updates_completed": 139204,
+                "bridge_visited": 140602,
+                "maintenance_wait_micros": 190,
+                "query_bridges": 384,
+                "repair_adjacency_writes": 694,
+                "repair_completed": 8936,
+                "repair_pending": 6598,
+                "repair_scheduled": 15534,
+                "soft_releases_completed": 256
+              },
+              "depth_histogram": {
+                "0": 1152,
+                "1": 19002,
+                "2": 22433,
+                "3": 46673,
+                "4": 34449,
+                "5": 13247,
+                "6": 3140,
+                "7": 457,
+                "8": 48,
+                "9": 1
+              }
+            },
+            {
+              "event": "search_runtime_drained",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 1152,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 5045250,
+                "bridge_submitted_edges": 1355570,
+                "bridge_update_attempts": 139204,
+                "bridge_updates_completed": 139204,
+                "bridge_visited": 140602,
+                "maintenance_wait_micros": 402749,
+                "query_bridges": 384,
+                "repair_adjacency_writes": 1079,
+                "repair_completed": 15534,
+                "repair_pending": 0,
+                "repair_scheduled": 15534,
+                "soft_releases_completed": 256
+              },
+              "depth_histogram": {
+                "0": 1152,
+                "1": 19002,
+                "2": 22433,
+                "3": 46673,
+                "4": 34449,
+                "5": 13247,
+                "6": 3140,
+                "7": 457,
+                "8": 48,
+                "9": 1
+              }
+            },
+            {
+              "event": "search_runtime_after_drop",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 1152,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 5045250,
+                "bridge_submitted_edges": 1355570,
+                "bridge_update_attempts": 139204,
+                "bridge_updates_completed": 139204,
+                "bridge_visited": 140602,
+                "maintenance_wait_micros": 402749,
+                "query_bridges": 384,
+                "repair_adjacency_writes": 1079,
+                "repair_completed": 15534,
+                "repair_pending": 0,
+                "repair_scheduled": 15534,
+                "soft_releases_completed": 256
+              },
+              "depth_histogram": {
+                "0": 1152,
+                "1": 19002,
+                "2": 22433,
+                "3": 46673,
+                "4": 34449,
+                "5": 13247,
+                "6": 3140,
+                "7": 457,
+                "8": 48,
+                "9": 1
+              }
+            },
+            {
+              "event": "search_runtime_before_drop",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 1536,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 6718788,
+                "bridge_submitted_edges": 1837268,
+                "bridge_update_attempts": 188405,
+                "bridge_updates_completed": 188405,
+                "bridge_visited": 190298,
+                "maintenance_wait_micros": 402749,
+                "query_bridges": 512,
+                "repair_adjacency_writes": 1079,
+                "repair_completed": 15534,
+                "repair_pending": 0,
+                "repair_scheduled": 15534,
+                "soft_releases_completed": 256
+              },
+              "depth_histogram": {
+                "0": 1536,
+                "1": 25384,
+                "2": 31407,
+                "3": 63613,
+                "4": 46412,
+                "5": 17184,
+                "6": 4014,
+                "7": 660,
+                "8": 81,
+                "9": 7
+              }
+            },
+            {
+              "event": "search_runtime_drained",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 1536,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 6718788,
+                "bridge_submitted_edges": 1837268,
+                "bridge_update_attempts": 188405,
+                "bridge_updates_completed": 188405,
+                "bridge_visited": 190298,
+                "maintenance_wait_micros": 402771,
+                "query_bridges": 512,
+                "repair_adjacency_writes": 1079,
+                "repair_completed": 15534,
+                "repair_pending": 0,
+                "repair_scheduled": 15534,
+                "soft_releases_completed": 256
+              },
+              "depth_histogram": {
+                "0": 1536,
+                "1": 25384,
+                "2": 31407,
+                "3": 63613,
+                "4": 46412,
+                "5": 17184,
+                "6": 4014,
+                "7": 660,
+                "8": 81,
+                "9": 7
+              }
+            },
+            {
+              "event": "search_runtime_after_drop",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 1536,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 6718788,
+                "bridge_submitted_edges": 1837268,
+                "bridge_update_attempts": 188405,
+                "bridge_updates_completed": 188405,
+                "bridge_visited": 190298,
+                "maintenance_wait_micros": 402771,
+                "query_bridges": 512,
+                "repair_adjacency_writes": 1079,
+                "repair_completed": 15534,
+                "repair_pending": 0,
+                "repair_scheduled": 15534,
+                "soft_releases_completed": 256
+              },
+              "depth_histogram": {
+                "0": 1536,
+                "1": 25384,
+                "2": 31407,
+                "3": 63613,
+                "4": 46412,
+                "5": 17184,
+                "6": 4014,
+                "7": 660,
+                "8": 81,
+                "9": 7
+              }
+            }
+          ],
+          "counters_by_step": {
+            "1": {
+              "bridge_calls": 512,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 2154076,
+              "bridge_submitted_edges": 558646,
+              "bridge_update_attempts": 57185,
+              "bridge_updates_completed": 57185,
+              "bridge_visited": 57805
+            },
+            "2": {
+              "bridge_calls": 640,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 2725710,
+              "bridge_submitted_edges": 716336,
+              "bridge_update_attempts": 73558,
+              "bridge_updates_completed": 73558,
+              "bridge_visited": 74333,
+              "maintenance_wait_micros": 169,
+              "query_bridges": 128
+            },
+            "3": {
+              "bridge_calls": 896,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 3886772,
+              "bridge_submitted_edges": 1035734,
+              "bridge_update_attempts": 106360,
+              "bridge_updates_completed": 106360,
+              "bridge_visited": 107445,
+              "maintenance_wait_micros": 169,
+              "query_bridges": 128
+            },
+            "4": {
+              "bridge_calls": 1024,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 4473194,
+              "bridge_submitted_edges": 1195846,
+              "bridge_update_attempts": 122779,
+              "bridge_updates_completed": 122779,
+              "bridge_visited": 124021,
+              "maintenance_wait_micros": 190,
+              "query_bridges": 256
+            },
+            "5": {
+              "bridge_calls": 1024,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 4473194,
+              "bridge_submitted_edges": 1195846,
+              "bridge_update_attempts": 122779,
+              "bridge_updates_completed": 122779,
+              "bridge_visited": 124021,
+              "maintenance_wait_micros": 190,
+              "query_bridges": 256
+            },
+            "6": {
+              "bridge_calls": 1152,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 5045250,
+              "bridge_submitted_edges": 1355570,
+              "bridge_update_attempts": 139204,
+              "bridge_updates_completed": 139204,
+              "bridge_visited": 140602,
+              "maintenance_wait_micros": 402749,
+              "query_bridges": 384,
+              "repair_adjacency_writes": 1079,
+              "repair_completed": 15534,
+              "repair_pending": 0,
+              "repair_scheduled": 15534,
+              "soft_releases_completed": 256
+            },
+            "7": {
+              "bridge_calls": 1408,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 6130094,
+              "bridge_submitted_edges": 1676848,
+              "bridge_update_attempts": 171991,
+              "bridge_updates_completed": 171991,
+              "bridge_visited": 173720,
+              "maintenance_wait_micros": 402749,
+              "query_bridges": 384,
+              "repair_adjacency_writes": 1079,
+              "repair_completed": 15534,
+              "repair_pending": 0,
+              "repair_scheduled": 15534,
+              "soft_releases_completed": 256
+            },
+            "8": {
+              "bridge_calls": 1536,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 6718788,
+              "bridge_submitted_edges": 1837268,
+              "bridge_update_attempts": 188405,
+              "bridge_updates_completed": 188405,
+              "bridge_visited": 190298,
+              "maintenance_wait_micros": 402771,
+              "query_bridges": 512,
+              "repair_adjacency_writes": 1079,
+              "repair_completed": 15534,
+              "repair_pending": 0,
+              "repair_scheduled": 15534,
+              "soft_releases_completed": 256
+            }
+          },
+          "depth_histogram": {
+            "0": 1536,
+            "1": 25384,
+            "2": 31407,
+            "3": 63613,
+            "4": 46412,
+            "5": 17184,
+            "6": 4014,
+            "7": 660,
+            "8": 81,
+            "9": 7
+          },
+          "returned_id_records": 512,
+          "read_only_queries_checked": 0,
+          "trace_sha256": "3b56bdb14823efeb69a74776815e3edb2ee6249b851ed8086779c0baade47c41",
+          "result_sha256": "c1379b2bc8580b4f7203804863d5f205e2d2e5d135eb1c61d978a9856438dc0a",
+          "status": "passed"
+        }
+      ]
+    },
+    "drain_confirmation": {
+      "plan": {
+        "kind": "diagnostic execution, not paper effectiveness or performance",
+        "commit": "d7a194f9fbce6ab2103ff395dca7fa57ca624610",
+        "binary_sha256": "b355467161d8b32c61ca8693f183584e6a7827bd4b1f86537ebadcc5ef3ed6d6",
+        "modes": [
+          "service-drained"
+        ],
+        "arms": [
+          "query-bridges-always"
+        ],
+        "repetitions": 2,
+        "input_sha256": {
+          "base.fbin": "4f0cb554ae95d4429eaa4ceed988cb101d7e5a437f04ef2b87022b9d27046806",
+          "bridges-off.json": "86574de5998c49f68f3099b73b1c19afda9e6a909f7fd2a0a147c7c285b61188",
+          "disjoint-window.json": "52185e23325af46e284d258db08291cb42a8dccf2886b6b380c8139a1808b930",
+          "gt/step2.gt10": "77696b4709bfbef4c7bb8a579ed6b15e9e5c174cd22ed37f9bd130fe2ac827ad",
+          "gt/step4.gt10": "9e9dd58bc75d1a3045748fc05141ac36d94d1c6e0d9a9519349043cd615e10f6",
+          "gt/step6.gt10": "803f289d48187169e26e5ee2de4de263d8f2db32d2a14b3188bff4d706b3d935",
+          "gt/step8.gt10": "842cbf42541eac595078f31db3be8def1eeeb362dc1b83b43025530f42c2042d",
+          "insert-bridges.json": "84b2ecbf82b9141d084646f4462930e9766140639cb21418d2daad6c877f6474",
+          "queries.fbin": "4fc135279bda58f3507885622419cfbbe08845506e8bc6709e9f89f9187040ca",
+          "query-bridges-always.json": "b7ef3572ee75dbd07ab1ab7f3759e25a1f1241759815e554cfe121d4f1fed133",
+          "readiness.json": "7ce68ba17770c9b1f95d00b0aba715089dfbbb508e5cc23437c48e3a62f034ca",
+          "runbook.yaml": "7fa218f80b55938ac9bc85a785e58dabdfd0202e7e0a0d714445cda3488357a9",
+          "service-bridges.json": "e1d428c15358cb4728e86723c00e562d542a16d0b7d7b889cadd4519cddd4c59",
+          "wide-window-control.json": "61e4c37ec337c42ae6d86671458373d45ee73ac55833407796148184ab2316ce"
+        }
+      },
+      "source_provenance": {
+        "commit": "d7a194f9fbce6ab2103ff395dca7fa57ca624610",
+        "kind": "instrumented diagnostic fork; not a published baseline",
+        "patch_sha256": "986fc3ae6c4d466bfb9689ed15364f82ee7ba2316cdecfb1712d22cc4396ec8a",
+        "changed_files": [
+          "diskann-benchmark-core/src/search/api.rs",
+          "diskann-benchmark-core/src/search/graph/knn.rs",
+          "diskann-benchmark/src/backend/index/benchmarks.rs",
+          "diskann/src/diagnostics.rs",
+          "diskann/src/graph/index.rs",
+          "diskann/src/lib.rs"
+        ],
+        "semantics": [
+          "completed bridge updates are not counts of retained or novel edges",
+          "service mode preserves detached repair scheduling; counters may perturb scheduling",
+          "read-only mode drains tracked repair tasks then bypasses query bridges and repairs",
+          "one process, one runbook, one search thread, one repetition; not concurrency evidence"
+        ]
+      },
+      "observations": [
+        {
+          "mode": "service-drained",
+          "arm": "query-bridges-always",
+          "recall_at_10_by_step_and_repetition": {
+            "2": [
+              1.0,
+              1.0
+            ],
+            "4": [
+              1.0,
+              1.0
+            ],
+            "6": [
+              1.0,
+              1.0
+            ],
+            "8": [
+              1.0,
+              1.0
+            ]
+          },
+          "maintenance_complete": true,
+          "runtime_boundaries": [
+            {
+              "event": "search_runtime_before_drop",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 640,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 2725710,
+                "bridge_submitted_edges": 716336,
+                "bridge_update_attempts": 73558,
+                "bridge_updates_completed": 73558,
+                "bridge_visited": 74333,
+                "query_bridges": 128
+              },
+              "depth_histogram": {
+                "0": 640,
+                "1": 13828,
+                "2": 10793,
+                "3": 24079,
+                "4": 17014,
+                "5": 6323,
+                "6": 1435,
+                "7": 186,
+                "8": 35
+              }
+            },
+            {
+              "event": "search_runtime_drained",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 640,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 2725710,
+                "bridge_submitted_edges": 716336,
+                "bridge_update_attempts": 73558,
+                "bridge_updates_completed": 73558,
+                "bridge_visited": 74333,
+                "maintenance_wait_micros": 211,
+                "query_bridges": 128
+              },
+              "depth_histogram": {
+                "0": 640,
+                "1": 13828,
+                "2": 10793,
+                "3": 24079,
+                "4": 17014,
+                "5": 6323,
+                "6": 1435,
+                "7": 186,
+                "8": 35
+              }
+            },
+            {
+              "event": "search_runtime_after_drop",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 640,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 2725710,
+                "bridge_submitted_edges": 716336,
+                "bridge_update_attempts": 73558,
+                "bridge_updates_completed": 73558,
+                "bridge_visited": 74333,
+                "maintenance_wait_micros": 211,
+                "query_bridges": 128
+              },
+              "depth_histogram": {
+                "0": 640,
+                "1": 13828,
+                "2": 10793,
+                "3": 24079,
+                "4": 17014,
+                "5": 6323,
+                "6": 1435,
+                "7": 186,
+                "8": 35
+              }
+            },
+            {
+              "event": "search_runtime_before_drop",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 1024,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 4473194,
+                "bridge_submitted_edges": 1195846,
+                "bridge_update_attempts": 122779,
+                "bridge_updates_completed": 122779,
+                "bridge_visited": 124021,
+                "maintenance_wait_micros": 211,
+                "query_bridges": 256
+              },
+              "depth_histogram": {
+                "0": 1024,
+                "1": 17599,
+                "2": 19307,
+                "3": 41070,
+                "4": 30259,
+                "5": 11538,
+                "6": 2752,
+                "7": 424,
+                "8": 47,
+                "9": 1
+              }
+            },
+            {
+              "event": "search_runtime_drained",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 1024,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 4473194,
+                "bridge_submitted_edges": 1195846,
+                "bridge_update_attempts": 122779,
+                "bridge_updates_completed": 122779,
+                "bridge_visited": 124021,
+                "maintenance_wait_micros": 232,
+                "query_bridges": 256
+              },
+              "depth_histogram": {
+                "0": 1024,
+                "1": 17599,
+                "2": 19307,
+                "3": 41070,
+                "4": 30259,
+                "5": 11538,
+                "6": 2752,
+                "7": 424,
+                "8": 47,
+                "9": 1
+              }
+            },
+            {
+              "event": "search_runtime_after_drop",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 1024,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 4473194,
+                "bridge_submitted_edges": 1195846,
+                "bridge_update_attempts": 122779,
+                "bridge_updates_completed": 122779,
+                "bridge_visited": 124021,
+                "maintenance_wait_micros": 232,
+                "query_bridges": 256
+              },
+              "depth_histogram": {
+                "0": 1024,
+                "1": 17599,
+                "2": 19307,
+                "3": 41070,
+                "4": 30259,
+                "5": 11538,
+                "6": 2752,
+                "7": 424,
+                "8": 47,
+                "9": 1
+              }
+            },
+            {
+              "event": "search_runtime_before_drop",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 1152,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 5043854,
+                "bridge_submitted_edges": 1355560,
+                "bridge_update_attempts": 139199,
+                "bridge_updates_completed": 139199,
+                "bridge_visited": 140600,
+                "maintenance_wait_micros": 232,
+                "query_bridges": 384,
+                "repair_adjacency_writes": 875,
+                "repair_completed": 9311,
+                "repair_pending": 6223,
+                "repair_scheduled": 15534,
+                "soft_releases_completed": 256
+              },
+              "depth_histogram": {
+                "0": 1152,
+                "1": 19002,
+                "2": 22349,
+                "3": 46634,
+                "4": 34476,
+                "5": 13321,
+                "6": 3158,
+                "7": 459,
+                "8": 48,
+                "9": 1
+              }
+            },
+            {
+              "event": "search_runtime_drained",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 1152,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 5043854,
+                "bridge_submitted_edges": 1355560,
+                "bridge_update_attempts": 139199,
+                "bridge_updates_completed": 139199,
+                "bridge_visited": 140600,
+                "maintenance_wait_micros": 237368,
+                "query_bridges": 384,
+                "repair_adjacency_writes": 1068,
+                "repair_completed": 15534,
+                "repair_pending": 0,
+                "repair_scheduled": 15534,
+                "soft_releases_completed": 256
+              },
+              "depth_histogram": {
+                "0": 1152,
+                "1": 19002,
+                "2": 22349,
+                "3": 46634,
+                "4": 34476,
+                "5": 13321,
+                "6": 3158,
+                "7": 459,
+                "8": 48,
+                "9": 1
+              }
+            },
+            {
+              "event": "search_runtime_after_drop",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 1152,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 5043854,
+                "bridge_submitted_edges": 1355560,
+                "bridge_update_attempts": 139199,
+                "bridge_updates_completed": 139199,
+                "bridge_visited": 140600,
+                "maintenance_wait_micros": 237368,
+                "query_bridges": 384,
+                "repair_adjacency_writes": 1068,
+                "repair_completed": 15534,
+                "repair_pending": 0,
+                "repair_scheduled": 15534,
+                "soft_releases_completed": 256
+              },
+              "depth_histogram": {
+                "0": 1152,
+                "1": 19002,
+                "2": 22349,
+                "3": 46634,
+                "4": 34476,
+                "5": 13321,
+                "6": 3158,
+                "7": 459,
+                "8": 48,
+                "9": 1
+              }
+            },
+            {
+              "event": "search_runtime_before_drop",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 1536,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 6732482,
+                "bridge_submitted_edges": 1837812,
+                "bridge_update_attempts": 188414,
+                "bridge_updates_completed": 188414,
+                "bridge_visited": 190298,
+                "maintenance_wait_micros": 237368,
+                "query_bridges": 512,
+                "repair_adjacency_writes": 1068,
+                "repair_completed": 15534,
+                "repair_pending": 0,
+                "repair_scheduled": 15534,
+                "soft_releases_completed": 256
+              },
+              "depth_histogram": {
+                "0": 1536,
+                "1": 25384,
+                "2": 31166,
+                "3": 63800,
+                "4": 46571,
+                "5": 17279,
+                "6": 3926,
+                "7": 568,
+                "8": 66,
+                "9": 2
+              }
+            },
+            {
+              "event": "search_runtime_drained",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 1536,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 6732482,
+                "bridge_submitted_edges": 1837812,
+                "bridge_update_attempts": 188414,
+                "bridge_updates_completed": 188414,
+                "bridge_visited": 190298,
+                "maintenance_wait_micros": 237390,
+                "query_bridges": 512,
+                "repair_adjacency_writes": 1068,
+                "repair_completed": 15534,
+                "repair_pending": 0,
+                "repair_scheduled": 15534,
+                "soft_releases_completed": 256
+              },
+              "depth_histogram": {
+                "0": 1536,
+                "1": 25384,
+                "2": 31166,
+                "3": 63800,
+                "4": 46571,
+                "5": 17279,
+                "6": 3926,
+                "7": 568,
+                "8": 66,
+                "9": 2
+              }
+            },
+            {
+              "event": "search_runtime_after_drop",
+              "index": 0,
+              "counters": {
+                "bridge_calls": 1536,
+                "bridge_duplicate_records": 0,
+                "bridge_eligible_pairs": 6732482,
+                "bridge_submitted_edges": 1837812,
+                "bridge_update_attempts": 188414,
+                "bridge_updates_completed": 188414,
+                "bridge_visited": 190298,
+                "maintenance_wait_micros": 237390,
+                "query_bridges": 512,
+                "repair_adjacency_writes": 1068,
+                "repair_completed": 15534,
+                "repair_pending": 0,
+                "repair_scheduled": 15534,
+                "soft_releases_completed": 256
+              },
+              "depth_histogram": {
+                "0": 1536,
+                "1": 25384,
+                "2": 31166,
+                "3": 63800,
+                "4": 46571,
+                "5": 17279,
+                "6": 3926,
+                "7": 568,
+                "8": 66,
+                "9": 2
+              }
+            }
+          ],
+          "counters_by_step": {
+            "1": {
+              "bridge_calls": 512,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 2154076,
+              "bridge_submitted_edges": 558646,
+              "bridge_update_attempts": 57185,
+              "bridge_updates_completed": 57185,
+              "bridge_visited": 57805
+            },
+            "2": {
+              "bridge_calls": 640,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 2725710,
+              "bridge_submitted_edges": 716336,
+              "bridge_update_attempts": 73558,
+              "bridge_updates_completed": 73558,
+              "bridge_visited": 74333,
+              "maintenance_wait_micros": 211,
+              "query_bridges": 128
+            },
+            "3": {
+              "bridge_calls": 896,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 3886772,
+              "bridge_submitted_edges": 1035734,
+              "bridge_update_attempts": 106360,
+              "bridge_updates_completed": 106360,
+              "bridge_visited": 107445,
+              "maintenance_wait_micros": 211,
+              "query_bridges": 128
+            },
+            "4": {
+              "bridge_calls": 1024,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 4473194,
+              "bridge_submitted_edges": 1195846,
+              "bridge_update_attempts": 122779,
+              "bridge_updates_completed": 122779,
+              "bridge_visited": 124021,
+              "maintenance_wait_micros": 232,
+              "query_bridges": 256
+            },
+            "5": {
+              "bridge_calls": 1024,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 4473194,
+              "bridge_submitted_edges": 1195846,
+              "bridge_update_attempts": 122779,
+              "bridge_updates_completed": 122779,
+              "bridge_visited": 124021,
+              "maintenance_wait_micros": 232,
+              "query_bridges": 256
+            },
+            "6": {
+              "bridge_calls": 1152,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 5043854,
+              "bridge_submitted_edges": 1355560,
+              "bridge_update_attempts": 139199,
+              "bridge_updates_completed": 139199,
+              "bridge_visited": 140600,
+              "maintenance_wait_micros": 237368,
+              "query_bridges": 384,
+              "repair_adjacency_writes": 1068,
+              "repair_completed": 15534,
+              "repair_pending": 0,
+              "repair_scheduled": 15534,
+              "soft_releases_completed": 256
+            },
+            "7": {
+              "bridge_calls": 1408,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 6145740,
+              "bridge_submitted_edges": 1677030,
+              "bridge_update_attempts": 171997,
+              "bridge_updates_completed": 171997,
+              "bridge_visited": 173721,
+              "maintenance_wait_micros": 237368,
+              "query_bridges": 384,
+              "repair_adjacency_writes": 1068,
+              "repair_completed": 15534,
+              "repair_pending": 0,
+              "repair_scheduled": 15534,
+              "soft_releases_completed": 256
+            },
+            "8": {
+              "bridge_calls": 1536,
+              "bridge_duplicate_records": 0,
+              "bridge_eligible_pairs": 6732482,
+              "bridge_submitted_edges": 1837812,
+              "bridge_update_attempts": 188414,
+              "bridge_updates_completed": 188414,
+              "bridge_visited": 190298,
+              "maintenance_wait_micros": 237390,
+              "query_bridges": 512,
+              "repair_adjacency_writes": 1068,
+              "repair_completed": 15534,
+              "repair_pending": 0,
+              "repair_scheduled": 15534,
+              "soft_releases_completed": 256
+            }
+          },
+          "depth_histogram": {
+            "0": 1536,
+            "1": 25384,
+            "2": 31166,
+            "3": 63800,
+            "4": 46571,
+            "5": 17279,
+            "6": 3926,
+            "7": 568,
+            "8": 66,
+            "9": 2
+          },
+          "returned_id_records": 512,
+          "read_only_queries_checked": 0,
+          "trace_sha256": "319c3e7ed64d92db9afe9781ae2dcc975e94f357b7610b66f98f468e05fc5681",
+          "result_sha256": "4c5fe190a04c28f4081740ec418fbe111c31c542c68a6f50d4664f9d270c3a06",
+          "status": "passed"
+        }
+      ]
+    }
+  },
+  "limitations": [
+    "synthetic 1024-vector workload, debug builds, not efficacy or performance evidence",
+    "instrumentation perturbs scheduling; task counts need not reproduce exactly",
+    "wide-window, every-query bridge control is not the paper's settings",
+    "completed add-and-prune calls are not retained or novel edge counts",
+    "read-only and service-drained are explicit interventions, not unmodified baselines",
+    "held-out adaptation protocol, published positive regime, and paper/example settings remain unresolved"
+  ],
+  "tests": {
+    "python_harness": {
+      "tests": 49,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "collection_source_linux": {
+      "tests": 44,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "wheel": "epzero-0.6.0-cp312-cp312-linux_x86_64.whl",
+      "wheel_sha256": "9637e03eeb2edd2b46d0e3f0ea22bcd87c2488b3215c574799628c594cc91faa"
+    }
+  }
+}

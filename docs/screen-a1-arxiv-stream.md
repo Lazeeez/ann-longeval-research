@@ -78,3 +78,18 @@ one GPU node: encoding, the sample with its exact targets, the 21 builds (8 at a
 and inserting one vector at a time) and the analysis, all on node disk; only the analysis and each build's small
 report reach scratch. Arms, measures and predictions are unchanged. Build times are now measured with builds
 running side by side, so they are reported but not compared across arms; the recall measures do not depend on them.
+
+**Queue observation (2 December 2026).** The user supplied `squeue` and `sacct` output for
+job 7458177 (`arxiv-all`): PENDING, elapsed 00:00:00, exit-code field 0:0. This is not a
+completion status or a successful result. No duplicate was submitted. `quota -s` reported no
+user quota and unrelated snapshot permission errors; it did not establish scratch capacity.
+
+
+**Result intake (3 December 2026).** Job 7458177 completed. The frozen predictions above are
+unchanged. Prediction 1 misses the +1 pp magnitude in FAISS/uniform; the other reported
+prediction checks pass. The saved age curve is pooled and seed-11/new-content only rather
+than the specified within-query relative measure. Returned repaired reports specify two
+refinement threads; production encoder verification covers 1,000 rather than 100 abstracts.
+Query-level arrays were not retained, limiting independent interval reconstruction. See
+[the qualified audit](arxiv-results-7458177.md) and the manuscript's A1 results. This dated
+note records outcomes and deviations; it does not amend the original thresholds or measures.
