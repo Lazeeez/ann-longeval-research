@@ -12,7 +12,7 @@
 Incremental graph indexes are commonly evaluated by average nearest-neighbour recall. We study whether this aggregate obscures differences in retrievability between document arrival cohorts. Recorded experiments on LongEval-Sci, arXiv submission-order data and public streaming workloads show cohort disparities in several HNSW and Vamana configurations, with a near-null DiskANN/LongEval case. Reversing fixed content cohorts and conditioning on query and exact-rank band help distinguish insertion position from query difficulty. We examine an exchangeable-choice exposure model and measured pruning behavior, while recognizing geometry and graph state as possible violations of the model. Extra backlinks, refinement, deletion and compaction change cohort outcomes in the recorded settings. Their general cost advantage is unresolved. Additional small development controls are mostly saturated and do not show a uniform repair benefit. The final CleanANN positive-regime reproduction and matched-cost real-stream comparisons remain open. On arXiv, reversal changes the conditional newest-versus-oldest miss-rate gap by −1.63 to −2.59 percentage points across two implementations and two query sets. One prespecified +1-point magnitude prediction misses its threshold. This replication is audited from aggregates; query-level bootstrap reconstruction is unavailable. The intended contribution is a conditional measurement and mechanism study with explicit maintenance budgets; this draft is not yet a submission-ready efficacy claim.
 \end{abstract}
 \maketitle
-\section{1. Introduction}
+\section{Introduction}
 
 Vector search systems add data continuously: documents, products and messages arrive in order, and rebuilding a graph index from scratch for every batch is expensive. Incremental insertion, as in HNSW~\cite{malkov2020hnsw} and FreshDiskANN~\cite{singh2021freshdiskann}, is therefore an important deployment path. Streaming benchmarks such as Big-ANN~\cite{simhadri2024bigann} report aggregate recall alongside performance; we examine what this aggregate can obscure.
 
@@ -22,7 +22,7 @@ That average treats every vector alike. But in a growing collection the newest v
 
 1. \textbf{A measurement} that separates arrival from query difficulty: for each query and exact-rank band, the miss rate of a later cohort against the first (a Mantel–Haenszel ratio~\cite{mantel1959}), and a controlled reversal that holds the final collection, queries and exact targets fixed and moves the same cohorts to the other end of the build. 2. \textbf{Configuration-dependent disparities across systems}: three HNSW implementations and two Vamana implementations, a real growing collection, a public streaming runbook, random cohorts on public data and arXiv in submission order (qualified aggregate audit; one magnitude prediction misses its threshold). 3. \textbf{A conditional mechanism model}: exchangeable-choice exposure minus approximate pruning, whose rate is set by the mean size of a full neighbour list; and a configuration-specific list-slack ablation that helps explain the near-null DiskANN/LongEval result. 4. \textbf{A measured maintenance tradeoff} among wider search, additional links, refinement, compaction, rebuild and a reference exact buffer, with exploratory historical competitor comparisons. Current controls do not establish a generally best repair. Positive-regime final CleanANN replay and real-stream matched-cost measurements remain pending.
 
-\section{2. Setting}
+\section{Setting}
 
 An incremental graph index inserts vectors x\_1, ..., x\_n in order. Insertion j searches the current graph, chooses k\_j ≤ M out-neighbours with a pruning rule (HNSW's heuristic, or Vamana's RobustPrune with α > 1), and adds the reverse link to each chosen neighbour, pruning that neighbour's list when it would exceed its bound M₀ (2M in HNSW's base layer; R, or ⌊1.3 R⌋ before pruning in DiskANN~\cite{subramanya2019diskann}). Search is a beam search of width ef (or L) from an entry point.
 
@@ -30,7 +30,7 @@ An incremental graph index inserts vectors x\_1, ..., x\_n in order. Insertion j
 
 \textbf{The within-query ratio.} For each query and exact-rank band (1–10, 11–50, 51–100) we count targets returned and missed by cohort, and combine the strata into a Mantel–Haenszel risk ratio of a later cohort's miss rate against the first's. Comparing within a query matters: queries whose neighbours are mostly new are harder in every insertion order, and a pooled ratio confounds arrival with difficulty. The LongEval order-analysis code averages the statistic over fixed seeds, then applies the same resampled query indices across builds (5,000 draws, percentile intervals). The frozen arXiv A1 protocol instead averages seeds within query before its query bootstrap. Neither procedure independently resamples seeds or estimates variability over an unseen population of build seeds.
 
-\section{3. The bias across systems}
+\section{The bias across systems}
 
 \textbf{A real growing collection.} The processed LongEval-Sci vector snapshots contain 869,902, 1,322,720 and 1,661,900 vectors, respectively (recorded vector-scan manifests; these are processed index counts). Rebuilt on all 1,661,900 documents in three orders (as arrived, shuffled, cohorts reversed; three seeds; M 16, efConstruction 100; ef 200; 381 queries), snapshot-3 arrivals are missed more as arrived and less reversed:
 
@@ -82,7 +82,7 @@ Intervals are the returned 95\% query-bootstrap intervals, with seeds combined w
 
 Epzero's eight-extra-backlink, monthly refinement arm reduces the excess to 0.399 [0.225, 0.577] pp on new-content and 0.332 [0.195, 0.472] pp on uniform queries, reductions of 74.75\% and 74.35\%. Mean recall improves by 0.4505 and 0.2487 pp respectively; both sets meet the recorded oldest-cohort harm bound. This is not a cost-effectiveness comparison: builds overlapped on the node, and refinement used two threads. The saved age curve is pooled, seed-11 and new-content only, a deviation from the planned within-query relative curve; it is not used as confirmatory evidence. Full intake, prediction accounting and qualifications: A1 result audit.
 
-\section{4. The mechanism}
+\section{The mechanism}
 
 \textbf{Exposure.} Under an exchangeable-choice assumption, insertion j chooses any given existing node with probability k\_j/(j − 1), so node i has an expected number of selections equal to Σ\_\{j>i\} k\_j/(j − 1) ≈ k̄ ln(n/i) later arrivals. Measured in 300,000-vector builds of LongEval and SIFT at M 16 and M 32, the number of later choosers matches this sum to within 1\% in every tenth of those builds. This empirical fit does not prove uniform selection: random insertion order alone does not remove geometry, hubness or graph-state effects. The number of neighbours an insertion keeps grows over the build (13.1 to 17.1 at M 32, 10.6 to 12.3 at M 16), and the sum must use each insertion's own count.
 
@@ -96,7 +96,7 @@ At M 16 this predicts S within 0.3 links and R within 1.4 links in every tenth o
 
 \textbf{Consequence.} The newest nodes enter with about k̄ incoming links and gain few before the build ends; the oldest end with about 2.4 k̄. Late nodes are not unreachable (at most 0.06\% have no incoming link); at ef 200 no missed target was ever scored by the search. The misses are coverage failures of the traversal.
 
-\section{5. List slack as a configuration-dependent explanation}
+\section{List slack as a configuration-dependent explanation}
 
 The independent Vamana driver and DiskANN's library differ in two known ways: DiskANN appends reverse links until a list would exceed ⌊1.3 R⌋ before pruning it back to R, and it starts searches from a frozen node. Adding each to the driver (R 32, L 100, α 1.2):
 
@@ -119,7 +119,7 @@ DiskANN's library & 1.43 & 0.99 & 26.4 / 28.1 \\
 
 Slack alone moves the driver to DiskANN's behaviour on both datasets, and DiskANN's own frozen start (a copy of the first inserted vector) changes nothing: a newcomer's reverse links are kept until a list holds 41 links, so its incoming links are not pruned away as the build continues. (A frozen node at the data's mean, which DiskANN does not use, wrecked the graph on unit-normalised embeddings: α-pruning let it occlude most other candidates.)
 
-\section{6. Repair}
+\section{Repair}
 
 \textbf{The idea.} A late insertion lacks the incoming links that exposure gives earlier nodes from later arrivals. Stand in for those later arrivals: when a vector is inserted, ask its closest construction candidates that it did not choose to link to it (\texttt{extra\_backlinks}), and reconnect each new batch once (\texttt{refine\_links} from the batch's first position, at a search width of 100). These interventions change construction and the stored graph; the retrieval algorithm is unchanged.
 
@@ -172,7 +172,7 @@ The final SPAA 2026 paper (§5.1) links \texttt{SylviaZiyuZhang/cleanann-rust} a
 
 NGFix, one component of Hua et al.'s hardness-detection and repair work~\cite{hua2026ngfix}, repairs a built HNSW graph with training queries and their exact neighbours, adding edges where their searches fail. With the authors' code (one thread, M 16), fitted on half of each sample's queries and scored on the other half, it removes 3\% of the newest third's excess on GloVe (+3.12 → +3.01 points, interval of the change [−0.34, +0.12]) and 10\% on LongEval (+1.37 → +1.23, [−0.40, +0.08]), and raises recall by 0.15–0.18 points. These limited settings do not establish a general failure of query-driven repair to benefit recent documents; both change intervals include zero.
 
-\section{6.1 Audited development cost controls}
+\section{Audited development cost controls}
 
 An exclusive PACE CPU run evaluated seven arms over three seeds, three within-batch orders, four deletion checkpoints and five search widths on the reused Fashion development sample. All 1,260 curve rows and 54 mechanism rows passed independent numerical audits. Calibration selected widths separately from evaluation, retaining all target failures: among 756 correlated configuration/target decisions, calibration reached every requested target, but evaluation missed it in 73 cases. This is not an estimated population failure probability.
 
@@ -200,7 +200,7 @@ Costs count allocation once and each update once, despite repeated query-width r
 
 The remote correctness suite had 250 passes and one missing optional TREC check; the exact submitted Python metric source subsequently passed that check separately on Linux. This is an explicit validation qualification, not a claim that the original 251-test no-skip gate passed. The numeric audits themselves passed. See \texttt{docs/pace-independent-results-7473644.md} and its receipt for provenance. The prepared LongEval follow-up preserves actual arrival boundaries, uses fixed calibration/evaluation query indices, and spans deletion fractions 0/0.1/0.3. Its already-used query pool makes it exploratory. Task 7478692\_0 (seed 17, no deletion) has passed intake with seven arms, 105 curves and 63 decisions; the other eight task cells have not been returned locally. Complete-grid cost conclusions remain pending.
 
-\section{7. Related work}
+\section{Related work}
 
 \textbf{Insertion order.} Elliott and Clark~\cite{elliott2024ordering} showed that HNSW's recall depends on insertion order when the order is correlated with the data (ordering by intrinsic dimensionality or category moves recall by up to 12 points). CleanANN~\cite{zhang2026cleann} showed that FreshVamana's insertion is not robust to the order of insertion on clustered synthetic data (recall per round about 10 points below a rebuild under a uniformly random order) and repaired it with bridge edges. Our intended distinction is conditional document-cohort measurement, beyond aggregate order sensitivity; this is not a claim of exhaustive absence of cohort analysis from all prior work.
 
@@ -212,7 +212,7 @@ The remote correctness suite had 250 passes and one missing optional TREC check;
 
 \textbf{Recent repair and guarantee work.} REWEAVE~\cite{li2026reweave} uses online HNSW rewiring from query feedback; generic adaptive graph repair is therefore not a sufficient novelty claim. PQR-Search~\cite{loh2026pqr} and Certify-then-Rectify (CTR)~\cite{li2026ctr} address recall guarantees/certification with their own assumptions, distinct from our document-cohort measurement. In-place deletion repair in IP-DiskANN~\cite{xu2025ipdiskann} is relevant to complete-system cost comparisons. Use the corrected SPatch v2~\cite{mishra2026spatch} theoretical claims rather than the withdrawn linear patch-edge sufficiency claim. These targeted readings do not establish novelty by exclusion; see \texttt{docs/independent-results-20261202.md} for review scope and current gates.
 
-\section{8. Limitations}
+\section{Limitations}
 
 \begin{itemize}
 \item \textbf{One labelled real collection.} LongEval-Sci is the only real growing collection with relevance labels; the neighbour-level bias is replicated on public data, a public runbook and arXiv (qualified aggregate intake), the effectiveness results only on LongEval.
