@@ -1,0 +1,7 @@
+# Copies of ../references.bib written by build_venues.py, and LaTeX outputs.
+*/references.bib
+*/*.pdf
+*/*.aux
+*/*.log
+*/*.bbl
+*/*.blg
