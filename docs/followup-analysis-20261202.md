@@ -4,7 +4,7 @@ The four independent deliverables are implemented: frozen-package intake, determ
 
 ## Intake
 
-Use Python 3.11+ with NumPy and PyYAML. Figures additionally require Matplotlib. Run from the Oryx root. Extract returned evidence into separate directories and keep the original archives. Do not execute returned scripts. Use the locally retained frozen package directories for package validation.
+Use Python 3.11+ with NumPy and PyYAML. Figures additionally require Matplotlib. Run from the Oryx root. (Note of 5 December 2026: these tools moved from the product repository's unpushed WIP branch into this repository's `scripts/pace/`; run them from this repository's root, with `build/` paths still pointing at the Oryx checkout's untracked `build` folder.) Extract returned evidence into separate directories and keep the original archives. Do not execute returned scripts. Use the locally retained frozen package directories for package validation.
 
 ```powershell
 python scripts/pace/intake_followup.py cleanann <returned-job-folder> build/cleanann-execution-package-02/cleanann-execution-20261202 <new-intake-report.json>
