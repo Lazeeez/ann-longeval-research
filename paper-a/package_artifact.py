@@ -83,8 +83,17 @@ repository ({count} files). MIT licence (LICENSE).
 
 Not included: input data. The LongEval collection is distributed by its organisers under their terms; arXiv metadata
 (CC0) is fetched by `research/arxiv_stream/harvest.py`; public ANN datasets are downloaded by the job scripts. No
-vectors, indexes or document lists are redistributed. How to run the tests (four environments): TESTING.md. Each
-result's provenance: `docs/paper-a-evidence-map.md`.
+vectors, indexes or document lists are redistributed. Each result's provenance: `docs/paper-a-evidence-map.md`.
+
+Tests (environments and versions: TESTING.md). The LongEval runner records the git commit of every run, so make the
+unpacked folder a repository first:
+
+    git init -q && git add -A && git commit -qm artifact
+    pip install -r research/requirements-current.txt
+    pytest research scripts
+
+Checked on the archive itself: 689 passed; the 4 skips need the BGE model, a DiskANN environment or a packaged
+LongEval NGFix run (TESTING.md says how to run them).
 """
 
 
