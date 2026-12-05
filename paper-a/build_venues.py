@@ -11,12 +11,13 @@ cannot point into the research repository). Every version is anonymous.
 PVLDB uses the official template (github.com/vldbproceedings/VLDB-Template: acmart.cls v2.19, pvldb.sty and the
 ACM bibliography style), copied into `venues/pvldb/` from PVLDB_TEMPLATE (default: `w1/third-party/VLDB-Template`)
 and never committed. PVLDB is single-blind, so its version names the author; SIGMOD's and SISAP's are anonymous.
-Set the PVLDB_* placeholders below (author, affiliation, artifact deposit) before submitting.
+Set PVLDB_ARTIFACT_URL below to the archival deposit's DOI before submitting.
 Compile with XeLaTeX, for example `tectonic main.tex` inside the venue folder.
 """
 from __future__ import annotations
 
 import importlib.util
+import os
 import re
 import shutil
 import sys
@@ -28,15 +29,16 @@ _spec = importlib.util.spec_from_file_location('md2lncs', ROOT / 'research/longe
 md2lncs = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(md2lncs)
 
-import os
-
 PVLDB_TEMPLATE = Path(os.environ.get('PVLDB_TEMPLATE', ROOT.parent / 'third-party' / 'VLDB-Template'))
 PVLDB_TEMPLATE_FILES = ('acmart.cls', 'pvldb.sty', 'ACM-Reference-Format.bst')
-# Placeholders, printed visibly in the PDF until replaced (PVLDB is single-blind; artifacts need an archival deposit).
-PVLDB_AUTHOR = 'AUTHOR NAME'
-PVLDB_AFFILIATION = 'AFFILIATION'
-PVLDB_COUNTRY = 'COUNTRY'
-PVLDB_EMAIL = 'author@example.org'
+# PVLDB is single-blind: the author block is real. No e-mail is printed (acmart does not require one, and the
+# institutional address would expose the PACE login in this public repository). The artifact URL stays a visible
+# placeholder until the archival deposit (paper-a/package_artifact.py, then Zenodo) has its DOI.
+PVLDB_AUTHOR = 'Lajat Manekar'
+PVLDB_AFFILIATION = 'Georgia Institute of Technology'
+PVLDB_CITY = 'Atlanta'
+PVLDB_STATE = 'Georgia'
+PVLDB_COUNTRY = 'USA'
 PVLDB_ARTIFACT_URL = 'https://doi.org/ARCHIVAL-DEPOSIT-TO-BE-CREATED'
 
 VENUES = {
@@ -123,8 +125,9 @@ def document(venue: str, title: str, abstract: str, body: str) -> str:
             r'\renewcommand\vldbavailabilityurl{' + PVLDB_ARTIFACT_URL + '}',
             r'\begin{document}', r'\title{' + title + '}',
             '% PVLDB is single-blind: names and affiliations are required on the first page.',
-            r'\author{' + PVLDB_AUTHOR + '}', r'\affiliation{\institution{' + PVLDB_AFFILIATION + r'}\country{' + PVLDB_COUNTRY + '}}',
-            r'\email{' + PVLDB_EMAIL + '}',
+            r'\author{' + PVLDB_AUTHOR + '}',
+            r'\affiliation{\institution{' + PVLDB_AFFILIATION + r'}\city{' + PVLDB_CITY + r'}\state{' + PVLDB_STATE
+            + r'}\country{' + PVLDB_COUNTRY + '}}',
             r'\begin{abstract}', abstract, r'\end{abstract}', r'\maketitle',
             '%%% do not modify the following VLDB block %%', '%%% VLDB block start %%%', r'\vldbtopmatter',
             '%%% VLDB block end %%%', body,
@@ -155,7 +158,8 @@ def build(venue: str) -> list[str]:
         for f in PVLDB_TEMPLATE_FILES:
             if (PVLDB_TEMPLATE / f).is_file():
                 shutil.copy2(PVLDB_TEMPLATE / f, out / f)
-        warnings.append('pvldb: author, affiliation and artifact URL are placeholders (PVLDB is single-blind)')
+        if 'TO-BE-CREATED' in PVLDB_ARTIFACT_URL:
+            warnings.append('pvldb: the artifact URL is a placeholder until the archival deposit has its DOI')
     return warnings
 
 
