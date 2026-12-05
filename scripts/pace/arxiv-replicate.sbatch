@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Screen A1 replication (docs/screen-a1-replication.md): the same encoding, sample, 21 builds and analysis as
-# arxiv-all.sbatch (job 7458177) on one GPU node's temporary disk, plus what that job discarded: every build's per-query
-# tables, the primary-width labels and the sample's targets, cohorts and months (research.arxiv_stream.retain, a few
-# hundred MB), and measure 3 as specified (research.arxiv_stream.age_curve). Document vectors never touch scratch. The
-# evidence checksums are written last, after every copy, and the compute node's name is kept out of the evidence.
-#   sbatch arxiv-replicate-01/scripts/pace/arxiv-replicate.sbatch       (from the PACE LongEval checkout)
-#SBATCH --job-name=arxiv-replicate
+# Screen A1 on Epzero 1.0.1 (docs/screen-a1-replication.md): job 7458177's encoding, sample, 21 builds and analysis,
+# with Epzero 1.0.1 in place of 0.6.0 (FAISS unchanged), on one GPU node's temporary disk. It also keeps what job
+# 7458177 discarded: every build's per-query tables, the primary-width labels and the sample's targets, cohorts and
+# months (research.arxiv_stream.retain, a few hundred MB), and computes measure 3 as specified
+# (research.arxiv_stream.age_curve). Document vectors never touch scratch. The evidence checksums are written last,
+# after every copy, and the compute node's name is kept out of the evidence.
+#   sbatch arxiv-replicate-02/scripts/pace/arxiv-replicate.sbatch       (from the PACE LongEval checkout)
+#SBATCH --job-name=arxiv-a1-v101
 #SBATCH --account=coc
 #SBATCH --qos=coc-ice
 #SBATCH --partition=coc-gpu,ice-gpu
@@ -16,14 +17,14 @@
 #SBATCH --mem=200G
 #SBATCH --tmp=80G
 #SBATCH --time=15:50:00
-#SBATCH --output=arxiv-replicate-%j.log
+#SBATCH --output=arxiv-a1-v101-%j.log
 set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?submit from the isolated research checkout}"
 ROOT="$PWD"
-PACKAGE="$ROOT/arxiv-replicate-01"
+PACKAGE="$ROOT/arxiv-replicate-02"
 CPU_PYTHON="$ROOT/build/pace-longeval/venv/bin/python"
 UV="$ROOT/build/pace-longeval/tools/bin/uv"
-OUTPUT="$ROOT/build/pace-arxiv-replicate/jobs/${SLURM_JOB_ID:?requires a Slurm job}"
+OUTPUT="$ROOT/build/pace-arxiv-a1-v101/jobs/${SLURM_JOB_ID:?requires a Slurm job}"
 PARALLEL_BUILDS=8
 MIN_GPU_MIB=15000
 PHASE=initialization
@@ -80,8 +81,7 @@ cp -a "$PACKAGE" "$STAGE/package"
 PACKAGE="$STAGE/package"
 export PYTHONPATH="$PACKAGE" PIP_DISABLE_PIP_VERSION_CHECK=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 { date -u; echo "node=pace-compute-node"; lscpu; free -g; df -h "$STAGE"; } > "$OUTPUT/hardware.txt"
-# The encoder's environment (as the LongEval BGE arm) and the builds' (Epzero 0.6.0 and FAISS 1.16.0, as the builds of
-# arxiv-stream.sbatch), both on node disk.
+# The encoder's environment (as the LongEval BGE arm) and the builds' (Epzero 1.0.1, FAISS 1.16.0), both on node disk.
 "$UV" venv --python "$CPU_PYTHON" --seed "$STAGE/gpu-venv"
 GPU_PYTHON="$STAGE/gpu-venv/bin/python"
 "$GPU_PYTHON" -m pip install --only-binary=:all: torch==2.9.0 --index-url https://download.pytorch.org/whl/cu128
@@ -89,13 +89,9 @@ GPU_PYTHON="$STAGE/gpu-venv/bin/python"
 "$GPU_PYTHON" -c 'import torch; assert torch.cuda.is_available(), "CUDA is not available"'
 "$UV" venv --python "$CPU_PYTHON" --seed "$STAGE/build-venv"
 BUILD_PYTHON="$STAGE/build-venv/bin/python"
-"$BUILD_PYTHON" -m pip install --only-binary=:all: epzero==0.6.0 faiss-cpu==1.16.0 numpy==2.4.6 pytest==8.3.5
-# The current-release arm (docs/screen-a1-replication.md, "Current release"): Epzero 1.0.1, everything else identical.
-"$UV" venv --python "$CPU_PYTHON" --seed "$STAGE/build-v1-venv"
-BUILD_V1_PYTHON="$STAGE/build-v1-venv/bin/python"
-"$BUILD_V1_PYTHON" -m pip install --only-binary=:all: epzero==1.0.1 faiss-cpu==1.16.0 numpy==2.4.6 pytest==8.3.5
-{ "$GPU_PYTHON" -m pip freeze; echo ---; "$BUILD_PYTHON" -m pip freeze; echo ---; "$BUILD_V1_PYTHON" -m pip freeze; } \
-    > "$OUTPUT/packages.txt"
+"$BUILD_PYTHON" -m pip install --only-binary=:all: epzero==1.0.1 faiss-cpu==1.16.0 numpy==2.4.6 pytest==8.3.5
+"$BUILD_PYTHON" -c 'import epzero; assert epzero.__version__ == "1.0.1", epzero.__version__'
+{ "$GPU_PYTHON" -m pip freeze; echo ---; "$BUILD_PYTHON" -m pip freeze; } > "$OUTPUT/packages.txt"
 
 PHASE=tests
 echo "phase=$PHASE"
@@ -103,8 +99,6 @@ echo "phase=$PHASE"
     "$PACKAGE/research/arxiv_stream/tests/test_prepare.py" --junitxml="$OUTPUT/tests-encoder.xml")
 (cd /tmp && OMP_NUM_THREADS=1 "$BUILD_PYTHON" -P -m pytest -q -p no:cacheprovider "$PACKAGE/research/arxiv_stream/tests" \
     --junitxml="$OUTPUT/tests-stream.xml")
-(cd /tmp && OMP_NUM_THREADS=1 "$BUILD_V1_PYTHON" -P -m pytest -q -p no:cacheprovider "$PACKAGE/research/arxiv_stream/tests" \
-    --junitxml="$OUTPUT/tests-stream-epzero-1.0.1.xml")
 
 PHASE=model
 echo "phase=$PHASE"
@@ -126,40 +120,33 @@ echo "phase=$PHASE"
 
 PHASE=builds
 echo "phase=$PHASE"
-export STAGE BUILD_PYTHON BUILD_V1_PYTHON OUTPUT
+export STAGE BUILD_PYTHON OUTPUT
 run_arm() {
-    # `v1:ARM` builds ARM with Epzero 1.0.1 into jobs-v1/ (the current-release arm); plain ARM is the replication.
-    local spec=$1 arm=$1 jobs=jobs python=$BUILD_PYTHON
-    if [ "${spec#v1:}" != "$spec" ]; then arm=${spec#v1:}; jobs=jobs-v1; python=$BUILD_V1_PYTHON; fi
-    local dir="$STAGE/$jobs/$arm"
+    local arm=$1 dir="$STAGE/jobs/$1"
     mkdir -p "$dir"
     printf 'arm=%s\n' "$arm" > "$dir/arm.txt"
     local order backend seed
     IFS=- read -r order backend seed <<< "$arm"           # e.g. appended-faiss_hnsw-11, repaired-epzero-29
     local status=0
     if [ "$order" = repaired ]; then
-        (cd /tmp && OMP_NUM_THREADS=1 /usr/bin/time -v -o "$dir/resources.txt" "$python" -P -m research.arxiv_stream.stream \
+        (cd /tmp && OMP_NUM_THREADS=1 /usr/bin/time -v -o "$dir/resources.txt" "$BUILD_PYTHON" -P -m research.arxiv_stream.stream \
             repaired "$STAGE/sample" "$dir/build" --seed "$seed" --threads 2 > "$dir/build.log" 2>&1) || status=$?
     else
-        (cd /tmp && OMP_NUM_THREADS=1 /usr/bin/time -v -o "$dir/resources.txt" "$python" -P -m research.longeval.insertion_pilot \
+        (cd /tmp && OMP_NUM_THREADS=1 /usr/bin/time -v -o "$dir/resources.txt" "$BUILD_PYTHON" -P -m research.longeval.insertion_pilot \
             run "$STAGE/sample" "$dir/build" --order "$order" --backend "$backend" --seed "$seed" --efs 100 200 400 800 \
             > "$dir/build.log" 2>&1) || status=$?
     fi
-    echo "$spec $status" >> "$STAGE/build-status.txt"
-    local out="$OUTPUT/builds/$arm"
-    [ "$jobs" = jobs-v1 ] && out="$OUTPUT/builds-epzero-1.0.1/$arm"
-    mkdir -p "$out"
-    cp "$dir/arm.txt" "$dir/resources.txt" "$dir/build.log" "$out/" 2>/dev/null || true
-    [ -f "$dir/build/report.json" ] && cp "$dir/build/report.json" "$out/" || true
+    echo "$arm $status" >> "$STAGE/build-status.txt"
+    mkdir -p "$OUTPUT/builds/$arm"
+    cp "$dir/arm.txt" "$dir/resources.txt" "$dir/build.log" "$OUTPUT/builds/$arm/" 2>/dev/null || true
+    [ -f "$dir/build/report.json" ] && cp "$dir/build/report.json" "$OUTPUT/builds/$arm/" || true
     return "$status"
 }
 export -f run_arm
 ARMS=()
-# The slowest (a refine after every month) first, both releases; then the replication's order builds; then 1.0.1's.
-for seed in 11 29 47; do ARMS+=("repaired-epzero-$seed" "v1:repaired-epzero-$seed"); done
+for seed in 11 29 47; do ARMS+=("repaired-epzero-$seed"); done      # the slowest (a refine after every month) first
 for order in appended reversed shuffled; do for backend in epzero faiss_hnsw; do for seed in 11 29 47; do
     ARMS+=("$order-$backend-$seed"); done; done; done
-for order in appended reversed shuffled; do for seed in 11 29 47; do ARMS+=("v1:$order-epzero-$seed"); done; done
 printf '%s\n' "${ARMS[@]}" | xargs -P "$PARALLEL_BUILDS" -I{} bash -c 'run_arm "$@"' _ {}
 [ "$(awk '$2 == 0' "$STAGE/build-status.txt" | wc -l)" -eq "${#ARMS[@]}" ] || { echo "not every build passed" >&2; exit 1; }
 
@@ -167,21 +154,15 @@ PHASE=retain
 echo "phase=$PHASE"
 (cd /tmp && "$BUILD_PYTHON" -P -m research.arxiv_stream.retain "$STAGE/sample" "$STAGE/jobs" "$STAGE/retained")
 cp -a "$STAGE/retained" "$OUTPUT/retained"
-(cd /tmp && "$BUILD_PYTHON" -P -m research.arxiv_stream.retain "$STAGE/sample" "$STAGE/jobs-v1" "$STAGE/retained-v1")
-cp -a "$STAGE/retained-v1" "$OUTPUT/retained-epzero-1.0.1"
 
 PHASE=analysis
 echo "phase=$PHASE"
-# One analysis per release, by the same unchanged code; each retained copy must reproduce its analysis byte for byte
-# (it is what anyone can audit later).
-analyse() {  # jobs-folder output-stem retained-folder
-    (cd /tmp && "$BUILD_PYTHON" -P -m research.arxiv_stream.analyze "$STAGE/sample" "$STAGE/$1" "$OUTPUT/$2.json")
-    (cd /tmp && "$BUILD_PYTHON" -P -m research.arxiv_stream.age_curve "$STAGE/sample" "$STAGE/$1" "$OUTPUT/$2-age-curve.json")
-    (cd /tmp && "$BUILD_PYTHON" -P -m research.arxiv_stream.analyze "$OUTPUT/$3/sample" "$OUTPUT/$3/jobs" "$STAGE/$2-from-retained.json")
-    cmp "$OUTPUT/$2.json" "$STAGE/$2-from-retained.json" || { echo "$3 does not reproduce $2" >&2; exit 1; }
-}
-analyse jobs a1-analysis retained
-analyse jobs-v1 a1-analysis-epzero-1.0.1 retained-epzero-1.0.1
+(cd /tmp && "$BUILD_PYTHON" -P -m research.arxiv_stream.analyze "$STAGE/sample" "$STAGE/jobs" "$OUTPUT/a1-analysis.json")
+(cd /tmp && "$BUILD_PYTHON" -P -m research.arxiv_stream.age_curve "$STAGE/sample" "$STAGE/jobs" "$OUTPUT/a1-age-curve.json")
+# The retained copy is what anyone can audit later: it must reproduce the analysis byte for byte.
+(cd /tmp && "$BUILD_PYTHON" -P -m research.arxiv_stream.analyze "$OUTPUT/retained/sample" "$OUTPUT/retained/jobs" \
+    "$STAGE/a1-analysis-from-retained.json")
+cmp "$OUTPUT/a1-analysis.json" "$STAGE/a1-analysis-from-retained.json" \
+    || { echo "the retained copy does not reproduce the analysis" >&2; exit 1; }
 PHASE=done
-printf 'PASS: arXiv replication: encoded, sampled, %s builds (21 on Epzero 0.6.0 and FAISS, 12 on Epzero 1.0.1), retained and analysed on one node: %s\n' \
-    "${#ARMS[@]}" "$OUTPUT"
+printf 'PASS: A1 on Epzero 1.0.1: encoded, sampled, 21 builds, retained and analysed on one node: %s\n' "$OUTPUT"
