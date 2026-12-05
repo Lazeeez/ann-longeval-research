@@ -10,8 +10,8 @@ the Epzero-Pro repository (`docs/sah-sq4-paper-plan.md`).
 - *Real-stream cost grid:* 1 of 9 cells has returned (job 7478692, seed 17, no deletion). Until all nine are in, no
   claim about repair's cost against wider search, more links, compaction or rebuild. The grid compiles a 0.7.0.dev0
   engine snapshot of 2 December, from before the 1.0 release's deletion-path fixes (TombstoneBeam, lock stripes,
-  memory ordering) and SIMD work; results must name that engine, and a 1.0.1 check of the deciding cells is needed
-  before cost claims about the released library.
+  memory ordering) and SIMD work; results must name that engine. The same grid on the released 1.0.1 engine is
+  packaged (`realstream-cost-v101`, `docs/realstream-cost-v101.md`); cost claims about the library come from it.
 - *Final CleanANN:* the public-prefix replay of the final Rust artifact has not run (the original job exceeded the
   CPU-minute cap; the staged package `cleanann-staged-20261203` awaits submission). The historical C++ CleANN screen
   is not a comparison with the published system, and no positive published regime has been reproduced.
