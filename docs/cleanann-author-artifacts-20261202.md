@@ -1,6 +1,6 @@
 # CleanANN revision history and author-artifact audit, 2026-12-02
 
-Implementation and `build/` paths refer to the sibling Oryx checkout.
+Implementation and `build/` paths refer to the sibling Oryx checkout. (Note of 5 December 2026: these tools moved from the product repository's unpushed WIP branch into this repository's `scripts/pace/`; run them from this repository's root, with `build/` paths still pointing at the Oryx checkout's untracked `build` folder.)
 
 This follow-up resolves the origin of the cleanup discrepancy and narrows the configuration
 uncertainty. It audits released author results, not a new execution of CleanANN. Neither PACE
