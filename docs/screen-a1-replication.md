@@ -43,6 +43,22 @@ original run's; the 1,000-abstract CPU re-embedding check bounds that (minimum c
    node's name is replaced by `pace-compute-node` wherever it is written (hardware summary, pytest's XML), so the
    returned evidence can be committed without redaction.
 
+## Current release (added 5 December 2026, before any run)
+
+Job 7458177 and the replication's main arms use Epzero 0.6.0, so the replication repeats what was run. The released
+stable library is now Epzero 1.0.1 (concurrency fixes, new SIMD kernels, allocation changes; its persistence and API
+are compatible with 0.6.0, and the A1 code runs on it unchanged: the 11 A1 tests pass on 1.0.1). A paper published in
+2027 should also say whether the effect holds on the current release, so the same job adds a **current-release arm**:
+the 12 Epzero builds (appended, reversed, shuffled and repaired at seeds 11, 29 and 47) again with Epzero 1.0.1, in
+their own environment, on the same node, sample and settings. FAISS is not repeated (its version is unchanged).
+
+It is analysed separately by the same unchanged code (`a1-analysis-epzero-1.0.1.json`, with its own age curve and its
+own retained copy and byte-for-byte check) and never pooled with the 0.6.0 builds. Its role is descriptive: the paper
+reports whether each Epzero contrast keeps its sign and whether its interval overlaps the 0.6.0 one. The frozen
+predictions are scored on it only as a labelled sensitivity check; a pass on 1.0.1 does not replace a miss on 0.6.0, or
+the other way round. A difference between releases is reported as a finding about the library versions, not hidden.
+Cost: about one more hour on the node (33 builds instead of 21).
+
 ## How the result will be used
 
 - The paper's primary A1 numbers remain job 7458177's. The replication's role is (a) to make the intervals
