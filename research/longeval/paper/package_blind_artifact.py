@@ -29,7 +29,9 @@ FORBIDDEN_PATTERNS = [
     re.compile(r"\blajat\b", re.IGNORECASE),
     re.compile(r"\bmanekar\b", re.IGNORECASE),
     re.compile(r"\blazeeez\b", re.IGNORECASE),
-    re.compile(r"\bPACE_USER\b", re.IGNORECASE),
+    re.compile(r"manekar\d", re.IGNORECASE),  # PACE login names
+    re.compile(r"login-ice[\w.-]*", re.IGNORECASE),
+    re.compile(r"atl1-\d+-\d+-\d+", re.IGNORECASE),  # PACE compute-node names
     re.compile(r"georgia\s+tech", re.IGNORECASE),
     re.compile(r"\bgatech\b", re.IGNORECASE),
     re.compile(r"/home/hice1/", re.IGNORECASE),
