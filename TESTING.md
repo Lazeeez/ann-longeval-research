@@ -5,7 +5,7 @@ experiments pin the library versions they ran on and two optional libraries have
 
 | Environment | Python | Install | Runs |
 | --- | --- | --- | --- |
-| Current release | 3.12 | `pip install -r research/requirements-current.txt` (Epzero 1.0.1) | `pytest research scripts`: 686 passed; the rest below are the skips it reports |
+| Current release | 3.12 | `pip install -r research/requirements-current.txt` (Epzero 1.0.1) | `pytest research scripts paper-a`: everything except the runs below (they are what it skips) |
 | A1 as run | 3.12 | `pip install --only-binary=:all: epzero==0.6.0 faiss-cpu==1.16.0 numpy==2.4.6 pytest==8.3.5` | `pytest research/arxiv_stream`: 11 passed (also 11 on 1.0.1) |
 | Encoder | 3.11 or 3.12 | torch 2.9.0 (CPU), then `research/longeval/encoder-requirements.txt` | `LONGEVAL_BGE_MODEL=<verified BGE-base folder> pytest research/longeval/tests/test_bge_encoder.py`: 6 passed |
 | DiskANN | 3.11 | `diskannpy` (no CPython 3.12 build), numpy, pytest | `pytest research/longeval/tests/test_vamana_screen.py`: 3 passed |
