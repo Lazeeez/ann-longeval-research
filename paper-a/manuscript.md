@@ -32,9 +32,9 @@ maintenance budgets; this draft is not yet a submission-ready efficacy claim.
 ## 1. Introduction
 
 Vector search systems add data continuously: documents, products and messages arrive in order, and rebuilding a
-graph index from scratch for every batch is expensive. Incremental insertion, as in HNSW [Malkov and Yashunin] and
-FreshDiskANN [Singh et al.], is therefore an important deployment path. Streaming benchmarks such as
-Big-ANN report aggregate recall alongside performance; we examine what this aggregate can obscure.
+graph index from scratch for every batch is expensive. Incremental insertion, as in HNSW [@malkov2020hnsw] and
+FreshDiskANN [@singh2021freshdiskann], is therefore an important deployment path. Streaming benchmarks such as
+Big-ANN [@simhadri2024bigann] report aggregate recall alongside performance; we examine what this aggregate can obscure.
 
 That average treats every vector alike. But in a growing collection the newest vectors are often what users look
 for, and they are exactly the ones an incrementally built graph has had the least time to connect. We ask
@@ -43,7 +43,7 @@ whether a graph index finds its newest vectors less often than its oldest, why, 
 **Contributions.**
 
 1. **A measurement** that separates arrival from query difficulty: for each query and exact-rank band, the miss
-   rate of a later cohort against the first (a Mantel–Haenszel ratio), and a controlled reversal that holds the
+   rate of a later cohort against the first (a Mantel–Haenszel ratio [@mantel1959]), and a controlled reversal that holds the
    final collection, queries and exact targets fixed and moves the same cohorts to the other end of the build.
 2. **Configuration-dependent disparities across systems**: three HNSW implementations and two Vamana implementations, a real growing
    collection, a public streaming runbook, random cohorts on public data and arXiv in submission order
@@ -61,10 +61,10 @@ whether a graph index finds its newest vectors less often than its oldest, why, 
 An incremental graph index inserts vectors x_1, ..., x_n in order. Insertion j searches the current graph, chooses
 k_j ≤ M out-neighbours with a pruning rule (HNSW's heuristic, or Vamana's RobustPrune with α > 1), and adds the
 reverse link to each chosen neighbour, pruning that neighbour's list when it would exceed its bound M₀ (2M in
-HNSW's base layer; R, or ⌊1.3 R⌋ before pruning in DiskANN). Search is a beam search of width ef (or L) from an
+HNSW's base layer; R, or ⌊1.3 R⌋ before pruning in DiskANN [@subramanya2019diskann]). Search is a beam search of width ef (or L) from an
 entry point.
 
-**Arrival cohorts.** Document membership is fixed by first arrival in LongEval snapshots, original runbook
+**Arrival cohorts.** Document membership is fixed by first arrival in LongEval [@cancellieri2025longeval] snapshots, original runbook
 thirds, or a seeded random assignment on public data. Reversal moves these same content cohorts; it does
 not relabel them by their new insertion position. Position-decile diagnostics are a separate analysis.
 Each query's top-100 reference targets may span multiple cohorts; eligibility depends on the statistic.
@@ -95,9 +95,9 @@ reversed:
 
 Overall recall@100 differs by at most 0.44 points between orders, while the newest cohort's miss rate moves by 2.5
 points and the oldest's by 1.6 in the opposite direction: an average over the collection cannot see the effect. A
-denser graph (M 32) raises recall from 0.93 to 0.96–0.97 and sharpens the bias. hnswlib gives the same ratios on a
+denser graph (M 32) raises recall from 0.93 to 0.96–0.97 and sharpens the bias. hnswlib [@malkov2020hnsw] gives the same ratios on a
 300,000-document sample (as arrived 1.34 [1.20, 1.51], shuffled 1.00, reversed 0.77), and a second encoder
-(BGE-base) 1.31 / 0.99 / 0.81.
+(BGE-base [@xiao2023cpack]) 1.31 / 0.99 / 0.81.
 
 **Position, not content.** With arrival groups assigned at random on SIFT and GloVe, shuffled ratios are 0.92–1.03
 and reversed ratios' intervals lie below 1. In shuffled builds the miss rate rises steadily with insertion position
@@ -114,7 +114,7 @@ hardly on LongEval (0.99); §5 explains why.
 
 **arXiv in submission order (A1).** The returned run indexes 3,259,971 abstracts from 1986 to
 November 2026 as normalized 768-dimensional BGE-base vectors, with 5,000 held-out new-content
-queries and 5,000 uniform queries. Epzero 0.6.0 and FAISS HNSW use M=16, efConstruction=100,
+queries and 5,000 uniform queries. Epzero 0.6.0 and FAISS HNSW [@douze2024faiss] use M=16, efConstruction=100,
 seeds 11/29/47 and sequential insertion; primary evaluation is recall@100 at ef=200. The three
 content cohorts stay fixed under reversal. Here the statistic is a Mantel–Haenszel **risk
 difference**, rather than the ratios in the LongEval table above.
@@ -254,7 +254,7 @@ arrival-cohort comparison is also pending;
 we draw no conclusion here about the final method's ability to remove the bias.
 See `docs/screen-a2-cleanann.md` for the dated provenance correction and unchanged measurements.
 
-NGFix, one component of Hua et al.'s hardness-detection and repair work, repairs a built HNSW graph with training queries and their exact neighbours, adding edges where their
+NGFix, one component of Hua et al.'s hardness-detection and repair work [@hua2026ngfix], repairs a built HNSW graph with training queries and their exact neighbours, adding edges where their
 searches fail. With the authors' code (one thread, M 16), fitted on half of each sample's queries and scored on the
 other half, it removes 3% of the newest third's excess on GloVe (+3.12 → +3.01 points, interval of the change
 [−0.34, +0.12]) and 10% on LongEval (+1.37 → +1.23, [−0.40, +0.08]), and raises recall by 0.15–0.18 points. These limited settings do not establish a general failure of
@@ -300,33 +300,33 @@ have not been returned locally. Complete-grid cost conclusions remain pending.
 
 ## 7. Related work
 
-**Insertion order.** Elliott and Clark showed that HNSW's recall depends on insertion order when the order is
+**Insertion order.** Elliott and Clark [@elliott2024ordering] showed that HNSW's recall depends on insertion order when the order is
 correlated with the data (ordering by intrinsic dimensionality or category moves recall by up to 12 points).
-CleanANN showed that FreshVamana's insertion is not robust to the order of insertion on clustered synthetic data
+CleanANN [@zhang2026cleann] showed that FreshVamana's insertion is not robust to the order of insertion on clustered synthetic data
 (recall per round about 10 points below a rebuild under a uniformly random order) and repaired it with bridge edges.
 Our intended distinction is conditional document-cohort measurement, beyond aggregate order sensitivity;
 this is not a claim of exhaustive absence of cohort analysis from all prior work.
 
-**Dynamic indexes.** FreshDiskANN studies streaming graph maintenance and consolidation; IP-DiskANN
-studies in-place updates. These are relevant alternatives when accounting for query, update and memory
+**Dynamic indexes.** FreshDiskANN [@singh2021freshdiskann] studies streaming graph maintenance and consolidation; IP-DiskANN
+[@xu2025ipdiskann] studies in-place updates. These are relevant alternatives when accounting for query, update and memory
 cost together. Our repair screens do not establish superiority over complete dynamic systems.
 
-**Evaluation.** Big-ANN includes a streaming evaluation track. PQR-Search and CTR distinguish aggregate
+**Evaluation.** Big-ANN [@simhadri2024bigann] includes a streaming evaluation track. PQR-Search [@loh2026pqr] and CTR [@li2026ctr] distinguish aggregate
 recall from query-level quality requirements under different assumptions. Our question concerns the
 documents being missed, grouped by arrival cohort. This distinction is not a claim that earlier
 benchmarks never measure subgroups.
 
-**Growing networks.** In preferential-attachment models degree can grow with age. Section 4 uses a
+**Growing networks.** In preferential-attachment models [@barabasi1999] degree can grow with age. Section 4 uses a
 conditional exchangeable-choice model of exposure and an approximate pruning process. It does not
 prove that HNSW or Vamana implements uniform attachment; node geometry and hubness can break the assumption.
 
-**Recent repair and guarantee work.** [REWEAVE v1](https://arxiv.org/html/2611.16060v1)
+**Recent repair and guarantee work.** REWEAVE [@li2026reweave]
 uses online HNSW rewiring from query feedback; generic adaptive graph repair is therefore not a
-sufficient novelty claim. [PQR-Search v2](https://arxiv.org/abs/2611.07579v2) and
-[Certify-then-Rectify (CTR) v3](https://arxiv.org/abs/2607.02338v3) address recall guarantees/certification
+sufficient novelty claim. PQR-Search [@loh2026pqr] and
+Certify-then-Rectify (CTR) [@li2026ctr] address recall guarantees/certification
 with their own assumptions, distinct from our document-cohort measurement. In-place deletion
-repair [IP-DiskANN](https://arxiv.org/abs/2502.13826) is relevant to complete-system cost comparisons.
-Use the corrected [SPatch v2](https://arxiv.org/abs/2512.18060v2) theoretical claims rather than the
+repair in IP-DiskANN [@xu2025ipdiskann] is relevant to complete-system cost comparisons.
+Use the corrected SPatch v2 [@mishra2026spatch] theoretical claims rather than the
 withdrawn linear patch-edge sufficiency claim. These targeted readings do not establish novelty
 by exclusion; see `docs/independent-results-20261202.md` for review scope and current gates.
 
