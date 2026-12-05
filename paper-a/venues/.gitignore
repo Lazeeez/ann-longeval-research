@@ -5,3 +5,6 @@
 */*.log
 */*.bbl
 */*.blg
+pvldb/acmart.cls
+pvldb/pvldb.sty
+pvldb/ACM-Reference-Format.bst
