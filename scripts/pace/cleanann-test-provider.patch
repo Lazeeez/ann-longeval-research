@@ -1,0 +1,31 @@
+--- a/diskann/src/graph/test/provider.rs
++++ b/diskann/src/graph/test/provider.rs
+@@ -196,12 +196,20 @@
+     terms: DashMap<u32, Term>,
+     config: Config,
+ 
++    repair_counter: crate::internal::repair_counter::RepairCounter<u32>,
++
+     // Counters
+     pub(crate) get_vector: Counter,
+     pub(crate) set_vector: Counter,
+     pub(crate) get_neighbors: Counter,
+     pub(crate) set_neighbors: Counter,
+     pub(crate) append_neighbors: Counter,
++}
++
++impl provider::RepairCounterAccess for Provider {
++    fn repair_counter(&self) -> &crate::internal::repair_counter::RepairCounter<u32> {
++        &self.repair_counter
++    }
+ }
+ 
+ impl Provider {
+@@ -211,6 +219,7 @@
+     pub fn new(config: Config) -> Self {
+         let this = Self {
+             terms: DashMap::new(),
++            repair_counter: crate::internal::repair_counter::RepairCounter::new(),
+             config,
+             get_vector: Counter::new(),
+             set_vector: Counter::new(),
