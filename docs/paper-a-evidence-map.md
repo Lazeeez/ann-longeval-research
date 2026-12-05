@@ -18,7 +18,11 @@ See `plan-paper-a.md` for current decision gates and `screen-a2-cleanann.md` for
 | A third HNSW implementation (hnswlib) | as the other two | `docs/screen-x1-hnswlib.md` |
 | Independent FreshDiskANN-style Vamana | as arrived 1.32 (LongEval), 1.99 (SIFT) | `docs/screen-m3-vamana.md` |
 | DiskANN's library | 1.43 on SIFT, 0.99 on LongEval | `docs/screen-m3-vamana.md` |
-| arXiv in submission order, 3,259,971 abstracts | *pending (package ready for PACE)* | `docs/screen-a1-arxiv-stream.md` |
+| arXiv in submission order, 3,259,971 abstracts (job 7458177) | newest third's excess over the oldest, Mantel–Haenszel risk difference in points: Epzero +1.58 [1.37, 1.78], FAISS +1.26 [1.07, 1.45] (new-content queries); +1.29 / +0.97 (uniform). Prediction 1 missed in one cell (FAISS, uniform: below +1 point). Reversal −1.63 to −2.59 in all four cells. Per-query tables not retained: intervals as reported, not reproduced | `docs/arxiv-results-7458177.md` |
+
+Units: the LongEval, SIFT and Vamana rows report Mantel–Haenszel *ratios* (newest against oldest); the arXiv row
+reports Mantel–Haenszel *risk differences* in points, as its frozen protocol specifies. Do not compare the two
+directly; the manuscript states which measure each number is.
 
 ## C2. The bias follows insertion position, not content
 
