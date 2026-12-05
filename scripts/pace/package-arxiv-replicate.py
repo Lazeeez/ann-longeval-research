@@ -6,7 +6,8 @@ Usage, from the repository root:
 ORIGINAL_PACKAGE is job 7458177's `arxiv-stream-03.tar.gz`. Its SHA-256 must be the recorded one; its inputs (the
 CC0 arXiv metadata, queries and manifest) are copied byte for byte after checking each against that package's own
 manifest, so the replication encodes exactly the same abstracts. The code is this checkout's: the frozen A1 modules
-unchanged, plus `retain` and `age_curve` and their tests. Writes `arxiv-replicate-01.tar.gz` and its receipt to BUILD_DIR.
+unchanged, plus `retain` and `age_curve` and their tests; the job builds with Epzero 1.0.1. Writes
+`arxiv-replicate-02.tar.gz` and its receipt to BUILD_DIR.
 """
 import gzip
 import hashlib
@@ -17,7 +18,7 @@ import sys
 import tarfile
 
 ROOT = Path(__file__).resolve().parents[2]
-NAME = 'arxiv-replicate-01'
+NAME = 'arxiv-replicate-02'
 ORIGINAL = 'arxiv-stream-03'
 ORIGINAL_SHA256 = '797b7bd912d227435cb004da99e01afb47f1e7cfde585178ab7125529fc865cb'
 CODE = ('research/__init__.py', 'research/longeval/encoder-requirements.txt',
@@ -72,7 +73,7 @@ def main():
             raise ValueError(f'CRLF line endings in {name}')
     if f'PACKAGE="$ROOT/{NAME}"' not in payload['scripts/pace/arxiv-replicate.sbatch'].decode():
         raise ValueError('job script does not reference this package')
-    package_manifest = {'package': NAME, 'purpose': 'screen A1 replication: same run as job 7458177, retaining query-level data',
+    package_manifest = {'package': NAME, 'purpose': 'screen A1 on Epzero 1.0.1: job 7458177 rerun on the released library, retaining query-level data',
                         'original_package_sha256': ORIGINAL_SHA256, 'longeval_modules_changed_since_original': changed,
                         'prepared_manifest_sha256': sha(payload['inputs/manifest.json']),
                         'files': {n: sha(r) for n, r in sorted(payload.items())}}
