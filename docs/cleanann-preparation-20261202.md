@@ -1,6 +1,6 @@
 # CleanANN runbook and reference-label preparation, 2026-12-02
 
-Implementation and `build/` paths refer to the sibling Oryx checkout.
+Implementation and `build/` paths refer to the sibling Oryx checkout. (Note of 5 December 2026: these tools moved from the product repository's unpushed WIP branch into this repository's `scripts/pace/`; run them from this repository's root, with `build/` paths still pointing at the Oryx checkout's untracked `build` folder.)
 
 The next larger baseline must distinguish the released sequential workload from the earlier
 execution pilot. This follow-up adds a tested reference-label preparer and records another
