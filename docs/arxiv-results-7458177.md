@@ -67,7 +67,7 @@ For consumers, these results favor optional quality diagnostics by arrival cohor
 
 ## Reproduce the local audit
 
-Run from the Oryx working tree; `build/` paths in this report refer to that tree. A retained copy
+Run from the Oryx working tree; `build/` paths in this report refer to that tree. (Note of 5 December 2026: these tools moved from the product repository's unpushed WIP branch into this repository's `scripts/pace/`; run them from this repository's root, with `build/` paths still pointing at the Oryx checkout's untracked `build` folder.) A retained copy
 of the returned arXiv evidence and receipts is also in the sibling research repository under
 `research/longeval/arxiv-intake-7458177/`.
 
