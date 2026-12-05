@@ -17,6 +17,15 @@ manifest, and the frozen A1 modules are byte-identical to the ones the job ran.
 The built package's size, file count and SHA-256 are recorded in the repository's copy of this file after each build
 (a package cannot contain its own checksum).
 
+**Built 5 December 2026 (with the current-release arm):** `arxiv-replicate-01.tar.gz` in the Oryx checkout's `build`
+folder, 1,224,792,775 bytes, 114 files, SHA-256 `f5cdb7911a134b276a2df6c269c8ab86a422f7f42f913142cef338690e48fd04`;
+no LongEval module changed since the original. Checked locally: every checksum verifies after unpacking; the package's
+11 stream tests pass from `/tmp` with exactly the job's pins on Epzero 0.6.0 and again on Epzero 1.0.1; and the job
+script's build-to-end phases ran on a miniature A1 with both real environments: 33 of 33 builds passed (the 12
+current-release builds verifiably on the 1.0.1 interpreter), both analyses and age curves were written, both retained
+copies reproduced their analyses byte for byte, and the checksum list covered all 816 files. The encoder phase is
+unchanged from job 7458177 and was not re-run.
+
 ## Submit (from the PACE LongEval checkout, `~/scratch/longeval-20261116/Epzero`)
 
 Copy `arxiv-replicate-01.tar.gz` and `arxiv-replicate-01-receipt.json` there. Check scratch has at least 2 GB free
