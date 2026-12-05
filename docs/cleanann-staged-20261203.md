@@ -49,7 +49,7 @@ A failed array cancels dependent stages under `--kill-on-invalid-dep=yes`. After
 
 Transfer `RUN/result-JOBID` in full after collection succeeds. It includes native per-arm output, canonicalized combined input paths, test receipts, hardware/job records and checksums. It excludes the 4 GB source vectors and large reference caches, which remain in RUN for reconstruction. Do not delete RUN before intake.
 
-From the current local Oryx checkout:
+From the current local Oryx checkout: (Note of 5 December 2026: these tools moved from the product repository's unpushed WIP branch into this repository's `scripts/pace/`; run them from this repository's root, with `build/` paths still pointing at the Oryx checkout's untracked `build` folder.)
 
 ```text
 python scripts/pace/intake_cleanann_staged.py RETURNED_RESULT build/cleanann-execution-package-02/cleanann-execution-20261202 build/cleanann-staged-package-01/cleanann-staged-20261203 NEW_REPORT.json
