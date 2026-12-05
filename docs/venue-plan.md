@@ -9,20 +9,38 @@ rejection (or withdrawal) at the current one. Dates below were read from the off
 
 | Order | Venue | Format | Deadline | Decision |
 | --- | --- | --- | --- | --- |
-| 1 | PVLDB vol. 20 (VLDB 2027, Athens) | VLDB template, 12 pages + references | abstract 25 Feb 2027, paper 1 Mar 2027, 5 pm Pacific | about six weeks later (accept / revise / reject) |
-| 2 | PVLDB vol. 21 | same template | monthly rounds from 1 Apr 2027 | as above |
-| 3 | SIGMOD 2028 | ACM `sigconf`, 12 pages + references | rounds not yet announced (SIGMOD 2027's: Jan, Apr, Jul, Oct) | per round |
-| 4 | SISAP 2027 | Springer LNCS | not yet announced (2026's: 12 June) | per call |
+| 1 | PVLDB vol. 20 (VLDB 2027, Athens), regular research | official template (acmart v2.19 + pvldb.sty), 12 pages excluding references; appendices count | abstract 25 Feb 2027, paper 1 Mar 2027, 5 pm Pacific | usually the 15th of the next month (about 15 Apr): accept, revise or reject |
+| 2 | SIGMOD 2028 | ACM `sigconf`, double-blind, 12 pages + references | rounds not yet announced (SIGMOD 2027's: Jan, Apr, Jul, Oct) | per round |
+| 3 | SISAP 2027 | Springer LNCS | not yet announced (2026's: 12 June) | per call |
 
-Sources: [PVLDB vol. 20 guidelines](https://www.vldb.org/2027/submission-guidelines.html),
-[VLDB 2027 important dates](https://www.vldb.org/2027/important-dates.html). PVLDB vol. 20 caps
-submissions at two per author per month and twelve per year; paper A and the SAH-SQ4 paper may not
-both go to the same monthly round if a third paper is also planned.
+**Corrected 5 December 2026, from the official submission guidelines:** a paper PVLDB rejects cannot be resubmitted
+to PVLDB within one year (and withdrawing after a revision decision counts as a rejection), so PVLDB vol. 21 is
+**not** a fallback for paper A; it was removed. Other rules that shape the version:
+- **Single-blind.** Author names and affiliations are required on the first page. The PVLDB version therefore names
+  the author while the SIGMOD and SISAP versions stay anonymous. Because the reviewers will see that the author also
+  wrote Epzero, the paper should keep presenting Epzero as one implementation among several (as it does) and declare
+  the relationship where the venue asks for conflicts of interest.
+- **Mandatory blocks.** The PVLDB reference format, licence footer and artifact availability block come from the
+  template's `\vldbtopmatter`; leaving them out risks desk rejection. `paper-a/build_venues.py` keeps them.
+- **Artifacts.** Supplemental material must be in a public archival repository with a URL given at submission
+  (personal web pages are not accepted; a Zenodo or similar deposit of the code, aggregates and runbooks fits), or
+  the submission must explain why not.
+- **Revision.** One revision is allowed, within 2.5 months. A1's query-level replication and the complete cost grid
+  can answer reviewers in a revision if they are not back before 1 March.
+- **No concurrent review** elsewhere while under PVLDB review, and related concurrent submissions (for example paper
+  B, if it overlaps) must be cited as "under submission" and declared.
+- Two submissions per author per month, twelve per year.
+
+Sources: [PVLDB vol. 20 / VLDB 2027 submission guidelines](https://www.vldb.org/2027/submission-guidelines.html),
+[formatting guidelines](https://www.vldb.org/2027/formatting-guidelines.html),
+[official template](https://github.com/vldbproceedings/VLDB-Template),
+[VLDB 2027 important dates](https://www.vldb.org/2027/important-dates.html).
 
 **Gates before version 1 is submitted** (from `plan-paper-a.md`): the complete real-stream cost grid
-(1 of 9 cells returned), the final CleanANN public-prefix replay, a verified bibliography (the draft has
-an 11-entry register, not a reference list), removal of the draft-scope hedges and internal links, and
-anonymization. A1's query-level replication can follow as a revision item if it is not back in time.
+(1 of 9 cells returned), the final CleanANN public-prefix replay, removal of the draft-scope hedges, plain-text math
+and internal links, the author block and an archival artifact deposit for the PVLDB version. Done 5 December: a
+verified bibliography with citations, and venue builds from the one manuscript (`paper-a/build_venues.py`; PVLDB with
+the official template, 6 pages so far).
 
 ## Paper B: LongEval (index history in longitudinal dense retrieval)
 
