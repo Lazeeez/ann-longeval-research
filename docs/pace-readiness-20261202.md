@@ -1,6 +1,6 @@
 # PACE readiness and MSTuring data correction, 2026-12-02
 
-Implementation and `build/` paths refer to the sibling Oryx checkout.
+Implementation and `build/` paths refer to the sibling Oryx checkout. (Note of 5 December 2026: these tools moved from the product repository's unpushed WIP branch into this repository's `scripts/pace/`; run them from this repository's root, with `build/` paths still pointing at the Oryx checkout's untracked `build` folder.)
 
 The next step requires remote facts rather than another local synthetic run: the outcome and
 evidence directory of independent CPU job 7473644, and availability of the unclustered MSTuring
