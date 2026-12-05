@@ -30,7 +30,7 @@ KEEP = (re.compile(r'^(LICENSE|README\.md|REPRODUCE\.md|TESTING\.md)$'),
                    r'|followup-product-)'),
         re.compile(r'^scripts/'),
         re.compile(r'^docs/'),
-        re.compile(r'^paper-a/(manuscript\.md|references\.bib|references\.md|build_venues\.py|package_artifact\.py|venues/[^/]+/main\.tex)$'))
+        re.compile(r'^paper-a/(manuscript\.md|references\.bib|references\.md|build_venues\.py|package_artifact\.py|venues/[^/]+/main\.tex|tests/[^/]+\.py)$'))
 FORBIDDEN_SUFFIXES = ('.npy', '.npz', '.hdf5', '.h5', '.fvecs', '.ivecs', '.fbin', '.ibin', '.parquet', '.jsonl', '.qrels',
                       '.tar', '.gz', '.zip', '.pdf')
 # Assembled from pieces so this file does not match its own audit.
@@ -90,7 +90,7 @@ unpacked folder a repository first:
 
     git init -q && git add -A && git commit -qm artifact
     pip install -r research/requirements-current.txt
-    pytest research scripts
+    pytest research scripts paper-a
 
 Checked on the archive itself: 689 passed; the 4 skips need the BGE model, a DiskANN environment or a packaged
 LongEval NGFix run (TESTING.md says how to run them).
