@@ -12,9 +12,8 @@
 \begin{document}
 \title{Arrival-Cohort Retrievability in Incrementally Built Graph Indexes}
 % PVLDB is single-blind: names and affiliations are required on the first page.
-\author{AUTHOR NAME}
-\affiliation{\institution{AFFILIATION}\country{COUNTRY}}
-\email{author@example.org}
+\author{Lajat Manekar}
+\affiliation{\institution{Georgia Institute of Technology}\city{Atlanta}\state{Georgia}\country{USA}}
 \begin{abstract}
 Incremental graph indexes are commonly evaluated by average nearest-neighbour recall. We study whether this aggregate obscures differences in retrievability between document arrival cohorts. Recorded experiments on LongEval-Sci, arXiv submission-order data and public streaming workloads show cohort disparities in several HNSW and Vamana configurations, with a near-null DiskANN/LongEval case. Reversing fixed content cohorts and conditioning on query and exact-rank band help distinguish insertion position from query difficulty. We examine an exchangeable-choice exposure model and measured pruning behavior, while recognizing geometry and graph state as possible violations of the model. Extra backlinks, refinement, deletion and compaction change cohort outcomes in the recorded settings. Their general cost advantage is unresolved. Additional small development controls are mostly saturated and do not show a uniform repair benefit. The final CleanANN positive-regime reproduction and matched-cost real-stream comparisons remain open. On arXiv, reversal changes the conditional newest-versus-oldest miss-rate gap by −1.63 to −2.59 percentage points across two implementations and two query sets. One prespecified +1-point magnitude prediction misses its threshold. This replication is audited from aggregates; query-level bootstrap reconstruction is unavailable. The intended contribution is a conditional measurement and mechanism study with explicit maintenance budgets; this draft is not yet a submission-ready efficacy claim.
 \end{abstract}
