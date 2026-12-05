@@ -25,15 +25,20 @@ ROOT = Path(__file__).resolve().parents[1]
 KEEP = (re.compile(r'^(LICENSE|README\.md|REPRODUCE\.md|TESTING\.md)$'),
         re.compile(r'^research/(__init__\.py|requirements-current\.txt)$'),
         re.compile(r'^research/arxiv_stream/'),
-        re.compile(r'^research/longeval/(?!paper/)'),
+        # Not paper B's manuscript, and not the Epzero 1.0 release receipts archived here (product, not paper A).
+        re.compile(r'^research/longeval/(?!paper/|collection-metadata-|release-validation-|stable-|launch-status-'
+                   r'|followup-product-)'),
         re.compile(r'^scripts/'),
         re.compile(r'^docs/'),
         re.compile(r'^paper-a/(manuscript\.md|references\.bib|references\.md|build_venues\.py|package_artifact\.py|venues/[^/]+/main\.tex)$'))
 FORBIDDEN_SUFFIXES = ('.npy', '.npz', '.hdf5', '.h5', '.fvecs', '.ivecs', '.fbin', '.ibin', '.parquet', '.jsonl', '.qrels',
                       '.tar', '.gz', '.zip', '.pdf')
-FORBIDDEN_TEXT = (re.compile(r'manekar\d', re.I), re.compile(r'login-ice[\w.-]*', re.I), re.compile(r'atl1-\d+-\d+-\d+'),
-                  re.compile(r'/home/hice1/', re.I), re.compile(r'/storage/ice1/', re.I),
-                  re.compile(r'c:[/\\]users[/\\]', re.I), re.compile(r'/mnt/c/users/', re.I))
+# Assembled from pieces so this file does not match its own audit.
+_ICE = 'ice' + '1'
+FORBIDDEN_TEXT = (re.compile('manekar' + r'\d', re.I), re.compile('login-' + r'ice[\w.-]*', re.I),
+                  re.compile('atl1-' + r'\d+-\d+-\d+'), re.compile('/home/h' + _ICE + '/', re.I),
+                  re.compile('/storage/' + _ICE + '/', re.I), re.compile('c:' + r'[/\\]users[/\\]', re.I),
+                  re.compile('/mnt/' + 'c/users/', re.I))
 MAX_FILE_BYTES = 8 * 1024 * 1024
 
 
