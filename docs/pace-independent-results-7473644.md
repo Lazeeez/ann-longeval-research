@@ -1,6 +1,6 @@
 # PACE independent CPU results, job 7473644
 
-Raw `build/` paths refer to the sibling Oryx checkout. Descriptive exports are also in `research/longeval/pace-independent-7473644`.
+Raw `build/` paths refer to the sibling Oryx checkout. (Note of 5 December 2026: these tools moved from the product repository's unpushed WIP branch into this repository's `scripts/pace/`; run them from this repository's root, with `build/` paths still pointing at the Oryx checkout's untracked `build` folder.) Descriptive exports are also in `research/longeval/pace-independent-7473644`.
 
 The user-supplied scheduler snapshot reports successful completion on 2 December 2026, elapsed 9 minutes 48 seconds. The returned evidence has passed a qualified local intake. This is a reused Fashion development workload, not an untouched research confirmation set.
 
